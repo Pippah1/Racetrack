@@ -1,12 +1,16 @@
 {
   "name": "frontend",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "src/index.js",
   "scripts": {
     "start": "webpack serve --mode development",
     "build": "webpack --mode production"
   },
-  "dependencies": {},
+  "dependencies": {
+    "react": "^17.0.0",
+    "react-dom": "^17.0.0",
+    "react-router-dom": "^5.0.0"
+  },
   "devDependencies": {
     "webpack": "^5.0.0",
     "webpack-cli": "^4.0.0",

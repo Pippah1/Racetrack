@@ -1,11 +1,18 @@
 const express = require('express');
+const http = require('http');
+const socketIo = require('socket.io');
+const raceLogic = require('./raceLogic');
+const socketHandler = require('./socket');
+
 const app = express();
-const port = 3000;
+const server = http.createServer(app);
+const io = socketIo(server);
 
-app.get('/', (req, res) => {
-    res.send('Hello from the backend!');
-});
+app.use(express.json());
 
-app.listen(port, () => {
+socketHandler(io);
+
+const port = process.env.PORT || 3000;
+server.listen(port, () => {
     console.log(`Server is running on http://localhost:${port}`);
 });
