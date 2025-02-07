@@ -1,31 +1,17 @@
-const raceLogic = require('./raceLogic');
+const { RaceSession } = require('./RaceSession');
 
 module.exports = (io) => {
-    io.on('connection', (socket) => {
-        console.log('New client connected');
+    const session = new RaceSession('session123', [
+        { name: 'Alice', carNumber: 1 },
+        { name: 'Bob', carNumber: 2 }
+    ]);
 
-        socket.on('startRace', () => {
-            raceLogic.startRace();
-            io.emit('raceStarted');
-        });
+    session.on('raceStarted', data => io.emit('raceStarted', data));
+    session.on('raceModeChanged', data => io.emit('raceModeChanged', data));
+    session.on('lapRecorded', data => io.emit('lapRecorded', data));
+    session.on('leaderboardUpdated', data => io.emit('leaderboardUpdated', data));
+    session.on('raceFinished', data => io.emit('raceFinished', data));
+    session.on('lapRecordingDisabled', data => io.emit('lapRecordingDisabled', data));
 
-        socket.on('controlRace', (mode) => {
-            raceLogic.controlRace(mode);
-            io.emit('raceControlled', mode);
-        });
-
-        socket.on('finishRace', () => {
-            raceLogic.finishRace();
-            io.emit('raceFinished');
-        });
-
-        socket.on('recordLapTime', (carNumber) => {
-            raceLogic.recordLapTime(carNumber);
-            io.emit('lapTimeRecorded', carNumber);
-        });
-
-        socket.on('disconnect', () => {
-            console.log('Client disconnected');
-        });
-    });
+    session.startRace();
 };
