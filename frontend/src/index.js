@@ -16,6 +16,48 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, '../../frontend/public/index.html'));
 });
 
+app.get('/front-desk', (req, res) => {
+  res.sendFile(path.join(__dirname, '../../frontend/public/front-desk'));
+  console.log('Serving:', filePath);
+  res.sendFile(filePath);
+});
+
+app.get('/race-control', (req, res) => {
+  res.sendFile(path.join(__dirname, '../../frontend/public/race-control'));
+  console.log('Serving:', filePath);
+  res.sendFile(filePath);
+});
+
+app.get('/lap-line-tracker', (req, res) => {
+  res.sendFile(path.join(__dirname, '../../frontend/public/lap-line-tracker'));
+  console.log('Serving:', filePath);
+  res.sendFile(filePath);
+});
+
+app.get('/leader-board', (req, res) => {
+  res.sendFile(path.join(__dirname, '../../frontend/public/leader-board'));
+  console.log('Serving:', filePath);
+  res.sendFile(filePath);
+});
+
+app.get('/next-race', (req, res) => {
+  res.sendFile(path.join(__dirname, '../../frontend/public/next-race'));
+  console.log('Serving:', filePath);
+  res.sendFile(filePath);
+});
+
+app.get('/race-countdown', (req, res) => {
+  res.sendFile(path.join(__dirname, '../../frontend/public/race-countdown'));
+  console.log('Serving:', filePath);
+  res.sendFile(filePath);
+});
+
+app.get('/race-flags', (req, res) => {
+  res.sendFile(path.join(__dirname, '../../frontend/public/race-flags'));
+  console.log('Serving:', filePath);
+  res.sendFile(filePath);
+});
+
 // Create a RaceSession instance with some sample drivers
 const raceSession = new RaceSession('session1', [
   { name: 'Alice', carNumber: 1 },

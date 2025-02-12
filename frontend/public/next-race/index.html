@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>next-race</title>
+</head>
+<body>
+    <body>
+        <h1>Socket.IO Test</h1>
+        <p id="status">Connecting...</p>
+    
+        <script src="/socket.io/socket.io.js"></script>
+        <script>
+            const socket = io();
+    
+            socket.on("connect", () => {
+                document.getElementById("status").textContent = "Connected to WebSocket!";
+            });
+    
+            socket.on("disconnect", () => {
+                document.getElementById("status").textContent = "Disconnected!";
+            });
+        </script>
+    </body>
+</body>
+</html>
