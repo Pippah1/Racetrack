@@ -1,44 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live Racing Game</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
-<body>
+  <head>
+    <meta charset="utf-8" />
 
-<header>
-    <h1>🏁 Beachside Racetrack - Live Race</h1>
-</header>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="Web site created using create-react-app"
+    />
 
-<div class="container">
-    <section class="controls">
-        <button id="startRace">Start Race</button>
-        <button id="stopRace">Stop Race</button>
-        <p id="timer">Time: 0s</p>
-    </section>
-
-    <section class="race-container">
-        <canvas id="raceCanvas" width="800" height="500"></canvas>
-    </section>
-
-    <section class="leaderboard">
-        <h2>Leaderboard</h2>
-        <table>
-            <thead>
-            <tr>
-                <th>Position</th>
-                <th>Car #</th>
-                <th>Driver</th>
-            </tr>
-            </thead>
-            <tbody id="leaderboardBody"></tbody>
-        </table>
-    </section>
-</div>
-
-<script src="/socket.io/socket.io.js"></script>
-<script src="script.js"></script>
-</body>
+    <title>Racetrack App</title>
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"></div>
+  </body>
 </html>
