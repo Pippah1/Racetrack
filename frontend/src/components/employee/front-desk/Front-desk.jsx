@@ -1,8 +1,8 @@
 import React from "react";
 import "./Front-desk.css";
 
-function Hello() {
+function Frontdesk() {
     return <h2>Welcome to the Home Page!</h2>;
 }
 
-export default Hello;
+export default Frontdesk;

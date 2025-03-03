@@ -1,8 +1,8 @@
 import React from "react";
 import "./Race-control.css";
 
-function Bye() {
+function Racecontrol() {
     return <h2>Noooo to the Home Page!</h2>;
 }
 
-export default Bye;
+export default Racecontrol;
