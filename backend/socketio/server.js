@@ -13,7 +13,7 @@ const io = new Server(server);
 app.use(express.static(path.join(__dirname, '../frontend')));
 
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, '../frontend/public/index.html'));
+    res.sendFile(path.join(__dirname, './index.html'));
 })
 
 io.on('connection', (socket) => {
