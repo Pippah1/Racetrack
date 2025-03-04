@@ -9,6 +9,12 @@ body {
     margin: 0;
 }
 
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
 h2 {
     background-color: #61dafb;
     color: #282c34;
@@ -26,4 +32,8 @@ h2 {
     border-radius: 5px;
     text-decoration: none;
     display: inline-block;
+}
+
+.link:hover {
+    background-color: orangered;
 }
