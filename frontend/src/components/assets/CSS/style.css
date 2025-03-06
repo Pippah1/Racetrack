@@ -1,0 +1,66 @@
+
+/* Katki pean vaatama kuidas ma saaksin style.css toole */
+.body {
+    background: url('/public/pilt/fdladypilt.jpg') no-repeat center center fixed;
+    background-size: 1920px 1080px;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    background: rgba(30, 23, 23, 0.8);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+    margin-right: 30px;
+    margin-bottom: 18px;
+}
+
+.h2 {
+    background: transparent;
+    color: black;
+    padding: 15px;
+    border-radius: 30px;
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 5px;
+    box-shadow: 1px 1px 3px 6px rgba(147, 114, 114, 0.3);
+    text-align: center;
+}
+
+.link {
+    background: linear-gradient(90deg, black, darkred);
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    word-spacing: 2px;
+    margin: 10px;
+    border-radius: 15px;
+}
+
+.link:hover {
+    background: linear-gradient(90deg, darkred, black);
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(140, 37, 2, 0.7);
+}
+
+.side-image {
+    width: 320px; /* Adjust the size as needed */
+    height: auto;
+    margin-left: 20px; /* Adjust the spacing as needed */
+}
