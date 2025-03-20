@@ -1,0 +1,189 @@
+.controlBody {
+    background: #212121 no-repeat center center fixed;
+    background-size: cover;
+    height: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    font-family: 'Arial', sans-serif;
+}
+
+.controlHeader {
+    background: #212121;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 60px;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+    padding: 0px 60px;
+}
+
+.homeLink {
+    text-decoration: none;
+    background: red;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background 0.3s ease-in-out;
+    margin-right: 80px;
+}
+
+.homeLink:hover {
+    background: darkred;
+}
+
+.controlTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.controlThead {
+    background-color: teal;
+    color: white;
+}
+
+.controlTable th, .controlTable td {
+    padding: 10px;
+    text-align: center;
+    border: 3px solid #ddd;
+}
+
+.controlTable td {
+    background-color: goldenrod;
+    color: white;
+}
+
+.controlTable tr:nth-child(3n + 1) td {
+    background-color: #c37f36;
+}
+
+.controlStats {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 10px;
+    margin-top: 20px;
+    background-color: rgb(109, 105, 105);
+    border: 3px groove #ddd;
+    border-radius: 8px;
+    box-shadow: 1px 1px 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.controlStat {
+    padding: 10px 25px;
+    background-color: #faf178;
+    border: 3px;
+    border-style: solid;
+    box-shadow: 1px 1px 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.flagContainer {
+    display: flex;
+    flex-direction: column;
+    background-color: rgb(119, 119, 119);;
+    border: 3px groove #ddd;
+    border-radius: 8px;
+    box-shadow: 1px 1px 3px 6px rgba(0, 0, 0, 0.3);
+    margin-top: 21px;
+}
+
+.controlFlags {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 10px;
+    background-color: rgb(199, 189, 189);
+    border: 3px groove #ddd;
+    box-shadow: 1px 1px 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+#controlFlag {
+    padding: 35px 50px;
+    font-weight: bold;
+    font-size: 1.5rem;
+    transition: transform 0.2s ease-in-out;
+    cursor: pointer;
+}
+
+#controlFlag:hover {
+    transform: scale(1.08);
+    transition: 0.3s;
+}
+
+.controlSafe { background-color: green; }
+
+.controlHazard { background-color: yellow; }
+
+.controlDanger { background-color: red; }
+
+.controlFinish {
+    background-image: linear-gradient(45deg, #808080 25%, transparent 25%), linear-gradient(-45deg, #808080 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #808080 75%), linear-gradient(-45deg, transparent 75%, #808080 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+.sessionContainer {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    gap: 60px;
+    margin-top: 21px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 3px groove #ddd;
+    border-radius: 8px;
+    box-shadow: 1px 1px 3px 6px rgba(0, 0, 0, 0.3);
+}
+
+.sessionControl {
+    padding: 25px 40px;
+    background-color: rgb(25, 42, 197);
+    border: 3px groove #dddddd;
+    box-shadow: 1px 1px 3px 6px rgba(0, 0, 0, 0.3);
+    font-weight: bold;
+    font-size: 1rem;
+    display: center;
+}
+
+.sessionControl:nth-child(1) { background: rgb(14, 41, 14); }
+.sessionControl:nth-child(2) { background: rgb(77, 33, 26); }
+.sessionControl:nth-child(3) { background: rgb(114, 113, 38); }
+
+
+.sessionControl button {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s ease-in-out;
+}
+
+.sessionControl:nth-child(1) button { background: green; color: white; }
+.sessionControl:nth-child(1) button:hover { background: darkgreen; }
+
+.sessionControl:nth-child(2) button { background: red; color: white; }
+.sessionControl:nth-child(2) button:hover { background: darkred; }
+
+.sessionControl:nth-child(3) button { background: orange; color: white; }
+.sessionControl:nth-child(3) button:hover { background: darkorange; }
+

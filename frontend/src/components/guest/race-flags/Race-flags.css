@@ -1,0 +1,39 @@
+.colorBody {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+}
+
+.colorContainer {
+    gap: 20px;
+    padding: 40px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.8);
+}
+
+#color {
+    background-color: aqua;
+}
+
+.makeFull {
+    height: 40px;
+    width: 150px;
+    border-radius: 15px;
+    font-size: large;
+    background: linear-gradient(90deg, red, black);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+}
+
+.flagH2 {
+    
+}
+
+.makeFull:hover {
+    background: linear-gradient(90deg, black, red);
+    box-shadow: 0 0 15px rgba(140, 37, 2, 0.7);
+}
+
