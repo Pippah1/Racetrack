@@ -1,7 +1,18 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Race-control.css";
 
-function Racecontrol() {
+const Racecontrol = () => {
+
+    const [raceMode, setRaceMode] = useState("Safe");
+    
+    function updateRaceMode(status) {
+        if (raceMode === status) {
+            alert(`Race mode has already been set to ${status}!`)
+            return;
+        }
+        setRaceMode(status);
+    }
+
     return (
         <div className="controlBody">
             <div>
@@ -61,7 +72,7 @@ function Racecontrol() {
 
                     <div className="controlStat">
                         <h3>Race mode status</h3>
-                        <p>Mdea</p>
+                        <p>{raceMode}</p>
                     </div>
 
                     <div className="controlStat">
@@ -73,10 +84,10 @@ function Racecontrol() {
                 <div className="flagContainer">
                     <h2>Flag Control</h2>
                     <div className="controlFlags">
-                        <button className="controlSafe" id="controlFlag">Safe</button>
-                        <button className="controlHazard" id="controlFlag">Hazard</button>
-                        <button className="controlDanger" id="controlFlag">Danger</button>
-                        <button className="controlFinish" id="controlFlag">Finish</button>
+                        <button className="controlSafe" id="controlFlag" onClick={() => updateRaceMode("Safe")}>Safe</button>
+                        <button className="controlHazard" id="controlFlag" onClick={() => updateRaceMode("Hazard")}>Hazard</button>
+                        <button className="controlDanger" id="controlFlag" onClick={() => updateRaceMode("Danger")}>Danger</button>
+                        <button className="controlFinish" id="controlFlag" onClick={() => updateRaceMode("Finish")}>Finish</button>
                     </div>
                 </div>
 

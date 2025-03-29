@@ -7,10 +7,9 @@
     flex-direction: column;
     text-align: center;
     align-items: center;
-    font-family: 'Arial', sans-serif;
 }
 
-.controlHeader {
+.frontHeaderHome {
     background: #212121;
     color: white;
     position: fixed;
@@ -36,7 +35,7 @@
     border-radius: 5px;
     font-weight: bold;
     transition: background 0.3s ease-in-out;
-    margin-right: 80px;
+    margin-right: 70px;
 }
 
 .homeLink:hover {
@@ -186,4 +185,3 @@
 
 .sessionControl:nth-child(3) button { background: orange; color: white; }
 .sessionControl:nth-child(3) button:hover { background: darkorange; }
-

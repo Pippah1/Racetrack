@@ -2,13 +2,13 @@ html, body {
     margin: 0;
     padding: 0;
     height: 100%;
+    font-family: 'Arial', sans-serif;
 }
 /* See sitt peaks olema background ja koik need containeri asukohad jne */
 .body {
     background: url('/public/pilt/fdladypilt.jpg') no-repeat center center fixed;
     background-size: 1920px 1080px;
     color: white;
-    font-family: 'Arial', sans-serif;
     display: flex;
     justify-content: flex-end;
     align-items: center;
