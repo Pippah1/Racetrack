@@ -61,7 +61,7 @@
 }
 
 #list-container {
-    background: rgb(145, 35, 35);
+    background: linear-gradient(90deg, rgb(255, 255, 255), black);
     display: flex;
     flex-direction: column;
     border-radius: 8px;
@@ -82,20 +82,31 @@
     padding: 10px 40px;
     border-radius: 10px;
     letter-spacing: 2px;
+    cursor: pointer;
+    transition: ease-in 0.2s;
+}
+
+.listItems:hover {
+    filter: brightness(75%);
 }
 
 .deleteButtons {
     background-color: whitesmoke;
     border-radius: 20px;
     padding: 10px 15px;
+    transition: ease-out 0.3s;
+}
+
+.deleteButtons:hover {
+    filter: brightness(50%);
 }
 
 .listItems:nth-child(even) {
-    background: rgb(6, 236, 225);
+    background: rgb(214, 9, 9);
 }
 
 .listItems:nth-child(odd) {
-    background: rgb(61, 224, 61);
+    background: rgb(114, 112, 87);
 }
 
 .detailModal {
@@ -111,7 +122,11 @@
 }
 
 .insideModal {
-
+    margin-top: 260px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
 }
 
 .closeButtonModal {

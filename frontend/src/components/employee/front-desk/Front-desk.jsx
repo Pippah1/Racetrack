@@ -64,11 +64,8 @@ const FrontDesk = () => {
 
             <ol id="list-container">
                 {races.map((race, index) => 
-                <li key={index} className="listItems">
-                    <span onClick={() => toggleDetails(race)}>
-                    |Show details|
-                    </span>
-                    <span>| {race} |</span>
+                <li key={index} className="listItems" onClick={() => toggleDetails(race)}>
+                    <span> {race} </span>
                     <button className="deleteButtons" onClick={() => deleteRace(index)}>
                         Delete race
                     </button>
