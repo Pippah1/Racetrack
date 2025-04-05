@@ -41,6 +41,10 @@ const FrontDesk = () => {
         setSelectedRace(race);
     }
 
+    function editDetails() {
+
+    }
+
     function closeModal() {
         setSelectedRace(null);
     }
@@ -78,6 +82,7 @@ const FrontDesk = () => {
                     <div className="insideModal">
                         <span>Race details!</span>
                         <span> {selectedRace} </span>
+                        <button onClick={editDetails}>Edit Race</button>
                         <button onClick={closeModal} className="closeButtonModal">Close</button>
                     </div>
                 </div>
