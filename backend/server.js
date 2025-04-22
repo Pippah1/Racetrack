@@ -4,6 +4,7 @@ const dotenv = require('dotenv');
 const path = require('path');
 const { Server } = require('socket.io');
 const { initSocket } = require('./socketio/socketManager'); // <- Import
+const raceRoutes = require('./routes/raceRoutes');
 
 dotenv.config();
 
@@ -12,10 +13,11 @@ const server = http.createServer(app);
 const io = new Server(server);
 
 app.use(express.json()); // Needed for parsing JSON requests
-app.use(express.static(path.join(__dirname, '../frontend')));
+
+app.use('/api/races', raceRoutes);
 
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, './index.html'));
+    res.sendFile(path.join(__dirname, './socketio/index.html'));
 });
 
 // 👇 Initialize socket logic from socketManager
