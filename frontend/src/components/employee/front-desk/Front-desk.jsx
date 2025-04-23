@@ -1,52 +1,38 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./Front-desk.css";
 import { useState } from 'react';
 
 const FrontDesk = () => {
+    const [raceName, setRaceName] = useState("");
     const [races, setRaces] = useState([]);
-    const [raceSessionName, setRaceSessionName] = useState("");
-    //const [driver, setDriver] = useState("");
-    //const [carNumber, setCarNumber] = useState(null);
-
     const [selectedRace, setSelectedRace] = useState(null);
 
-    function handleSessionInput(event) {
-        setRaceSessionName(event.target.value);
-    }
+    useEffect(() => {
+        fetch("http://localhost:5000/api/races")
+            .then(res => res.json())
+            .then(setRaces)
+            .catch(console.error);
+    }, []);
 
-    function addRace() {
-
-        const trimmedName = raceSessionName.trim();
-
-        if (raceSessionName.trim() === "") {
-            alert("No session name added!")
-            return;
+    const createRace = async () => {
+        const name = raceName.trim();
+        if (!name) return;
+        const res = await fetch("http://localhost:5000/api/races/create", {
+            method: "POST",
+            headers: { "Content-Type": "application/json"},
+            body: JSON.stringify({ name }),
+        });
+        if (res.ok) {
+            const newRace = await res.json();
+            setRaces(prev => [...prev, newRace]);
+            setRaceName("");
+        } else {
+            console.error("Failed to create race");
         }
-
-        if (races.includes(trimmedName)) {
-            alert("This session already exists!")
-            return;
-        }
-
-        setRaces(t => [...t, raceSessionName]);
-        setRaceSessionName("");
     }
 
     function deleteRace(index) {
-        const updatedRaces = races.filter((_, i) => i !== index);
-        setRaces(updatedRaces);
-    }
-
-    function toggleDetails(race) {
-        setSelectedRace(race);
-    }
-
-    function editDetails() {
-
-    }
-
-    function closeModal() {
-        setSelectedRace(null);
+        setRaces(races.filter((_, i) => i !== index)); //vaja teha et deletib ka
     }
 
     return (
@@ -58,33 +44,48 @@ const FrontDesk = () => {
 
             <div className="frontRaceAdd">
                 <h1>Add new race session</h1>
-                <div>
-                    <input type="text" id="input-box" onChange={handleSessionInput}
-                    placeholder="Add race session" value={raceSessionName} />
-                    <button className="addSession-button" onClick={addRace}>Add</button>
-                </div>
+                <input
+                    id="input-box"
+                    value={raceName}
+                    placeholder="Race name"
+                    onChange={e => setRaceName(e.target.value)}
+                />
+                <button className="addSession-button" onClick={createRace}>
+                    Add race
+                </button>
             </div>
             
-
             <ol id="list-container">
-                {races.map((race, index) => 
-                <li key={index} className="listItems" onClick={() => toggleDetails(race)}>
-                    <span> {race} </span>
-                    <button className="deleteButtons" onClick={() => deleteRace(index)}>
-                        Delete race
+                {races.map((race, index) => (
+                  <li
+                    key={race.id}
+                    className="listItems"
+                    onClick={() => setSelectedRace(race)}
+                  >
+                    <span>{race.name}</span>
+                    <button
+                      className="deleteButtons"
+                      onClick={(e) => {
+                        e.stopPropagation(); // so it doesn't open modal
+                        deleteRace(index);
+                      }}
+                    >
+                      Delete
                     </button>
-                </li>
-                )}
+                  </li>
+                ))}
             </ol>
+            
 
-            {selectedRace &&(
+            {selectedRace && (
                 <div className="detailModal">
-                    <div className="insideModal">
-                        <span>Race details!</span>
-                        <span> {selectedRace} </span>
-                        <button onClick={editDetails}>Edit Race</button>
-                        <button onClick={closeModal} className="closeButtonModal">Close</button>
-                    </div>
+                  <div className="insideModal">
+                    <h3>{selectedRace.name}</h3>
+                    <p>Status: {selectedRace.state}</p>
+                    <button onClick={() => setSelectedRace(null)} className="closeButtonModal">
+                      Close
+                    </button>
+                  </div>
                 </div>
             )} 
    
