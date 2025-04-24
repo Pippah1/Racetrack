@@ -1,3 +1,5 @@
+const { getIo } = require('../socketio/socketManager');
+
 let races = [
   {
     id: 1,
@@ -22,12 +24,17 @@ let races = [
   }
 ];
 
-const getAllRaces = () => {
-    return races;
-};
+const getAllRaces = () => races;
 
 const addRace = (newRace) => {
-    races.push(newRace);
+  races.push(newRace);
+
+  const io = getIo();
+
+  if (io) {
+    io.emit("race_update", races);
+  }
+  return newRace;
 }
 
 module.exports = { getAllRaces, addRace };

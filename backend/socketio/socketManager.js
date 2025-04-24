@@ -1,13 +1,17 @@
-function initSocket(io) {
+let io;
+
+function initSocket(serverIo) {
+    io = serverIo
+
     io.on('connection', (socket) => {
         console.log('Socket connected:', socket.id);
 
         socket.on("disconnect", () => {
             console.log('Client disconnected:', socket.id);
         });
-
-        // Add custom socket events here
     });
 }
 
-module.exports = { initSocket };
+const getIo = () => io; //export to other files
+
+module.exports = { initSocket, getIo };

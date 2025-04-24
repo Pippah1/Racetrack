@@ -1,6 +1,6 @@
 const { addRace, getAllRaces: fetchAllRaces } = require('../models/raceModel');
 
-let raceIdCounter = 1;
+let raceIdCounter = 4;
 
 const createRace = (req, res) => {
     const { name } = req.body;

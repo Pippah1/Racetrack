@@ -11,8 +11,19 @@ dotenv.config();
 
 const app = express();
 const server = http.createServer(app);
-const io = new Server(server);
-app.use(cors());
+
+
+app.use(cors({
+    origin: "http://localhost:3000",
+    methods: ["GET", "POST"]
+}));
+
+const io = new Server(server, {
+    cors: {
+        origin: "http://localhost:3000",
+        methods: ["GET", "POST"]
+    }
+});
 
 app.use(express.json()); // Needed for parsing JSON requests
 
@@ -22,7 +33,6 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../frontend/public/index.html'));
 });
 
-// 👇 Initialize socket logic from socketManager
 initSocket(io);
 
 const port = process.env.PORT || 5000;

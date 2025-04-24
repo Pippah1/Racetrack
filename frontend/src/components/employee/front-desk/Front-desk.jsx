@@ -1,34 +1,45 @@
 import React, { useEffect } from "react";
 import "./Front-desk.css";
 import { useState } from 'react';
+import { useSocket } from "../../../hooks/socket";
 
 const FrontDesk = () => {
     const [raceName, setRaceName] = useState("");
     const [races, setRaces] = useState([]);
     const [selectedRace, setSelectedRace] = useState(null);
+    const socket = useSocket();
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/races")
-            .then(res => res.json())
-            .then(setRaces)
-            .catch(console.error);
-    }, []);
+      fetch("http://localhost:5000/api/races")
+        .then(res => res.json())
+        .then(setRaces)
+        .catch(console.error);
+    }, [socket]);
+
+    useEffect(() => {
+      if (socket) {
+        console.log("Socket connected:", socket.id);
+        socket.on("race_update", (updatedRaces) => {
+          setRaces(updatedRaces);
+        });
+      }
+
+      return () => {
+        if (socket) {
+        socket.off("race_update");
+        }
+      };
+    }, [socket]);
 
     const createRace = async () => {
         const name = raceName.trim();
         if (!name) return;
-        const res = await fetch("http://localhost:5000/api/races/create", {
+        await fetch("http://localhost:5000/api/races/create", {
             method: "POST",
             headers: { "Content-Type": "application/json"},
             body: JSON.stringify({ name }),
         });
-        if (res.ok) {
-            const newRace = await res.json();
-            setRaces(prev => [...prev, newRace]);
-            setRaceName("");
-        } else {
-            console.error("Failed to create race");
-        }
+        setRaceName("");
     }
 
     function deleteRace(index) {
@@ -44,15 +55,17 @@ const FrontDesk = () => {
 
             <div className="frontRaceAdd">
                 <h1>Add new race session</h1>
-                <input
-                    id="input-box"
-                    value={raceName}
-                    placeholder="Race name"
-                    onChange={e => setRaceName(e.target.value)}
-                />
-                <button className="addSession-button" onClick={createRace}>
-                    Add race
-                </button>
+                <div>
+                    <input
+                        id="input-box"
+                        value={raceName}
+                        placeholder="Race name"
+                        onChange={e => setRaceName(e.target.value)}
+                    />
+                    <button className="addSession-button" onClick={createRace}>
+                        Add race
+                    </button>
+                </div>
             </div>
             
             <ol id="list-container">
@@ -67,7 +80,7 @@ const FrontDesk = () => {
                       className="deleteButtons"
                       onClick={(e) => {
                         e.stopPropagation(); // so it doesn't open modal
-                        deleteRace(index);
+                        deleteRace(race.id);
                       }}
                     >
                       Delete
