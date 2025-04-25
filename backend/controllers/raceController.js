@@ -1,4 +1,4 @@
-const { addRace, getAllRaces: fetchAllRaces } = require('../models/raceModel');
+const { addRace, getAllRaces: fetchAllRaces, deleteRace } = require('../models/raceModel');
 
 let raceIdCounter = 4;
 
@@ -8,11 +8,10 @@ const createRace = (req, res) => {
         return res.status(400).json({ message: "Race name is required"});
     }
 
-
     const newRace = {
         id: raceIdCounter++,
         name,
-        state: 'waiting',
+        state: 'pending',
         drivers: [],
         laps: []
     };
@@ -25,6 +24,11 @@ const createRace = (req, res) => {
 const getRaces = (req, res) => {
     const races = fetchAllRaces();
     res.json(races);
+}
+
+const raceSessionDelete = (req, res) => {
+    const races = fetchAllRaces();
+    // more code here to delete
 }
 
 module.exports = { createRace, getRaces };

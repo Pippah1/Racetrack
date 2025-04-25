@@ -37,4 +37,12 @@ const addRace = (newRace) => {
   return newRace;
 }
 
-module.exports = { getAllRaces, addRace };
+const deleteRace = () => {
+  const io = getIo();
+
+  if (io) {
+    io.emit("race_update", races);
+  }
+}
+
+module.exports = { getAllRaces, addRace, deleteRace };
