@@ -90,7 +90,9 @@ const FrontDesk = () => {
                       className="deleteButtons"
                       onClick={(e) => {
                         e.stopPropagation(); // so it doesn't open modal
-                        deleteRace(race.id);
+                        if (window.confirm("Are you sure you want to delete this race?")) {
+                          deleteRace(race.id);
+                        }
                       }}
                     >
                       Delete

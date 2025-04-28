@@ -11,7 +11,7 @@ const createRace = (req, res) => {
     const newRace = {
         id: raceIdCounter++,
         name,
-        state: 'pending',
+        state: 'PENDING',
         drivers: [],
         laps: []
     };

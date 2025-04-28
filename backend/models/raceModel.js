@@ -4,21 +4,21 @@ let races = [
   {
     id: 1,
     name: "Beachside Sprint",
-    state: "waiting",
+    state: "PENDING",
     drivers: [],
     laps: []
   },
   {
     id: 2,
     name: "Desert Rally",
-    state: "in-progress",
+    state: "PENDING",
     drivers: [],
     laps: []
   },
   {
     id: 3,
     name: "Night Thunder",
-    state: "finished",
+    state: "FINISHED",
     drivers: [],
     laps: []
   }
