@@ -9,8 +9,4 @@ router.delete('/delete/:id', raceSessionDelete);
 
 router.get('/', getRaces);
 
-router.get('/', (req, res) => {
-    res.json({ message: "Race routes are working!" });
-});
-
 module.exports = router;

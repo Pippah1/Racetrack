@@ -39,8 +39,9 @@ const addRace = (newRace) => {
 
 const deleteRace = (id) => {
   const io = getIo();
+  const raceId = parseInt(id);
 
-  const index = races.findIndex(race => race.id === id);
+  const index = races.findIndex(race => race.id === raceId);
   if (index !== -1) {
     races.splice(index, 1);
     if (io) {
