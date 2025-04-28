@@ -37,12 +37,18 @@ const addRace = (newRace) => {
   return newRace;
 }
 
-const deleteRace = () => {
+const deleteRace = (id) => {
   const io = getIo();
 
-  if (io) {
-    io.emit("race_update", races);
+  const index = races.findIndex(race => race.id === id);
+  if (index !== -1) {
+    races.splice(index, 1);
+    if (io) {
+      io.emit("race_update", races);
+      return true;
+    }
   }
+  return false;
 }
 
 module.exports = { getAllRaces, addRace, deleteRace };

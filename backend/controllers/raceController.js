@@ -27,8 +27,14 @@ const getRaces = (req, res) => {
 }
 
 const raceSessionDelete = (req, res) => {
-    const races = fetchAllRaces();
-    // more code here to delete
+    const { id } = req.params;
+    const deleted = deleteRace(id);
+
+    if (deleted) {
+        res.status(200).json({ success: true, message: 'Race deleted successfully.' });
+    } else {
+        res.status(404).json({ success: false, message: 'Race not found.' });
+    }
 }
 
-module.exports = { createRace, getRaces };
+module.exports = { createRace, getRaces, raceSessionDelete };

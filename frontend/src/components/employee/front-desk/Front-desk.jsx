@@ -18,7 +18,6 @@ const FrontDesk = () => {
 
     useEffect(() => {
       if (socket) {
-        console.log("Socket connected:", socket.id);
         socket.on("race_update", (updatedRaces) => {
           setRaces(updatedRaces);
         });
@@ -28,7 +27,7 @@ const FrontDesk = () => {
         if (socket) {
         socket.off("race_update");
         }
-      };
+      }
     }, [socket]);
 
     const createRace = async () => {
@@ -42,8 +41,19 @@ const FrontDesk = () => {
         setRaceName("");
     }
 
-    function deleteRace(index) {
-        setRaces(races.filter((_, i) => i !== index)); //vaja teha et deletib ka
+    const deleteRace = async (id) => {
+      const res = await fetch(`http://localhost:5000/api/races/delete/${id}`, {
+        method:  "DELETE",
+        headers: { "Content-Type": "application/json"},
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        console.log(data.message);
+      } else {
+        console.error(data.message);
+      }
     }
 
     return (
