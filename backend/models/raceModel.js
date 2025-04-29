@@ -8,8 +8,26 @@ let races = [
     id: 1,
     name: "Beachside Sprint",
     state: "PENDING",
-    drivers: [],
-    laps: []
+    drivers: [
+      {
+        id: 1,
+        driverName: "Madis",
+        carNumber: null,
+        totalLaps: 0
+      },
+      {
+        id: 2,
+        driverName: "Muido",
+        carNumber: null,
+        totalLaps: 0
+      },
+      {
+        id: 3,
+        driverName: "Armando",
+        carNumber: null,
+        totalLaps: 0
+      }
+    ]
   },
   {
     id: 2,

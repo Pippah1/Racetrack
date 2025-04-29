@@ -7,6 +7,9 @@ const FrontDesk = () => {
     const [raceName, setRaceName] = useState("");
     const [races, setRaces] = useState([]);
     const [selectedRace, setSelectedRace] = useState(null);
+
+    const [driverNameInput, setDriverNameInput] = useState("");
+    
     const socket = useSocket();
 
     useEffect(() => {
@@ -35,7 +38,7 @@ const FrontDesk = () => {
         if (!name) return;
         await fetch("http://localhost:5000/api/races/create", {
             method: "POST",
-            headers: { "Content-Type": "application/json"},
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name }),
         });
         setRaceName("");
@@ -44,8 +47,34 @@ const FrontDesk = () => {
     const deleteRace = async (id) => {
       const res = await fetch(`http://localhost:5000/api/races/delete/${id}`, {
         method:  "DELETE",
-        headers: { "Content-Type": "application/json"},
+        headers: { "Content-Type": "application/json" },
       });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        console.log(data.message);
+      } else {
+        console.error(data.message);
+      }
+    }
+
+    const addDriver = async () => {
+      const driverName = driverNameInput.trim();
+      if (!driverName) return;
+      await fetch("http://localhost:5000/api/drivers/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ driverName }),
+      })
+      setDriverNameInput("");
+    }
+
+    const deleteDriver = async (id) => {
+      const res = await fetch(`http://localhost:5000/api/drivers/delete/${id}`, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+      })
 
       const data = await res.json();
 
@@ -79,7 +108,7 @@ const FrontDesk = () => {
             </div>
             
             <ol id="list-container">
-                {races.map((race, index) => (
+                {races.map((race) => (
                   <li
                     key={race.id}
                     className="listItems"
@@ -107,9 +136,29 @@ const FrontDesk = () => {
                   <div className="insideModal">
                     <h3>{selectedRace.name}</h3>
                     <p>Status: {selectedRace.state}</p>
+                    <input
+                        id="input-box"
+                        value={driverNameInput}
+                        placeholder="Race name"
+                        onChange={e => setDriverNameInput(e.target.value)}
+                    />
+                    <button>
+                      Add driver
+                    </button>
                     <button onClick={() => setSelectedRace(null)} className="closeButtonModal">
                       Close
                     </button>
+                  </div>
+                  <div>
+                    <ol>
+                      {selectedRace.drivers.map((driver) => (
+                        <li
+                          key={driver.id}
+                        >
+                          <span>{driver.driverName}</span>
+                        </li>
+                      ))}
+                    </ol>
                   </div>
                 </div>
             )} 

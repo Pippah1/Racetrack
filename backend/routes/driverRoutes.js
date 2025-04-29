@@ -5,8 +5,8 @@ const express = require('express');
 const router = express.Router();
 
 
-router.get('/', getDrivers);
+//router.get('/', getDrivers);
 
-router.post('/', createDriver);
+//router.post('/add', addDriver);
 
 module.exports = router;

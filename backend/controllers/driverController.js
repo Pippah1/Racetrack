@@ -4,7 +4,9 @@
 
 const { getAllRaces: fetchAllRaces } = require('../models/raceModel');
 
-function addDriver(req, res) {
+let driverIdCounter = 5;
+
+const addDriver = (req, res) => {
   const { driverName } = req.body;
   const races = fetchAllRaces();
 
@@ -23,7 +25,7 @@ function addDriver(req, res) {
 
   const newDriver = {
     driverName,
-    carNumber: carNumber || Math.floor(Math.random() * 100) + 1,
+    carNumber: null,
     laps: 0,
     fastestLap: null,
   };
