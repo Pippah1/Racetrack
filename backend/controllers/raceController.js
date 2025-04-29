@@ -1,3 +1,7 @@
+//Deals with http requests
+//Validates input, uses model functions
+//Prepares and sends back responses (res.json, res.status, etc.)
+
 const { addRace, getAllRaces: fetchAllRaces, deleteRace } = require('../models/raceModel');
 
 let raceIdCounter = 4;

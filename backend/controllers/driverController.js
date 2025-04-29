@@ -1,3 +1,7 @@
+//Deals with http requests
+//Validates input, uses model functions
+//Prepares and sends back responses (res.json, res.status, etc.)
+
 const { getAllRaces: fetchAllRaces } = require('../models/raceModel');
 
 function addDriver(req, res) {
@@ -26,7 +30,7 @@ function addDriver(req, res) {
 
   race.drivers.push(newDriver);
   saveRaces();
-  
+
   console.log(`Added driver "${driverName}" to race ${raceId}`);
   return res.json({ success: true, driver: newDriver });
 }
