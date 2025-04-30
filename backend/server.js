@@ -30,7 +30,7 @@ app.use(express.json()); // Needed for parsing JSON requests
 
 app.use('/api/races', raceRoutes);
 
-app.use('api/drivers', driverRoutes);
+app.use('/api/drivers', driverRoutes);
 
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../frontend/public/index.html'));

@@ -59,13 +59,13 @@ const FrontDesk = () => {
       }
     }
 
-    const addDriver = async () => {
+    const addDriver = async (id) => {
       const driverName = driverNameInput.trim();
       if (!driverName) return;
-      await fetch("http://localhost:5000/api/drivers/add", {
+      await fetch(`http://localhost:5000/api/drivers/${id}/add`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ driverName }),
+        body: JSON.stringify({ driverName, raceId: id }),
       })
       setDriverNameInput("");
     }
@@ -101,7 +101,12 @@ const FrontDesk = () => {
                         placeholder="Race name"
                         onChange={e => setRaceName(e.target.value)}
                     />
-                    <button className="addSession-button" onClick={createRace}>
+                    <button className="addSession-button" onClick={() => {
+                          if (window.confirm("Are you sure you want to add a new race session?")) {
+                            createRace();
+                          }
+                        }
+                      }>
                         Add race
                     </button>
                 </div>
@@ -139,10 +144,10 @@ const FrontDesk = () => {
                     <input
                         id="input-box"
                         value={driverNameInput}
-                        placeholder="Race name"
+                        placeholder="Driver name"
                         onChange={e => setDriverNameInput(e.target.value)}
                     />
-                    <button>
+                    <button onClick={() => addDriver(selectedRace.id)}>
                       Add driver
                     </button>
                     <button onClick={() => setSelectedRace(null)} className="closeButtonModal">

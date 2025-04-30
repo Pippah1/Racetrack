@@ -3,11 +3,13 @@
 //Prepares and sends back responses (res.json, res.status, etc.)
 
 const { getAllRaces: fetchAllRaces } = require('../models/raceModel');
+const { addDriverToRace } = require('../models/driverModel');
+
 
 let driverIdCounter = 5;
 
 const addDriver = (req, res) => {
-  const { driverName } = req.body;
+  const { driverName, raceId } = req.body;
   const races = fetchAllRaces();
 
   const race = races.find((r) => r.id === parseInt(raceId, 10));
@@ -24,14 +26,14 @@ const addDriver = (req, res) => {
   }
 
   const newDriver = {
-    driverName,
+    id: driverIdCounter++,
+    driverName: driverName,
     carNumber: null,
     laps: 0,
     fastestLap: null,
   };
 
-  race.drivers.push(newDriver);
-  saveRaces();
+  addDriverToRace(raceId, newDriver);
 
   console.log(`Added driver "${driverName}" to race ${raceId}`);
   return res.json({ success: true, driver: newDriver });
