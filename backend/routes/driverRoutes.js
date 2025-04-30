@@ -4,13 +4,11 @@
 
 const express = require('express');
 const router = express.Router();
-const { getDrivers, addDriver } = require('../controllers/driverController');
+const { addDriver } = require('../controllers/driverController');
 const { driverDelete } = require('../controllers/driverController');
 
 router.post('/:raceId/add', addDriver);
 
-//router.delete('/delete/:id', driverDelete);
-
-//router.get('/', getDrivers);
+router.delete('/:raceId/delete/:driverId', driverDelete);
 
 module.exports = router;

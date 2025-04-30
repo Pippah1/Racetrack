@@ -3,10 +3,10 @@
 //Prepares and sends back responses (res.json, res.status, etc.)
 
 const { getAllRaces: fetchAllRaces } = require('../models/raceModel');
-const { addDriverToRace } = require('../models/driverModel');
+const { addDriverToRace, deleteDriver } = require('../models/driverModel');
 
 
-let driverIdCounter = 5;
+let driverIdCounter = 20;
 
 const addDriver = (req, res) => {
   const { driverName, raceId } = req.body;
@@ -39,4 +39,15 @@ const addDriver = (req, res) => {
   return res.json({ success: true, driver: newDriver });
 }
 
-module.exports = { addDriver };
+const driverDelete = (req, res) => {
+  const { raceId, driverId } = req.params;
+  const deleted = deleteDriver(raceId, driverId);
+
+  if (deleted) {
+    res.status(200).json({ success: true, message: 'Driver deleted successfully.' });
+  } else {
+    res.status(404).json({ success: false, message: 'Driver not found.' });
+  }
+}
+
+module.exports = { addDriver, driverDelete };

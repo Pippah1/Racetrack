@@ -23,6 +23,10 @@ const FrontDesk = () => {
       if (socket) {
         socket.on("race_update", (updatedRaces) => {
           setRaces(updatedRaces);
+          if (selectedRace) {
+            const updateSelectedRace = updatedRaces.find(r => r.id === selectedRace.id);
+            setSelectedRace(updateSelectedRace || null);
+          }
         });
       }
 
@@ -31,7 +35,7 @@ const FrontDesk = () => {
         socket.off("race_update");
         }
       }
-    }, [socket]);
+    }, [socket, selectedRace]);
 
     const createRace = async () => {
         const name = raceName.trim();
@@ -70,8 +74,8 @@ const FrontDesk = () => {
       setDriverNameInput("");
     }
 
-    const deleteDriver = async (id) => {
-      const res = await fetch(`http://localhost:5000/api/drivers/delete/${id}`, {
+    const deleteDriver = async (raceId, driverId) => {
+      const res = await fetch(`http://localhost:5000/api/drivers/${raceId}/delete/${driverId}`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
       })
@@ -142,7 +146,7 @@ const FrontDesk = () => {
                     <h3>{selectedRace.name}</h3>
                     <p>Status: {selectedRace.state}</p>
                     <input
-                        id="input-box"
+                        id={`input-box-${selectedRace.id}`}
                         value={driverNameInput}
                         placeholder="Driver name"
                         onChange={e => setDriverNameInput(e.target.value)}
@@ -161,6 +165,13 @@ const FrontDesk = () => {
                           key={driver.id}
                         >
                           <span>{driver.driverName}</span>
+                          <button onClick={(e) => {
+                            if (window.confirm("Are you sure you want to delete this driver?")) {
+                              deleteDriver(selectedRace.id, driver.id);
+                            }
+                          }}>
+                            Delete driver
+                          </button>
                         </li>
                       ))}
                     </ol>
