@@ -90,97 +90,98 @@ const FrontDesk = () => {
     }
 
     return (
-        <div className="frontBody">
-            <header className="controlHeader">
-                <h1>Front Desk</h1>
-                <a href="/" className="homeLink">🏠 Homepage</a>
-            </header>
-
-            <div className="frontRaceAdd">
-                <h1>Add new race session</h1>
-                <div>
-                    <input
-                        id="input-box"
-                        value={raceName}
-                        placeholder="Race name"
-                        onChange={e => setRaceName(e.target.value)}
-                    />
-                    <button className="addSession-button" onClick={() => {
-                          if (window.confirm("Are you sure you want to add a new race session?")) {
-                            createRace();
-                          }
-                        }
-                      }>
-                        Add race
-                    </button>
-                </div>
+      <div className="frontBody">
+        <header className="controlHeader">
+            <h1>Front Desk</h1>
+            <a href="/" className="homeLink">🏠 Homepage</a>
+        </header>
+        <div className="frontRaceAdd">
+            <h1>Add new race session</h1>
+            <div>
+                <input
+                    id="input-box"
+                    value={raceName}
+                    placeholder="Race name"
+                    onChange={e => setRaceName(e.target.value)}
+                />
+                <button className="addSession-button" onClick={() => {
+                      if (window.confirm("Are you sure you want to add a new race session?")) {
+                        createRace();
+                      }
+                    }
+                  }>
+                    Add race
+                </button>
             </div>
-            
-            <ol id="list-container">
-                {races.map((race) => (
-                  <li
-                    key={race.id}
-                    className="listItems"
-                    onClick={() => setSelectedRace(race)}
-                  >
-                    <span>{race.name}</span>
-                    <button
-                      className="deleteButtons"
-                      onClick={(e) => {
-                        e.stopPropagation(); // so it doesn't open modal
-                        if (window.confirm("Are you sure you want to delete this race?")) {
-                          deleteRace(race.id);
-                        }
-                      }}
-                    >
-                      Delete
-                    </button>
-                  </li>
-                ))}
-            </ol>
-            
-
-            {selectedRace && (
-                <div className="detailModal">
-                  <div className="insideModal">
-                    <h3>{selectedRace.name}</h3>
-                    <p>Status: {selectedRace.state}</p>
-                    <input
-                        id={`input-box-${selectedRace.id}`}
-                        value={driverNameInput}
-                        placeholder="Driver name"
-                        onChange={e => setDriverNameInput(e.target.value)}
-                    />
-                    <button onClick={() => addDriver(selectedRace.id)}>
-                      Add driver
-                    </button>
-                    <button onClick={() => setSelectedRace(null)} className="closeButtonModal">
-                      Close
-                    </button>
-                  </div>
-                  <div>
-                    <ol>
-                      {selectedRace.drivers.map((driver) => (
-                        <li
-                          key={driver.id}
-                        >
-                          <span>{driver.driverName}</span>
-                          <button onClick={(e) => {
-                            if (window.confirm("Are you sure you want to delete this driver?")) {
-                              deleteDriver(selectedRace.id, driver.id);
-                            }
-                          }}>
-                            Delete driver
-                          </button>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                </div>
-            )} 
-   
         </div>
-    );
+        
+        <ol id="list-container">
+            {races.map((race) => (
+              <li
+                key={race.id}
+                className="listItems"
+                onClick={() => setSelectedRace(race)}
+              >
+                <span>{race.name}</span>
+                <button
+                  className="deleteButtons"
+                  onClick={(e) => {
+                    e.stopPropagation(); // so it doesn't open modal
+                    if (window.confirm("Are you sure you want to delete this race?")) {
+                      deleteRace(race.id);
+                    }
+                  }}
+                >
+                  Delete
+                </button>
+              </li>
+            ))}
+        </ol>
+        
+        {selectedRace && (
+          <div className="detailModal">
+            <div className="insideModal">
+              <h3>{selectedRace.name}</h3>
+              <p>Status: {selectedRace.state}</p>
+              <input
+                  id={`input-box-${selectedRace.id}`}
+                  value={driverNameInput}
+                  placeholder="Driver name"
+                  onChange={e => setDriverNameInput(e.target.value)}
+              />
+              <button onClick={() => addDriver(selectedRace.id)}>
+                Add driver
+              </button>
+              <div>
+                <ol>
+                  {selectedRace.drivers.map((driver) => (
+                    <li
+                      className="driverList"
+                      key={driver.id}
+                    >
+                      <span>{driver.driverName}</span>
+                      <button onClick={(e) => {
+                        if (window.confirm("Are you sure you want to delete this driver?")) {
+                          deleteDriver(selectedRace.id, driver.id);
+                        }
+                      }}>
+                        Delete driver
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <div className="InsideCloseModal">
+              <button onClick={() => setSelectedRace(null)} className="closeButtonModal">
+                  Close
+                </button>
+              </div>
+            </div>
+          </div>
+        )} 
+
+      </div>
+  );
 };
 
 export default FrontDesk;

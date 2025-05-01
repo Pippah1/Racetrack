@@ -17,7 +17,7 @@ const addDriver = (req, res) => {
   if (race.state !== 'PENDING') {
     return res.status(400).json({
       success: false,
-      message: 'Cannot add drivers after the race has started/finished',
+      message: 'Cannot add drivers after the race has started/finished'
     });
   }
 
