@@ -10,21 +10,21 @@ let races = [
     state: "PENDING",
     drivers: [
       {
-        id: 15,
+        id: 200,
         driverName: "Madis",
-        carNumber: null,
+        carNumber: 34,
         totalLaps: 0
       },
       {
-        id: 16,
+        id: 300,
         driverName: "Muido",
-        carNumber: null,
+        carNumber: 21,
         totalLaps: 0
       },
       {
-        id: 17,
+        id: 210,
         driverName: "Armando",
-        carNumber: null,
+        carNumber: 69,
         totalLaps: 0
       }
     ]

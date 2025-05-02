@@ -6,13 +6,18 @@ const { getAllRaces: fetchAllRaces } = require('../models/raceModel');
 const { addDriverToRace, editDriverToRace, deleteDriver } = require('../models/driverModel');
 
 
-let driverIdCounter = 20;
+let driverIdCounter = 101;
 
 const addDriver = (req, res) => {
   const { driverName, raceId } = req.body;
   const races = fetchAllRaces();
 
   const race = races.find((r) => r.id === parseInt(raceId, 10));
+
+  let randomCarNumber;
+  do {
+    randomCarNumber = Math.floor(Math.random() * 100) + 1;
+  } while (race.drivers.some(driver => driver.carNumber === randomCarNumber));
 
   if (race.state !== 'PENDING') {
     return res.status(400).json({
@@ -28,7 +33,7 @@ const addDriver = (req, res) => {
   const newDriver = {
     id: driverIdCounter++,
     driverName: driverName,
-    carNumber: null,
+    carNumber: randomCarNumber,
     laps: 0,
     fastestLap: null,
   };
