@@ -23,6 +23,24 @@ const addDriverToRace = (raceId, newDriver) => {
   return newDriver;
 }
 
+const editDriverToRace = (raceId, driverId, newDriverName) => {
+  const races = fetchAllRaces();
+  const race = races.find((r) => r.id === parseInt(raceId, 10));
+
+  if (!race) return false;
+
+  const driver = race.drivers.find((d) => d.id === parseInt(driverId, 10));
+  driver.driverName = newDriverName;
+
+  const io = getIo();
+
+  if (io) {
+    io.emit("race_update", races);
+  }
+
+  return newDriverName;
+}
+
 const deleteDriver = (raceId, driverId) => {
   const races = fetchAllRaces();
   const io = getIo();
@@ -43,4 +61,4 @@ const deleteDriver = (raceId, driverId) => {
   return false;
 }
 
-module.exports = {addDriverToRace, deleteDriver}
+module.exports = {addDriverToRace, editDriverToRace, deleteDriver}

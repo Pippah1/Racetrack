@@ -9,6 +9,8 @@ const FrontDesk = () => {
     const [selectedRace, setSelectedRace] = useState(null);
 
     const [driverNameInput, setDriverNameInput] = useState("");
+    const [selectEditDriver, setSelectEditDriver] = useState(null);
+    const [driverEditInput, setDriverEditInput] = useState("");
     
     const socket = useSocket();
 
@@ -72,6 +74,17 @@ const FrontDesk = () => {
         body: JSON.stringify({ driverName, raceId: id }),
       })
       setDriverNameInput("");
+    }
+
+    const editDriver = async (raceId, driverId) => {
+      const newDriverName = driverEditInput.trim();
+      if (!newDriverName) return;
+      await fetch(`http://localhost:5000/api/drivers/${raceId}/edit/${driverId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ newDriverName }),
+      })
+      setDriverEditInput("");
     }
 
     const deleteDriver = async (raceId, driverId) => {
@@ -153,19 +166,47 @@ const FrontDesk = () => {
                 Add driver
               </button>
               <div>
-                <ol>
+                <ol className="driver-List-container">
                   {selectedRace.drivers.map((driver) => (
                     <li
-                      className="driverList"
+                      className="driverItems"
                       key={driver.id}
                     >
                       <span>{driver.driverName}</span>
+
+                      {selectEditDriver?.id !== driver.id &&(
+                        <button
+                          onClick={() => setSelectEditDriver(driver)}
+                        >
+                          Edit
+                        </button>
+                      )}
+
+                      {selectEditDriver?.id === driver.id && (
+                        <div>
+                          <input 
+                            id="driver-edit"
+                            placeholder={driver.driverName}                            
+                            onChange={(e) => setDriverEditInput(e.target.value)} />
+                          <button
+                            onClick={() => {
+                              editDriver(selectedRace.id, driver.id);
+                              setSelectEditDriver(null);
+                            }}
+                          >
+                            Save
+                          </button>
+                        </div>
+                      )}
+
                       <button onClick={(e) => {
+                        e.stopPropagation();
                         if (window.confirm("Are you sure you want to delete this driver?")) {
                           deleteDriver(selectedRace.id, driver.id);
-                        }
-                      }}>
-                        Delete driver
+                        }                        
+                      }}
+                      className="xDelete">
+                        X
                       </button>
                     </li>
                   ))}
@@ -178,8 +219,7 @@ const FrontDesk = () => {
               </div>
             </div>
           </div>
-        )} 
-
+        )}
       </div>
   );
 };

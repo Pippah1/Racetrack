@@ -3,7 +3,7 @@
 //Prepares and sends back responses (res.json, res.status, etc.)
 
 const { getAllRaces: fetchAllRaces } = require('../models/raceModel');
-const { addDriverToRace, deleteDriver } = require('../models/driverModel');
+const { addDriverToRace, editDriverToRace, deleteDriver } = require('../models/driverModel');
 
 
 let driverIdCounter = 20;
@@ -39,6 +39,36 @@ const addDriver = (req, res) => {
   return res.json({ success: true, driver: newDriver });
 }
 
+const editDriver = (req, res) => {
+  const { newDriverName } = req.body;
+  const { raceId, driverId } = req.params;
+  const races = fetchAllRaces();
+
+  const race = races.find((r) => r.id === parseInt(raceId, 10));
+
+  if (race.state !== 'PENDING') {
+    return res.status(400).json({
+      success: false,
+      message: 'Cannot edit drivers after the race has started/finished'
+    });
+  }
+
+  if (race.drivers.some((d) => d.driverName === newDriverName)) {
+    return res.status(400).json({ success: false, message: 'Driver name already exists' });
+  }
+
+  const driver = race.drivers.find((d) => d.id === parseInt(driverId, 10));
+
+  driver.driverName = newDriverName;
+  editDriverToRace(raceId, driverId, driver.driverName);
+
+  res.status(200).json({
+    success: true,
+    message: "Driver updated successfully",
+    updatedDriver: driver
+  });
+}
+
 const driverDelete = (req, res) => {
   const { raceId, driverId } = req.params;
   const deleted = deleteDriver(raceId, driverId);
@@ -50,4 +80,4 @@ const driverDelete = (req, res) => {
   }
 }
 
-module.exports = { addDriver, driverDelete };
+module.exports = { addDriver, editDriver, driverDelete };
