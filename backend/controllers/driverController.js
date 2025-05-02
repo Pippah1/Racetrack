@@ -14,6 +14,13 @@ const addDriver = (req, res) => {
 
   const race = races.find((r) => r.id === parseInt(raceId, 10));
 
+  if (race.drivers.length >= 8) {
+    return res.status(400).json({
+      success: false,
+      message: 'There are already 8 drivers in this race'
+    });
+  }
+
   let randomCarNumber;
   do {
     randomCarNumber = Math.floor(Math.random() * 100) + 1;
