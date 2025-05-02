@@ -17,16 +17,20 @@ const FrontDesk = () => {
     useEffect(() => {
       fetch("http://localhost:5000/api/races")
         .then(res => res.json())
-        .then(setRaces)
+        .then(races => {
+          const activeRaces = races.filter(race => race.state !== "FINISHED");
+          setRaces(activeRaces);
+        })
         .catch(console.error);
     }, [socket]);
 
     useEffect(() => {
       if (socket) {
         socket.on("race_update", (updatedRaces) => {
-          setRaces(updatedRaces);
+          const filteredRaces = updatedRaces.filter(race => race.state !== "FINISHED");
+          setRaces(filteredRaces);
           if (selectedRace) {
-            const updateSelectedRace = updatedRaces.find(r => r.id === selectedRace.id);
+            const updateSelectedRace = filteredRaces.find(r => r.id === selectedRace.id);
             setSelectedRace(updateSelectedRace || null);
           }
         });
