@@ -1,6 +1,5 @@
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import "./Front-desk.css";
-import { useState } from 'react';
 import { useSocket } from "../../../hooks/socket";
 
 const FrontDesk = () => {

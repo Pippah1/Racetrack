@@ -1,7 +1,37 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useSocket } from "../../../hooks/socket";
 import "./Race-control.css";
 
 const Racecontrol = () => {
+
+    const [races, setRaces] = useState([]);
+
+    const socket = useSocket();
+
+    useEffect(() => {
+      fetch("http://localhost:5000/api/races")
+        .then(res => res.json())
+        .then(races => {
+          const activeRaces = races.filter(race => race.state !== "FINISHED");
+          setRaces(activeRaces);
+        })
+        .catch(console.error);
+    }, [socket]);
+
+    useEffect(() => {
+      if (socket) {
+        socket.on("race_update", (updatedRaces) => {
+          const filteredRaces = updatedRaces.filter(race => race.state !== "FINISHED");
+          setRaces(filteredRaces);
+        });
+      }
+
+      return () => {
+        if (socket) {
+        socket.off("race_update");
+        }
+      }
+    }, [socket]);
 
     const [raceMode, setRaceMode] = useState("Safe");
     
