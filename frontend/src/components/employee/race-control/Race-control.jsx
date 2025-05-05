@@ -5,6 +5,7 @@ import "./Race-control.css";
 const Racecontrol = () => {
 
     const [races, setRaces] = useState([]);
+    const [selectedRace, setSelectedRace] = useState(null);
 
     const socket = useSocket();
 
@@ -59,40 +60,33 @@ const Racecontrol = () => {
                                 <th>Race Session</th>
                                 <th>Driver</th>
                                 <th>Car</th>
+                                <th>Race state</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <td colSpan={3}>Session 1-ACTIVE RACE</td>
-                            </tr>
-                            <tr>
-                                <td>Session 1</td>
-                                <td>Andri</td>
-                                <td>Audi</td>
-                            </tr>
-                            <tr>
-                                <td>Session 1</td>
-                                <td>Rasmus</td>
-                                <td>Skoda</td>
-                            </tr>
-
-                            <tr>
-                                <td colSpan={3}>Session 2-random stuff</td>
-                            </tr>
-                            <tr>
-                                <td>Session 2</td>
-                                <td>Leclerc</td>
-                                <td>Ferrari</td>
-                            </tr>
-                            <tr>
-                                <td>Session 2</td>
-                                <td>Norris</td>
-                                <td>McLaren</td>
-                            </tr>
-                        </tbody>
+                        {races.map((race) => (
+                            <tbody
+                                key={race.id}
+                                className="racesTable"
+                                onClick={() => setSelectedRace(race)}
+                            >
+                                {race.drivers.map((driver, i) => (
+                                    <tr key={driver.driverId || i}>
+                                        <td>{i === 0 ? race.name : ""}</td>
+                                        <td>{driver.driverName}</td>
+                                        <td>{driver.carNumber}</td>
+                                        <td>{i === 0 ? race.state : ""}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        ))}
                     </table>
-
                 </div>
+
+                {selectedRace && (
+                    <div>
+                        
+                    </div>
+                )}
 
                 <div className="controlStats">
                     <div className="controlStat">
