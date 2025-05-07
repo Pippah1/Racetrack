@@ -46,67 +46,19 @@ const Racecontrol = () => {
 
     return (
         <div className="controlBody">
-            <div>
-                <header className="controlHeader">
-                    <h1>Race Control</h1>
-                    <a href="/" className="homeLink">🏠 Homepage</a>
-                </header>
-                <div>
-                    <h3>Race Sessions (midagi lambist)</h3>
 
-                    <table className="controlTable">
-                        <thead className="controlThead">
-                            <tr>
-                                <th>Race Session</th>
-                                <th>Driver</th>
-                                <th>Car</th>
-                                <th>Race state</th>
-                            </tr>
-                        </thead>
-                        {races.map((race) => (
-                            <tbody
-                                key={race.id}
-                                className="racesTable"
-                                onClick={() => setSelectedRace(race)}
-                            >
-                                {race.drivers.map((driver, i) => (
-                                    <tr key={driver.driverId || i}>
-                                        <td>{i === 0 ? race.name : ""}</td>
-                                        <td>{driver.driverName}</td>
-                                        <td>{driver.carNumber}</td>
-                                        <td>{i === 0 ? race.state : ""}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        ))}
-                    </table>
+            <header className="controlHeader">
+                <h1>Race Control</h1>
+                <a href="/" className="homeLink">🏠 Homepage</a>
+            </header>
+
+            <div className="controlRace">
+                <div className="raceInfoContainer">
+                    <span>Racename</span>
+                    <span>{raceMode}</span>
+                    <span>Timer</span>
                 </div>
-
-                {selectedRace && (
-                    <div>
-                        
-                    </div>
-                )}
-
-                <div className="controlStats">
-                    <div className="controlStat">
-                        <h3>Race Timer</h3>
-                        <p>timer(peab tegema)</p>
-                    </div>
-
-                    <div className="controlStat">
-                        <h3>Race mode status</h3>
-                        <p>{raceMode}</p>
-                    </div>
-
-                    <div className="controlStat">
-                        <h3>Current Lap</h3>
-                        <p>jälle vaja midagi teha</p>
-                    </div>
-                </div>
-
                 <div className="flagContainer">
-                    <h2>Flag Control</h2>
                     <div className="controlFlags">
                         <button className="controlSafe" id="controlFlag" onClick={() => updateRaceMode("Safe")}>Safe</button>
                         <button className="controlHazard" id="controlFlag" onClick={() => updateRaceMode("Hazard")}>Hazard</button>
@@ -114,27 +66,51 @@ const Racecontrol = () => {
                         <button className="controlFinish" id="controlFlag" onClick={() => updateRaceMode("Finish")}>Finish</button>
                     </div>
                 </div>
+            </div>
 
-                <div className="sessionContainer">
-                    <div className="sessionControl">
-                        <h2>Start Race</h2>
-                        <button>Start</button>
-                    </div>
+            <div className="raceSessions">
+                <h2>Race Sessions</h2>
+                <table className="controlTable">
+                    <thead className="controlThead">
+                        <tr>
+                            <th>Race Session</th>
+                            <th>Race state</th>
+                        </tr>
+                    </thead>
+                    {races.map((race) => (
+                        <tbody
+                            key={race.id}
+                            className="racesTable"
+                            onClick={() => setSelectedRace(race)}
+                        >
+                            <tr>
+                                <td>{race.name}</td>
+                                <td>{race.state}</td>
+                            </tr>
+                        </tbody>
+                    ))}
+                </table>
+            </div>
 
-                    <div className="sessionControl">
-                        <h2>Finish Race</h2>
-                        <button>End</button>
-                    </div>
+            <div className="lapTimes">
+                <h2>Lap times</h2>
+                <thead className="controlThead">
+                    <tr>
+                        <th>Driver</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody
+                    className="racesTable"
+                >
+                    <tr>
+                        <td>Andri</td>
+                        <td>1:34</td>
+                    </tr>
+                </tbody>
+            </div>
 
-                    <div className="sessionControl">
-                        <h2>End Session</h2>
-                        <button>End Session</button>
-                    </div>
-
-                </div>
-                
-            </div>    
-        </div>
+        </div>             
     );
 }
 
