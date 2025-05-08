@@ -2,7 +2,7 @@
 //Validates input, uses model functions
 //Prepares and sends back responses (res.json, res.status, etc.)
 
-const { addRace, getAllRaces: fetchAllRaces, deleteRace } = require('../models/raceModel');
+const { addRace, getAllRaces: fetchAllRaces, editStateToRace, deleteRace } = require('../models/raceModel');
 
 let raceIdCounter = 4;
 
@@ -30,6 +30,28 @@ const getRaces = (req, res) => {
     res.json(races);
 }
 
+const ongoingRace = (req, res) => {
+    const { raceId } = req.params;
+    const races = fetchAllRaces();
+    const race = races.find((r) => r.id === parseInt(raceId, 10));
+
+    if (!race) {
+        return res.status(404).json({ message: "Race not found" });
+    }
+
+    const newState = "ONGOING"
+
+    race.state = newState;
+
+    const updated = editStateToRace(raceId, race.state);
+
+    if (updated) {
+        return res.status(200).json({ success: true, message: 'Race has been set to ongoing.'})
+    } else {
+        return res.status(500).json({ success: false, message: "Failed to update race state." });
+    }
+}
+
 const raceSessionDelete = (req, res) => {
     const { id } = req.params;
     const deleted = deleteRace(id);
@@ -41,4 +63,4 @@ const raceSessionDelete = (req, res) => {
     }
 }
 
-module.exports = { createRace, getRaces, raceSessionDelete };
+module.exports = { createRace, getRaces, ongoingRace, raceSessionDelete };

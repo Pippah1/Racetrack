@@ -58,6 +58,23 @@ const addRace = (newRace) => {
   return newRace;
 }
 
+const editStateToRace = (raceId, newState) => {
+  const races = getAllRaces();
+  const race = races.find((r) => r.id === parseInt(raceId, 10));
+
+  if (!race) return false;
+
+  race.state = newState;
+
+  const io = getIo();
+  
+  if (io) {
+    io.emit("race_update", races);
+  }
+
+  return newState;
+}
+
 const deleteRace = (id) => {
   const io = getIo();
   const raceId = parseInt(id);
@@ -73,4 +90,4 @@ const deleteRace = (id) => {
   return false;
 }
 
-module.exports = { getAllRaces, addRace, deleteRace };
+module.exports = { getAllRaces, addRace, editStateToRace, deleteRace };

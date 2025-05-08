@@ -53,8 +53,8 @@ const FrontDesk = () => {
         setRaceName("");
     }
 
-    const deleteRace = async (id) => {
-      const res = await fetch(`http://localhost:5000/api/races/delete/${id}`, {
+    const deleteRace = async (raceId) => {
+      const res = await fetch(`http://localhost:5000/api/races/delete/${raceId}`, {
         method:  "DELETE",
         headers: { "Content-Type": "application/json" },
       });
@@ -71,22 +71,40 @@ const FrontDesk = () => {
     const addDriver = async (id) => {
       const driverName = driverNameInput.trim();
       if (!driverName) return;
-      await fetch(`http://localhost:5000/api/drivers/${id}/add`, {
+      const res = await fetch(`http://localhost:5000/api/drivers/${id}/add`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ driverName, raceId: id }),
       })
+
+      const data = await res.json();
+
+      if (res.ok) {
+        console.log(data.message);
+      } else {
+        console.error(data.message);
+      }
+      
       setDriverNameInput("");
     }
 
     const editDriver = async (raceId, driverId) => {
       const newDriverName = driverEditInput.trim();
       if (!newDriverName) return;
-      await fetch(`http://localhost:5000/api/drivers/${raceId}/edit/${driverId}`, {
+      const res = await fetch(`http://localhost:5000/api/drivers/${raceId}/edit/${driverId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ newDriverName }),
       })
+
+      const data = await res.json();
+
+      if (res.ok) {
+        console.log(data.message);
+      } else {
+        console.error(data.message);
+      }
+
       setDriverEditInput("");
     }
 
@@ -216,7 +234,7 @@ const FrontDesk = () => {
                 </ol>
               </div>
               <div className="InsideCloseModal">
-              <button onClick={() => setSelectedRace(null)} className="closeButtonModal">
+                <button onClick={() => setSelectedRace(null)} className="closeButtonModal">
                   Close
                 </button>
               </div>

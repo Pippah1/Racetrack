@@ -6,6 +6,7 @@ const Racecontrol = () => {
 
     const [races, setRaces] = useState([]);
     const [selectedRace, setSelectedRace] = useState(null);
+    const [raceMode, setRaceMode] = useState("Safe");
 
     const socket = useSocket();
 
@@ -24,6 +25,10 @@ const Racecontrol = () => {
         socket.on("race_update", (updatedRaces) => {
           const filteredRaces = updatedRaces.filter(race => race.state !== "FINISHED");
           setRaces(filteredRaces);
+          if (selectedRace) {
+            const updateSelectedRace = filteredRaces.find(r => r.id === selectedRace.id);
+            setSelectedRace(updateSelectedRace || null);
+          }
         });
       }
 
@@ -32,9 +37,22 @@ const Racecontrol = () => {
         socket.off("race_update");
         }
       }
-    }, [socket]);
+    }, [socket, selectedRace]);
 
-    const [raceMode, setRaceMode] = useState("Safe");
+    const setAsOngoing = async (raceId) => {
+        const res = await fetch(`http://localhost:5000/api/races/start/${raceId}`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+        })
+
+        const data = await res.json();
+
+        if (res.ok) {
+            console.log(data.message);
+        } else {
+            console.error(data.message);
+        }
+    }
     
     function updateRaceMode(status) {
         if (raceMode === status) {
@@ -46,18 +64,28 @@ const Racecontrol = () => {
 
     return (
         <div className="controlBody">
-
             <header className="controlHeader">
                 <h1>Race Control</h1>
                 <a href="/" className="homeLink">🏠 Homepage</a>
             </header>
 
             <div className="controlRace">
-                <div className="raceInfoContainer">
-                    <span>Racename</span>
-                    <span>{raceMode}</span>
-                    <span>Timer</span>
-                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Race</th>
+                            <th>Race state</th>
+                            <th>Timer</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Beachside sprint</td>
+                            <td>{raceMode}</td>
+                            <td>1:55</td>
+                        </tr>
+                    </tbody>
+                </table>
                 <div className="flagContainer">
                     <div className="controlFlags">
                         <button className="controlSafe" id="controlFlag" onClick={() => updateRaceMode("Safe")}>Safe</button>
@@ -68,48 +96,82 @@ const Racecontrol = () => {
                 </div>
             </div>
 
-            <div className="raceSessions">
-                <h2>Race Sessions</h2>
-                <table className="controlTable">
-                    <thead className="controlThead">
-                        <tr>
-                            <th>Race Session</th>
-                            <th>Race state</th>
-                        </tr>
-                    </thead>
-                    {races.map((race) => (
+            <div className="bottomContainer">
+                <div className="raceSessions">
+                    <h2>Race Sessions</h2>
+                    <table className="controlTable">
+                        <thead className="controlThead">
+                            <tr>
+                                <th>Race Session</th>
+                                <th>Race state</th>
+                            </tr>
+                        </thead>
+                        <tbody className="racesTable">
+                            {races.map((race) => (
+                                <tr key={race.id} onClick={() => setSelectedRace(race)}>
+                                    <td>{race.name}</td>
+                                    <td>{race.state}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+
+                <div className="lapTimes">
+                    <h2>Lap times</h2>
+                    <table className="controlTable">
+                        <thead className="controlThead">
+                            <tr>
+                                <th>Driver</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
                         <tbody
-                            key={race.id}
                             className="racesTable"
-                            onClick={() => setSelectedRace(race)}
                         >
                             <tr>
-                                <td>{race.name}</td>
-                                <td>{race.state}</td>
+                                <td>Andri</td>
+                                <td>1:34</td>
                             </tr>
                         </tbody>
-                    ))}
-                </table>
-            </div>
+                    </table>
+                </div>
 
-            <div className="lapTimes">
-                <h2>Lap times</h2>
-                <thead className="controlThead">
-                    <tr>
-                        <th>Driver</th>
-                        <th>Time</th>
-                    </tr>
-                </thead>
-                <tbody
-                    className="racesTable"
-                >
-                    <tr>
-                        <td>Andri</td>
-                        <td>1:34</td>
-                    </tr>
-                </tbody>
-            </div>
+                {selectedRace && (
+                    <div className="detailModal">
+                        <div className="insideModal">
+                            <h3>{selectedRace.name}</h3>
+                            <p>Status: {selectedRace.state}</p>
 
+                            <div>
+                                <ol>
+                                    {selectedRace.drivers.map((driver) => (
+                                        <li
+                                          className="driverItems"
+                                          key={driver.id}
+                                        >
+                                          <span>{driver.driverName}</span>
+                                        </li>
+                                    ))}
+                                </ol>
+
+                                <button onClick={async () => {
+                                    if (window.confirm("Are you sure you want to set this race as ongoing?")) {
+                                        setAsOngoing(selectedRace.id);
+                                    }
+                                }}>
+                                    Set as ongoing race
+                                </button>
+                            </div>
+                            <div className="InsideCloseModal">
+                                <button onClick={() => setSelectedRace(null)} className="closeButtonModal">
+                                  Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                )}
+            </div>
         </div>             
     );
 }

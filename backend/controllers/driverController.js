@@ -45,10 +45,13 @@ const addDriver = (req, res) => {
     fastestLap: null,
   };
 
-  addDriverToRace(raceId, newDriver);
+  const added = addDriverToRace(raceId, newDriver);
 
-  console.log(`Added driver "${driverName}" to race ${raceId}`);
-  return res.json({ success: true, driver: newDriver });
+  if (added) {
+    return res.status(200).json({ success: true, message: `Driver "${driverName}" added to race successfully.` });
+  } else {
+    return res.status(404).json({ success: false, message: 'Failed to add driver.' });
+  }
 }
 
 const editDriver = (req, res) => {
@@ -72,17 +75,29 @@ const editDriver = (req, res) => {
   const driver = race.drivers.find((d) => d.id === parseInt(driverId, 10));
 
   driver.driverName = newDriverName;
-  editDriverToRace(raceId, driverId, driver.driverName);
+  const edited = editDriverToRace(raceId, driverId, driver.driverName);
 
-  res.status(200).json({
-    success: true,
-    message: "Driver updated successfully",
-    updatedDriver: driver
-  });
+  if (edited) {
+    return res.status(200).json({ success: true, message: `Driver name has been edited to race successfully.` });
+  } else {
+    return res.status(404).json({ success: false, message: 'Failed to edit driver.' });
+  }
 }
 
 const driverDelete = (req, res) => {
   const { raceId, driverId } = req.params;
+
+  const races = fetchAllRaces();
+
+  const race = races.find((r) => r.id === parseInt(raceId, 10));
+
+  if (race.state !== 'PENDING') {
+    return res.status(400).json({
+      success: false,
+      message: 'Cannot edit drivers after the race has started/finished'
+    });
+  }
+
   const deleted = deleteDriver(raceId, driverId);
 
   if (deleted) {

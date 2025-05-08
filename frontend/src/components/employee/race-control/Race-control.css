@@ -1,12 +1,12 @@
 .controlBody {
-    background: #212121 no-repeat center center fixed;
+    background: pink no-repeat center center fixed;
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    min-height: 100vh;
     padding: 80px 20px 20px;
     overflow-x: hidden;
+    height: 100vh;
 }
 
 .homeLink {
@@ -27,29 +27,14 @@
 .controlRace {
     display: flex;
     flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    max-width: 100vw;
-    padding: 20px 40px;
     gap: 5px;
-}
-
-.raceInfoContainer {
-    font-size: 2rem;
-    font-weight: bold;
-    background: red;
+    background-color: rgb(153, 151, 151);
     border-radius: 15px;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    padding: 12px;
-    width: 100%;
+    padding: 20px 60px;
 }
 
 .flagContainer {
-    background: gray;
-    border-radius: 15px;
-    padding: 12px;
+    padding: 15px;
     width: 100%;
 }
 
@@ -57,13 +42,13 @@
     display: flex;
     flex-direction: row;
     justify-content: center;
-    gap: 70px;
+    gap: 50px;
     align-items: center;
     flex-wrap: wrap;
 }
 
 #controlFlag {
-    padding: 15px 25px;
+    padding: 20px 40px;
     border-radius: 8px;
     font-weight: bold;
     font-size: 1.5rem;
@@ -86,4 +71,67 @@
     background-image: linear-gradient(45deg, #808080 25%, transparent 25%), linear-gradient(-45deg, #808080 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #808080 75%), linear-gradient(-45deg, transparent 75%, #808080 75%);
     background-size: 20px 20px;
     background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+}
+
+.bottomContainer {
+    display: flex;
+    flex-direction: row;
+    gap: 4rem;
+    align-items: flex-start;
+    width: 100%;
+    padding: 10px 40px;
+    box-sizing: border-box;
+    background-color: rgb(153, 151, 151);;
+    border-radius: 15px;
+    margin-top: 2rem;
+}
+
+.controlTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: sans-serif;
+    background-color: #f9f9f9;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.raceSessions {
+    flex: 2;
+}
+
+.lapTimes {
+    flex: 1;
+}
+
+.controlThead {
+    background-color: #333;
+    color: white;
+    text-align: center;
+}
+
+.controlThead th {
+    padding: 20px 70px;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+
+.racesTable tr {
+    border-bottom: 1px solid #ddd;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.racesTable tr:hover {
+    background-color: #f1f1f1;
+}
+
+.racesTable td {
+    padding: 15px 40px;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.racesTable:last-child tr:last-child {
+    border-bottom: none;
 }
