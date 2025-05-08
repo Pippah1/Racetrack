@@ -7,6 +7,7 @@ const Racecontrol = () => {
     const [races, setRaces] = useState([]);
     const [selectedRace, setSelectedRace] = useState(null);
     const [raceMode, setRaceMode] = useState("Safe");
+    const [ongoingRace, setOngoingRace] = useState (null);
 
     const socket = useSocket();
 
@@ -16,6 +17,14 @@ const Racecontrol = () => {
         .then(races => {
           const activeRaces = races.filter(race => race.state !== "FINISHED");
           setRaces(activeRaces);
+
+          const ongoing = races.find(race => race.state === "ONGOING");
+
+          if (ongoing) {
+            setOngoingRace(ongoing);
+          } else {
+            setOngoingRace(null);
+          }
         })
         .catch(console.error);
     }, [socket]);
@@ -25,10 +34,14 @@ const Racecontrol = () => {
         socket.on("race_update", (updatedRaces) => {
           const filteredRaces = updatedRaces.filter(race => race.state !== "FINISHED");
           setRaces(filteredRaces);
+
           if (selectedRace) {
             const updateSelectedRace = filteredRaces.find(r => r.id === selectedRace.id);
             setSelectedRace(updateSelectedRace || null);
           }
+
+          const ongoing = updatedRaces.find(race => race.state === "ONGOING");
+          setOngoingRace(ongoing || null);
         });
       }
 
@@ -40,6 +53,13 @@ const Racecontrol = () => {
     }, [socket, selectedRace]);
 
     const setAsOngoing = async (raceId) => {
+
+        const findOngoing = races.find((race) => race.state === "ONGOING");
+        if (findOngoing) {
+            alert("There is already a race ongoing!")
+            return;
+        }
+
         const res = await fetch(`http://localhost:5000/api/races/start/${raceId}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
@@ -69,32 +89,40 @@ const Racecontrol = () => {
                 <a href="/" className="homeLink">🏠 Homepage</a>
             </header>
 
-            <div className="controlRace">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Race</th>
-                            <th>Race state</th>
-                            <th>Timer</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>Beachside sprint</td>
-                            <td>{raceMode}</td>
-                            <td>1:55</td>
-                        </tr>
-                    </tbody>
-                </table>
-                <div className="flagContainer">
-                    <div className="controlFlags">
-                        <button className="controlSafe" id="controlFlag" onClick={() => updateRaceMode("Safe")}>Safe</button>
-                        <button className="controlHazard" id="controlFlag" onClick={() => updateRaceMode("Hazard")}>Hazard</button>
-                        <button className="controlDanger" id="controlFlag" onClick={() => updateRaceMode("Danger")}>Danger</button>
-                        <button className="controlFinish" id="controlFlag" onClick={() => updateRaceMode("Finish")}>Finish</button>
+            {!ongoingRace && (
+                <div className="controlRace"> 
+                    <h1>No ongoing race</h1> 
+                </div>
+            )}
+
+            {ongoingRace && (
+                <div className="controlRace">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Race</th>
+                                <th>Race state</th>
+                                <th>Timer</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>{ongoingRace.name}</td>
+                                <td>{raceMode}</td>
+                                <td>TIMER NOT DONE</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div className="flagContainer">
+                        <div className="controlFlags">
+                            <button className="controlSafe" id="controlFlag" onClick={() => updateRaceMode("Safe")}>Safe</button>
+                            <button className="controlHazard" id="controlFlag" onClick={() => updateRaceMode("Hazard")}>Hazard</button>
+                            <button className="controlDanger" id="controlFlag" onClick={() => updateRaceMode("Danger")}>Danger</button>
+                            <button className="controlFinish" id="controlFlag" onClick={() => updateRaceMode("Finish")}>Finish</button>
+                        </div>
                     </div>
                 </div>
-            </div>
+            )}
 
             <div className="bottomContainer">
                 <div className="raceSessions">
@@ -117,25 +145,36 @@ const Racecontrol = () => {
                     </table>
                 </div>
 
-                <div className="lapTimes">
-                    <h2>Lap times</h2>
-                    <table className="controlTable">
-                        <thead className="controlThead">
-                            <tr>
-                                <th>Driver</th>
-                                <th>Time</th>
-                            </tr>
-                        </thead>
-                        <tbody
-                            className="racesTable"
-                        >
-                            <tr>
-                                <td>Andri</td>
-                                <td>1:34</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+                {!ongoingRace && (
+                    <div className="lapTimes">
+                        <h2>Lap times</h2>
+                        <h1>No ongoing race</h1>
+                    </div>
+                )}
+
+                {ongoingRace && (
+                    <div className="lapTimes">
+                        <h2>Lap times</h2>
+                        <table className="controlTable">
+                            <thead className="controlThead">
+                                <tr>
+                                    <th>Driver</th>
+                                    <th>Time</th>
+                                </tr>
+                            </thead>
+                            <tbody
+                                className="racesTable"
+                            >
+                                {ongoingRace.drivers.map((driver) => (
+                                <tr key={driver.id}>
+                                    <td>{driver.driverName}</td>
+                                    <td>POLE VALMA</td>
+                                </tr>
+                            ))}
+                            </tbody>
+                        </table>
+                    </div>
+                )}
 
                 {selectedRace && (
                     <div className="detailModal">
