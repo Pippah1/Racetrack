@@ -3,245 +3,277 @@ import "./Front-desk.css";
 import { useSocket } from "../../../hooks/socket";
 
 const FrontDesk = () => {
-    const [raceName, setRaceName] = useState("");
-    const [races, setRaces] = useState([]);
-    const [selectedRace, setSelectedRace] = useState(null);
+  const [raceName, setRaceName] = useState("");
+  const [races, setRaces] = useState([]);
+  const [selectedRace, setSelectedRace] = useState(null);
 
-    const [driverNameInput, setDriverNameInput] = useState("");
-    const [selectEditDriver, setSelectEditDriver] = useState(null);
-    const [driverEditInput, setDriverEditInput] = useState("");
-    
-    const socket = useSocket();
+  // New state for Info modal
+  const [infoRace, setInfoRace] = useState(null);
 
-    useEffect(() => {
-      fetch("http://localhost:5000/api/races")
-        .then(res => res.json())
-        .then(races => {
-          const activeRaces = races.filter(race => race.state !== "FINISHED");
-          setRaces(activeRaces);
-        })
-        .catch(console.error);
-    }, [socket]);
+  const [driverNameInput, setDriverNameInput] = useState("");
+  const [selectEditDriver, setSelectEditDriver] = useState(null);
+  const [driverEditInput, setDriverEditInput] = useState("");
 
-    useEffect(() => {
-      if (socket) {
-        socket.on("race_update", (updatedRaces) => {
-          const filteredRaces = updatedRaces.filter(race => race.state !== "FINISHED");
-          setRaces(filteredRaces);
-          if (selectedRace) {
-            const updateSelectedRace = filteredRaces.find(r => r.id === selectedRace.id);
-            setSelectedRace(updateSelectedRace || null);
-          }
-        });
-      }
+  const socket = useSocket();
 
-      return () => {
-        if (socket) {
-        socket.off("race_update");
+  useEffect(() => {
+    fetch("http://localhost:5000/api/races")
+      .then(res => res.json())
+      .then(races => {
+        const activeRaces = races.filter(race => race.state !== "FINISHED");
+        setRaces(activeRaces);
+      })
+      .catch(console.error);
+  }, [socket]);
+
+  useEffect(() => {
+    if (socket) {
+      socket.on("race_update", (updatedRaces) => {
+        const filteredRaces = updatedRaces.filter(race => race.state !== "FINISHED");
+        setRaces(filteredRaces);
+        if (selectedRace) {
+          const updateSelectedRace = filteredRaces.find(r => r.id === selectedRace.id);
+          setSelectedRace(updateSelectedRace || null);
         }
-      }
-    }, [socket, selectedRace]);
-
-    const createRace = async () => {
-        const name = raceName.trim();
-        if (!name) return;
-        await fetch("http://localhost:5000/api/races/create", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ name }),
-        });
-        setRaceName("");
-    }
-
-    const deleteRace = async (raceId) => {
-      const res = await fetch(`http://localhost:5000/api/races/delete/${raceId}`, {
-        method:  "DELETE",
-        headers: { "Content-Type": "application/json" },
       });
-
-      const data = await res.json();
-
-      if (res.ok) {
-        console.log(data.message);
-      } else {
-        console.error(data.message);
-      }
     }
 
-    const addDriver = async (id) => {
-      const driverName = driverNameInput.trim();
-      if (!driverName) return;
-      const res = await fetch(`http://localhost:5000/api/drivers/${id}/add`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ driverName, raceId: id }),
-      })
-
-      const data = await res.json();
-
-      if (res.ok) {
-        console.log(data.message);
-      } else {
-        console.error(data.message);
-      }
-      
-      setDriverNameInput("");
-    }
-
-    const editDriver = async (raceId, driverId) => {
-      const newDriverName = driverEditInput.trim();
-      if (!newDriverName) return;
-      const res = await fetch(`http://localhost:5000/api/drivers/${raceId}/edit/${driverId}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ newDriverName }),
-      })
-
-      const data = await res.json();
-
-      if (res.ok) {
-        console.log(data.message);
-      } else {
-        console.error(data.message);
-      }
-
-      setDriverEditInput("");
-    }
-
-    const deleteDriver = async (raceId, driverId) => {
-      const res = await fetch(`http://localhost:5000/api/drivers/${raceId}/delete/${driverId}`, {
-        method: "DELETE",
-        headers: { "Content-Type": "application/json" },
-      })
-
-      const data = await res.json();
-
-      if (res.ok) {
-        console.log(data.message);
-      } else {
-        console.error(data.message);
+    return () => {
+      if (socket) {
+        socket.off("race_update");
       }
     }
+  }, [socket, selectedRace]);
 
-    return (
-      <div className="frontBody">
-        <header className="controlHeader">
-            <h1>Front Desk</h1>
-            <a href="/" className="homeLink">🏠 Homepage</a>
-        </header>
-        <div className="frontRaceAdd">
-            <h1>Add new race session</h1>
-            <div>
-                <input
-                    id="input-box"
-                    value={raceName}
-                    placeholder="Race name"
-                    onChange={e => setRaceName(e.target.value)}
-                />
-                <button className="addSession-button" onClick={() => {
-                      if (window.confirm("Are you sure you want to add a new race session?")) {
-                        createRace();
-                      }
-                    }
-                  }>
-                    Add race
-                </button>
-            </div>
+  const createRace = async () => {
+    const name = raceName.trim();
+    if (!name) return;
+    await fetch("http://localhost:5000/api/races/create", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name }),
+    });
+    setRaceName("");
+  }
+
+  const deleteRace = async (raceId) => {
+    const res = await fetch(`http://localhost:5000/api/races/delete/${raceId}`, {
+      method:  "DELETE",
+      headers: { "Content-Type": "application/json" },
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+      console.log(data.message);
+    } else {
+      console.error(data.message);
+    }
+  }
+
+  const addDriver = async (id) => {
+    const driverName = driverNameInput.trim();
+    if (!driverName) return;
+    const res = await fetch(`http://localhost:5000/api/drivers/${id}/add`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ driverName, raceId: id }),
+    })
+
+    const data = await res.json();
+
+    if (res.ok) {
+      console.log(data.message);
+    } else {
+      console.error(data.message);
+    }
+
+    setDriverNameInput("");
+  }
+
+  const editDriver = async (raceId, driverId) => {
+    const newDriverName = driverEditInput.trim();
+    if (!newDriverName) return;
+    const res = await fetch(`http://localhost:5000/api/drivers/${raceId}/edit/${driverId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ newDriverName }),
+    })
+
+    const data = await res.json();
+
+    if (res.ok) {
+      console.log(data.message);
+    } else {
+      console.error(data.message);
+    }
+
+    setDriverEditInput("");
+  }
+
+  const deleteDriver = async (raceId, driverId) => {
+    const res = await fetch(`http://localhost:5000/api/drivers/${raceId}/delete/${driverId}`, {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+    })
+
+    const data = await res.json();
+
+    if (res.ok) {
+      console.log(data.message);
+    } else {
+      console.error(data.message);
+    }
+  }
+
+  return (
+    <div className="frontBody">
+      <header className="controlHeader">
+        <h1>Front Desk</h1>
+        <a href="/" className="homeLink">🏠 Homepage</a>
+      </header>
+      <div className="frontRaceAdd">
+        <h1>Add new race session</h1>
+        <div>
+          <input
+            id="input-box"
+            value={raceName}
+            placeholder="Race name"
+            onChange={e => setRaceName(e.target.value)}
+          />
+          <button className="addSession-button" onClick={() => {
+            if (window.confirm("Are you sure you want to add a new race session?")) {
+              createRace();
+            }
+          }
+          }>
+            Add race
+          </button>
         </div>
-        
-        <ol id="list-container">
-            {races.map((race) => (
-              <li
-                key={race.id}
-                className="listItems"
-                onClick={() => setSelectedRace(race)}
+      </div>
+
+      <ol id="list-container">
+        {races.map(race => (
+          <li key={race.id} className="listItems">
+            <span>{race.name}</span>
+            <div className="listActions">
+              <button
+                className="infoButton"
+                onClick={e => {
+                  e.stopPropagation()
+                  setInfoRace(race)
+                }}
               >
-                <span>{race.name}</span>
-                <button
-                  className="deleteButtons"
-                  onClick={(e) => {
-                    e.stopPropagation(); // so it doesn't open modal
-                    if (window.confirm("Are you sure you want to delete this race?")) {
-                      deleteRace(race.id);
-                    }
-                  }}
-                >
-                  Delete
-                </button>
-              </li>
-            ))}
-        </ol>
-        
-        {selectedRace && (
-          <div className="detailModal">
-            <div className="insideModal">
-              <h3>{selectedRace.name}</h3>
-              <p>Status: {selectedRace.state}</p>
-              <input
-                  id={`input-box-${selectedRace.id}`}
-                  value={driverNameInput}
-                  placeholder="Driver name"
-                  onChange={e => setDriverNameInput(e.target.value)}
-              />
-              <button onClick={() => addDriver(selectedRace.id)}>
-                Add driver
+                ℹ️
               </button>
-              <div>
-                <ol className="driver-List-container">
-                  {selectedRace.drivers.map((driver) => (
-                    <li
-                      className="driverItems"
-                      key={driver.id}
-                    >
-                      <span>{driver.driverName}</span>
+              <button
+                className="viewMoreButton"
+                onClick={e => {
+                  e.stopPropagation()
+                  setSelectedRace(race)
+                }}
+              >
+                Add Driver(s)
+              </button>
+              <button
+                className="deleteButtons"
+                onClick={e => {
+                  e.stopPropagation()
+                  if (window.confirm("Are you sure you want to delete this race?")) {
+                    deleteRace(race.id)
+                  }
+                }}
+              >
+                Delete
+              </button>
+            </div>
+          </li>
+        ))}
+      </ol>
 
-                      {selectEditDriver?.id !== driver.id &&(
-                        <button
-                          onClick={() => setSelectEditDriver(driver)}
-                        >
-                          Edit
-                        </button>
-                      )}
 
-                      {selectEditDriver?.id === driver.id && (
-                        <div>
-                          <input 
-                            id="driver-edit"
-                            placeholder={driver.driverName}                            
-                            onChange={(e) => setDriverEditInput(e.target.value)} />
-                          <button
-                            onClick={() => {
-                              editDriver(selectedRace.id, driver.id);
-                              setSelectEditDriver(null);
-                            }}
-                          >
-                            Save
-                          </button>
-                        </div>
-                      )}
+      {selectedRace && (
+        <div className="detailModal">
+          <div className="insideModal">
+            <h3>{selectedRace.name}</h3>
+            <p>{selectedRace.state}</p>
+            <input
+              id={`input-box-${selectedRace.id}`}
+              value={driverNameInput}
+              placeholder="Driver name"
+              onChange={e => setDriverNameInput(e.target.value)}
+            />
+            <button onClick={() => addDriver(selectedRace.id)}
+                    className="addDriverButton">
+              Add driver
+            </button>
+            <div>
+              <ol className="driver-List-container">
+                {selectedRace.drivers.map((driver) => (
+                  <li
+                    className="driverItems"
+                    key={driver.id}
+                  >
+                    <span>{driver.driverName}</span>
 
-                      <button onClick={(e) => {
-                        e.stopPropagation();
-                        if (window.confirm("Are you sure you want to delete this driver?")) {
-                          deleteDriver(selectedRace.id, driver.id);
-                        }                        
-                      }}
-                      className="xDelete">
-                        X
+                    {selectEditDriver?.id !== driver.id &&(
+                      <button
+                        onClick={() => setSelectEditDriver(driver)}
+                        className="editButton">
+                        Edit
                       </button>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-              <div className="InsideCloseModal">
-                <button onClick={() => setSelectedRace(null)} className="closeButtonModal">
-                  Close
-                </button>
-              </div>
+                    )}
+
+                    {selectEditDriver?.id === driver.id && (
+                      <div>
+                        <input
+                          id="driver-edit"
+                          placeholder={driver.driverName}
+                          onChange={(e) => setDriverEditInput(e.target.value)} />
+                        <button
+                          onClick={() => {
+                            editDriver(selectedRace.id, driver.id);
+                            setSelectEditDriver(null);
+                          }}
+                        className="saveButton">
+                          Save
+                        </button>
+                      </div>
+                    )}
+
+                    <button onClick={(e) => {
+                      e.stopPropagation();
+                      if (window.confirm("Are you sure you want to delete this driver?")) {
+                        deleteDriver(selectedRace.id, driver.id);
+                      }
+                    }}
+                            className="xDelete">
+                      X
+                    </button>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="InsideCloseModal">
+              <button onClick={() => setSelectedRace(null)} className="closeButtonModal">
+                Close
+              </button>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
+
+      {infoRace && (
+        <div className="infoModal" onClick={() => setInfoRace(null)}>
+          <div className="infoContent" onClick={e => e.stopPropagation()}>
+            <h3>{infoRace.name}</h3>
+            <p><em>{infoRace.state}</em></p>
+            <p>Drivers: {infoRace.drivers.length}</p>
+            <button className="closeInfoButton" onClick={() => setInfoRace(null)}>Close</button>
+          </div>
+        </div>
+      )}
+    </div>
   );
 };
 
