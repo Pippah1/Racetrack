@@ -3,7 +3,7 @@
 //http://localhost:3000/api/races
 
 const express = require('express');
-const { createRace, getRaces, ongoingRace } = require('../controllers/raceController');
+const { createRace, getRaces, ongoingRace, startRace } = require('../controllers/raceController');
 const { raceSessionDelete } = require('../controllers/raceController');
 const router = express.Router();
 
@@ -11,7 +11,9 @@ router.post('/create', createRace);
 
 router.delete('/delete/:id', raceSessionDelete);
 
-router.patch('/start/:raceId', ongoingRace);
+router.patch('/ongoing/:raceId', ongoingRace);
+
+router.patch('/start/:raceId', startRace);
 
 router.get('/', getRaces);
 

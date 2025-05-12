@@ -70,6 +70,10 @@ const editStateToRace = (raceId, newState) => {
   
   if (io) {
     io.emit("race_update", races);
+
+    if (newState === "STARTED") {
+      io.emit("race:start", { raceId });
+    }
   }
 
   return newState;
