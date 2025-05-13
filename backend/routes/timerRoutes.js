@@ -6,6 +6,6 @@ const express = require('express');
 const { startTimer } = require('../controllers/timerController');
 const router = express.Router();
 
-router.post('/start', startTimer);
+router.post('/start/:raceId', startTimer);
 
 module.exports = router;

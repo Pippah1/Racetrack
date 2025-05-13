@@ -62,6 +62,10 @@ const startRace = (req, res) => {
         return res.status(404).json({ message: "Race not found" });
     }
 
+    if (race.state === "STARTED") {
+        return res.status(400).json({ success: false, message: "Race has already started." });
+    }
+
     const newState = "STARTED";
     const safeFlag = "Safe";
 

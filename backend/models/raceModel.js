@@ -29,6 +29,7 @@ let races = [
       }
     ],
     flag: "",
+    timer: [],
     laps: []
   },
   {
@@ -80,7 +81,7 @@ const editStateToRace = (raceId, newState, safeFlag) => {
     io.emit("race_update", races);
 
     if (newState === "STARTED") {
-      io.emit("race:start", { raceId });
+      io.emit("race:start", raceId );
       io.emit("race:flag", race.flag );
     }
   }

@@ -55,25 +55,29 @@ const Racecontrol = () => {
   useEffect(() => {
     if (!socket) return;
 
-    const startTimer = async () => {
-      const res = await fetch(`http://localhost:5000/api/races/timer/start`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-    })
+    const handleRaceStart = async (raceId) => {
+      const startTimer = async () => {
+        const res = await fetch(`http://localhost:5000/api/timer/start/${raceId}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        });
 
-    const data = await res.json();
+        const data = await res.json();
 
-    if (res.ok) {
-      console.log(data.message);
-    } else {
-      console.error(data.message);
-    }
-    }
+        if (res.ok) {
+          console.log(data.message);
+        } else {
+          console.error(data.message);
+        }
+      };
 
-    socket.on("race:start", startTimer);
+      startTimer();
+    };
+
+    socket.on("race:start", handleRaceStart);
 
     return () => {
-      socket.off("race:start", startTimer);
+      socket.off("race:start", handleRaceStart);
     }
   }, [socket])
 

@@ -1,6 +1,6 @@
 //Maps URL paths to the correct controller functions
 //Sets up routes (e.g., POST /create, DELETE /:id)
-//http://localhost:3000/api/races
+//http://localhost:5000/api/races
 
 const express = require('express');
 const { createRace, getRaces, ongoingRace, startRace, changeFlag } = require('../controllers/raceController');
