@@ -6,6 +6,7 @@ const { Server } = require('socket.io');
 const { initSocket } = require('./socketio/socketManager');
 const raceRoutes = require('./routes/raceRoutes');
 const driverRoutes = require('./routes/driverRoutes');
+const timerRoutes = require('./routes/timerRoutes');
 const cors = require('cors');
 
 dotenv.config();
@@ -31,6 +32,8 @@ app.use(express.json()); // Needed for parsing JSON requests
 app.use('/api/races', raceRoutes);
 
 app.use('/api/drivers', driverRoutes);
+
+app.use('/api/timer', timerRoutes)
 
 app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../frontend/public/index.html'));

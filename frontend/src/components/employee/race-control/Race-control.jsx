@@ -54,6 +54,31 @@ const Racecontrol = () => {
 
   useEffect(() => {
     if (!socket) return;
+
+    const startTimer = async () => {
+      const res = await fetch(`http://localhost:5000/api/races/timer/start`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+    })
+
+    const data = await res.json();
+
+    if (res.ok) {
+      console.log(data.message);
+    } else {
+      console.error(data.message);
+    }
+    }
+
+    socket.on("race:start", startTimer);
+
+    return () => {
+      socket.off("race:start", startTimer);
+    }
+  }, [socket])
+
+  useEffect(() => {
+    if (!socket) return;
  
     const handleRaceFlag = (flag) => {
       if (flag) {
