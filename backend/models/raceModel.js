@@ -27,13 +27,16 @@ let races = [
         carNumber: 69,
         totalLaps: 0
       }
-    ]
+    ],
+    flag: "",
+    laps: []
   },
   {
     id: 2,
     name: "Desert Rally",
     state: "PENDING",
     drivers: [],
+    flag: "",
     laps: []
   },
   {
@@ -41,6 +44,7 @@ let races = [
     name: "Night Thunder",
     state: "FINISHED",
     drivers: [],
+    flag: "",
     laps: []
   }
 ];
@@ -58,13 +62,17 @@ const addRace = (newRace) => {
   return newRace;
 }
 
-const editStateToRace = (raceId, newState) => {
+const editStateToRace = (raceId, newState, safeFlag) => {
   const races = getAllRaces();
   const race = races.find((r) => r.id === parseInt(raceId, 10));
 
   if (!race) return false;
 
   race.state = newState;
+
+  if (safeFlag) {
+    race.flag = safeFlag;
+  }
 
   const io = getIo();
   
@@ -73,10 +81,32 @@ const editStateToRace = (raceId, newState) => {
 
     if (newState === "STARTED") {
       io.emit("race:start", { raceId });
+      io.emit("race:flag", race.flag );
     }
   }
 
   return newState;
+}
+
+const editFlagToRace = (raceId, raceStatus) => {
+  const races = getAllRaces();
+  const race = races.find((r) => r.id === parseInt(raceId, 10));
+
+  if (!race) return false;
+
+  const validFlags = ["Safe", "Hazard", "Danger", "Finish"];
+
+  if (!validFlags.includes(raceStatus)) return false;
+
+  race.flag = raceStatus;
+
+  const io = getIo();
+  
+  if (io) {
+    io.emit("race:flag", race.flag );
+  }
+
+  return raceStatus;
 }
 
 const deleteRace = (id) => {
@@ -94,4 +124,4 @@ const deleteRace = (id) => {
   return false;
 }
 
-module.exports = { getAllRaces, addRace, editStateToRace, deleteRace };
+module.exports = { getAllRaces, addRace, editStateToRace, editFlagToRace, deleteRace };

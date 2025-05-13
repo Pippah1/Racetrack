@@ -2,7 +2,7 @@
 //Validates input, uses model functions
 //Prepares and sends back responses (res.json, res.status, etc.)
 
-const { addRace, getAllRaces: fetchAllRaces, editStateToRace, deleteRace } = require('../models/raceModel');
+const { addRace, getAllRaces: fetchAllRaces, editStateToRace, editFlagToRace, deleteRace } = require('../models/raceModel');
 
 let raceIdCounter = 4;
 
@@ -17,6 +17,7 @@ const createRace = (req, res) => {
         name,
         state: 'PENDING',
         drivers: [],
+        flag: "",
         laps: []
     };
 
@@ -62,15 +63,43 @@ const startRace = (req, res) => {
     }
 
     const newState = "STARTED";
+    const safeFlag = "Safe";
 
     race.state = newState;
+    race.flag = safeFlag
 
-    const updated = editStateToRace(raceId, race.state);
+    const updated = editStateToRace(raceId, race.state, race.flag);
 
     if (updated) {
         return res.status(200).json({ success: true, message: 'Race has been started.'})
     } else {
         return res.status(500).json({ success: false, message: "Failed to update race state." });
+    }
+}
+
+const changeFlag = (req, res) => {
+    const { raceId } = req.params;
+    const races = fetchAllRaces();
+    const race = races.find((r) => r.id === parseInt(raceId, 10));
+
+    if (!race) {
+        return res.status(404).json({ message: "Race not found" });
+    }
+
+    const { raceStatus } = req.body;
+
+    if (!raceStatus) {
+        return res.status(404).json({ message: "Flag not found" });
+    }
+
+    race.flag = raceStatus;
+
+    const updatedFlag = editFlagToRace(raceId, race.flag);
+
+    if (updatedFlag) {
+        return res.status(200).json({ success: true, message: `Race flag has been changed to ${raceStatus}.`})
+    } else {
+        return res.status(500).json({ success: false, message: "Failed to update race flag." });
     }
 }
 
@@ -85,4 +114,4 @@ const raceSessionDelete = (req, res) => {
     }
 }
 
-module.exports = { createRace, getRaces, ongoingRace, startRace, raceSessionDelete };
+module.exports = { createRace, getRaces, ongoingRace, startRace, changeFlag, raceSessionDelete };

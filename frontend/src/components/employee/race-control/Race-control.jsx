@@ -6,7 +6,7 @@ const Racecontrol = () => {
 
   const [races, setRaces] = useState([]);
   const [selectedRace, setSelectedRace] = useState(null);
-  const [raceMode, setRaceMode] = useState("Safe");
+  const [raceMode, setRaceMode] = useState("");
   const [ongoingRace, setOngoingRace] = useState (null);
 
   const socket = useSocket();
@@ -18,10 +18,10 @@ const Racecontrol = () => {
         const activeRaces = races.filter(race => race.state !== "FINISHED");
         setRaces(activeRaces);
 
-        const ongoing = races.find(race => race.state === "ONGOING" || "STARTED");
+        const ongoingOrStarted = activeRaces.find(race => race.state === "ONGOING" || race.state === "STARTED");
 
-        if (ongoing) {
-          setOngoingRace(ongoing);
+        if (ongoingOrStarted) {
+          setOngoingRace(ongoingOrStarted);
         } else {
           setOngoingRace(null);
         }
@@ -40,7 +40,7 @@ const Racecontrol = () => {
           setSelectedRace(updateSelectedRace || null);
         }
 
-        const ongoing = updatedRaces.find(race => race.state === "ONGOING" || "STARTED");
+        const ongoing = updatedRaces.find(race => race.state === "ONGOING" || race.state === "STARTED");
         setOngoingRace(ongoing || null);
       });
     }
@@ -52,9 +52,25 @@ const Racecontrol = () => {
     }
   }, [socket, selectedRace]);
 
+  useEffect(() => {
+    if (!socket) return;
+ 
+    const handleRaceFlag = (flag) => {
+      if (flag) {
+        setRaceMode(`${flag}`);
+      }
+    }
+
+    socket.on("race:flag", handleRaceFlag);
+
+    return () => {
+      socket.off("race:flag", handleRaceFlag);
+    }
+  }, [socket])
+
   const setAsOngoing = async (raceId) => {
 
-    const findOngoing = races.find((race) => race.state === "ONGOING" || "STARTED");
+    const findOngoing = races.find((race) => race.state === "ONGOING" || race.state === "STARTED");
     if (findOngoing) {
       alert("There is already a race ongoing!")
       return;
@@ -89,15 +105,25 @@ const Racecontrol = () => {
     }
   }
 
-  function updateRaceMode(status) {
-    if (raceMode === status) {
-      alert(`Race mode has already been set to ${status}!`)
+  const updateRaceMode = async (raceStatus, raceId) => {
+    if (raceMode === raceStatus) {
+      alert(`Race mode has already been set to ${raceStatus}!`)
       return;
     }
-    setRaceMode(status);
-  }
+    const res = await fetch(`http://localhost:5000/api/races/flag/${raceId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ raceStatus }),
+    })
 
-  const displayMode = raceMode.charAt(0).toUpperCase() + raceMode.slice(1);
+    const data = await res.json();
+
+    if (res.ok) {
+      console.log(data.message);
+    } else {
+      console.error(data.message);
+    }
+  }
 
   return (
     <div className="controlBody" data-state={raceMode.toLowerCase()}>
@@ -125,7 +151,7 @@ const Racecontrol = () => {
             <tbody>
             <tr>
               <td>{ongoingRace.name}</td>
-              <td>{displayMode}</td>
+              <td>{raceMode}</td>
               <td>TIMER NOT DONE</td>
             </tr>
             </tbody>
@@ -133,10 +159,10 @@ const Racecontrol = () => {
           <div className="flagContainer">
             <div className="controlFlags">
               <button onClick={async () => setAsStarted(ongoingRace.id)}>START RACE!!!!!!!!!</button>
-              <button className="controlSafe" id="controlFlag" onClick={() => updateRaceMode("Safe")}>Safe</button>
-              <button className="controlHazard" id="controlFlag" onClick={() => updateRaceMode("Hazard")}>Hazard</button>
-              <button className="controlDanger" id="controlFlag" onClick={() => updateRaceMode("Danger")}>Danger</button>
-              <button className="controlFinish" id="controlFlag" onClick={() => updateRaceMode("Finish")}>Finish</button>
+              <button className="controlSafe" id="controlFlag" onClick={() => updateRaceMode("Safe", ongoingRace.id)}>Safe</button>
+              <button className="controlHazard" id="controlFlag" onClick={() => updateRaceMode("Hazard", ongoingRace.id)}>Hazard</button>
+              <button className="controlDanger" id="controlFlag" onClick={() => updateRaceMode("Danger", ongoingRace.id)}>Danger</button>
+              <button className="controlFinish" id="controlFlag" onClick={() => updateRaceMode("Finish", ongoingRace.id)}>Finish</button>
             </div>
           </div>
         </div>
