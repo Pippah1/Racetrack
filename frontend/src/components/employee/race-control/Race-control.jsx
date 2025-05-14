@@ -8,6 +8,7 @@ const Racecontrol = () => {
   const [selectedRace, setSelectedRace] = useState(null);
   const [raceMode, setRaceMode] = useState("");
   const [ongoingRace, setOngoingRace] = useState (null);
+  const [timeRemaining, setTimeRemaining] = useState(null);
 
   const socket = useSocket();
 
@@ -79,6 +80,32 @@ const Racecontrol = () => {
     return () => {
       socket.off("race:start", handleRaceStart);
     }
+  }, [socket])
+
+  useEffect(() => {
+    if (!socket) return;
+
+    const handleTimerUpdate = ({ raceId, remaining}) => {
+      setTimeRemaining(remaining);
+    };
+
+    const handleTimerStop = () => {
+    
+    };
+
+    const handleTimerEnd = () => {
+    
+    };
+
+    socket.on("timer:update", handleTimerUpdate);
+    socket.on("timer:stop", handleTimerStop);
+    socket.on("timer:end", handleTimerEnd);
+
+    return () => {
+    socket.off("timer:update", handleTimerUpdate);
+    socket.off("timer:stop", handleTimerStop);
+    socket.off("timer:end", handleTimerEnd);
+    };
   }, [socket])
 
   useEffect(() => {
@@ -181,7 +208,10 @@ const Racecontrol = () => {
             <tr>
               <td>{ongoingRace.name}</td>
               <td>{raceMode}</td>
-              <td>TIMER NOT DONE</td>
+              <td>Time left: {timeRemaining !== null
+                ? `${Math.floor(timeRemaining / 60)}:${(timeRemaining % 60).toString().padStart(2, "0")}`
+                : "Not started"}
+              </td>
             </tr>
             </tbody>
           </table>

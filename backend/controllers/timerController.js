@@ -13,11 +13,12 @@ const startTimer = (req, res) => {
     }
 
     const raceTimer = {
-        id: timerId++,
-        startTime: Date.now(),
-        endtime: null,
-        timeRemaining: null,
-        duration: 10
+      id: timerId++,
+      startTime: Date.now(),
+      endtime: null,
+      remaining: 10,
+      duration: 10 * 60,
+      state: "RUNNING"
     };
 
     const added = addTimerToRace(raceId, raceTimer);
