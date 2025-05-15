@@ -19,7 +19,7 @@ const Racecontrol = () => {
         const activeRaces = races.filter(race => race.state !== "FINISHED");
         setRaces(activeRaces);
 
-        const ongoingOrStarted = activeRaces.find(race => race.state === "ONGOING" || race.state === "STARTED");
+        const ongoingOrStarted = activeRaces.find(race => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE");
 
         if (ongoingOrStarted) {
           setOngoingRace(ongoingOrStarted);
@@ -41,7 +41,7 @@ const Racecontrol = () => {
           setSelectedRace(updateSelectedRace || null);
         }
 
-        const ongoing = updatedRaces.find(race => race.state === "ONGOING" || race.state === "STARTED");
+        const ongoing = updatedRaces.find(race => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE");
         setOngoingRace(ongoing || null);
       });
     }
@@ -160,6 +160,21 @@ const Racecontrol = () => {
     }
   }
 
+  const setAsCompleted = async (raceId) => {
+    const res = await fetch(`http://localhost:5000/api/races/complete/${raceId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+    })
+
+    const data = await res.json();
+
+    if (res.ok) {
+      console.log(data.message);
+    } else {
+      console.error(data.message);
+    }
+  }
+
   const updateRaceMode = async (raceStatus, raceId) => {
     if (raceMode === raceStatus) {
       alert(`Race mode has already been set to ${raceStatus}!`)
@@ -221,6 +236,7 @@ const Racecontrol = () => {
               <button className="controlHazard" id="controlFlag" onClick={() => updateRaceMode("Hazard", ongoingRace.id)}>Hazard</button>
               <button className="controlDanger" id="controlFlag" onClick={() => updateRaceMode("Danger", ongoingRace.id)}>Danger</button>
               <button className="controlFinish" id="controlFlag" onClick={() => updateRaceMode("Finish", ongoingRace.id)}>Finish</button>
+              <button onClick={async () => setAsCompleted(ongoingRace.id)}>END RACE SESSION!!!!</button>
             </div>
           </div>
         </div>

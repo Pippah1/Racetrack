@@ -44,7 +44,7 @@ const addTimerToRace = (raceId, raceTimer) => {
       if (raceTimer.duration <= 0) {
         //RACE STATE GOES TO FINISHED, STORE TIMER IN THE RACEID, FLAG ALSO IS FINISHED THEN, NEED A FINAL END SESSION BUTTON FOR "COMPLETE"
 
-        race.state = 'FINISHED';
+        race.state = 'ENDRACE';
         race.flag = "Finish";
 
         io.emit("timer:end", race.flag)

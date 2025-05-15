@@ -20,7 +20,7 @@ const FrontDesk = () => {
     fetch("http://localhost:5000/api/races")
       .then(res => res.json())
       .then(races => {
-        const activeRaces = races.filter(race => race.state !== "FINISHED");
+        const activeRaces = races.filter(race => race.state === "PENDING");
         setRaces(activeRaces);
       })
       .catch(console.error);
@@ -29,7 +29,7 @@ const FrontDesk = () => {
   useEffect(() => {
     if (socket) {
       socket.on("race_update", (updatedRaces) => {
-        const filteredRaces = updatedRaces.filter(race => race.state !== "FINISHED");
+        const filteredRaces = updatedRaces.filter(race => race.state === "PENDING");
         setRaces(filteredRaces);
         if (selectedRace) {
           const updateSelectedRace = filteredRaces.find(r => r.id === selectedRace.id);

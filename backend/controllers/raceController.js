@@ -81,6 +81,27 @@ const startRace = (req, res) => {
     }
 }
 
+const completeRace = (req, res) => {
+    const { raceId } = req.params;
+    const races = fetchAllRaces();
+    const race = races.find((r) => r.id === parseInt(raceId, 10));
+
+    if (!race) {
+        return res.status(404).json({ message: "Race not found" });
+    }
+
+    const newState = "COMPLETED";
+    race.state = newState;
+
+    const updated = editStateToRace(raceId, race.state);
+
+    if (updated) {
+        return res.status(200).json({ success: true, message: 'Race session has been completed.'})
+    } else {
+        return res.status(500).json({ success: false, message: "Failed to update race state." });
+    }
+}
+
 const changeFlag = (req, res) => {
     const { raceId } = req.params;
     const races = fetchAllRaces();
@@ -118,4 +139,4 @@ const raceSessionDelete = (req, res) => {
     }
 }
 
-module.exports = { createRace, getRaces, ongoingRace, startRace, changeFlag, raceSessionDelete };
+module.exports = { createRace, getRaces, ongoingRace, startRace, completeRace, changeFlag, raceSessionDelete };
