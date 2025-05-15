@@ -17,7 +17,7 @@ const startTimer = (req, res) => {
       startTime: Date.now(),
       endtime: null,
       remaining: 10,
-      duration: 10 * 60,
+      duration: 10,
       state: "RUNNING"
     };
 

@@ -85,16 +85,16 @@ const Racecontrol = () => {
   useEffect(() => {
     if (!socket) return;
 
-    const handleTimerUpdate = ({ raceId, remaining}) => {
+    const handleTimerUpdate = ({ raceId, remaining }) => {
       setTimeRemaining(remaining);
     };
 
-    const handleTimerStop = () => {
-    
+    const handleTimerStop = async (raceId) => {
+      
     };
 
-    const handleTimerEnd = () => {
-    
+    const handleTimerEnd = ( flag ) => {
+      setRaceMode(flag);
     };
 
     socket.on("timer:update", handleTimerUpdate);
@@ -125,7 +125,6 @@ const Racecontrol = () => {
   }, [socket])
 
   const setAsOngoing = async (raceId) => {
-
     const findOngoing = races.find((race) => race.state === "ONGOING" || race.state === "STARTED");
     if (findOngoing) {
       alert("There is already a race ongoing!")
@@ -209,7 +208,7 @@ const Racecontrol = () => {
               <td>{ongoingRace.name}</td>
               <td>{raceMode}</td>
               <td>Time left: {timeRemaining !== null
-                ? `${Math.floor(timeRemaining / 60)}:${(timeRemaining % 60).toString().padStart(2, "0")}`
+                ? `${Math.floor(timeRemaining / 60).toString().padStart(2, "0")}:${(timeRemaining % 60).toString().padStart(2, "0")}`
                 : "Not started"}
               </td>
             </tr>

@@ -42,7 +42,15 @@ const addTimerToRace = (raceId, raceTimer) => {
       });
 
       if (raceTimer.duration <= 0) {
-        io.emit("timer:end", raceId)
+        //RACE STATE GOES TO FINISHED, STORE TIMER IN THE RACEID, FLAG ALSO IS FINISHED THEN, NEED A FINAL END SESSION BUTTON FOR "COMPLETE"
+
+        race.state = 'FINISHED';
+        race.flag = "Finish";
+
+        io.emit("timer:end", race.flag)
+
+        io.emit("race_update", races);
+        clearInterval(timerInterval);
       }
     }, 1000);
   }
@@ -50,3 +58,12 @@ const addTimerToRace = (raceId, raceTimer) => {
 }
 
 module.exports = { addTimerToRace };
+
+//const newRace = {
+//        id: raceIdCounter++,
+//        name,
+//        state: 'PENDING',
+//        drivers: [],
+//        flag: "",
+//        laps: []
+//    };
