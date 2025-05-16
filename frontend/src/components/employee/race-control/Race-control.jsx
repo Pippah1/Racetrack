@@ -7,8 +7,12 @@ const Racecontrol = () => {
   const [races, setRaces] = useState([]);
   const [selectedRace, setSelectedRace] = useState(null);
   const [raceMode, setRaceMode] = useState("");
-  const [ongoingRace, setOngoingRace] = useState (null);
+  const [activeRace, setActiveRace] = useState(null);
   const [timeRemaining, setTimeRemaining] = useState(null);
+
+  const [startButton, setStartButton] = useState(null);
+  const [mainButtons, setMainButtons] = useState(null);
+  const [endButton, setEndButton] = useState(null);
 
   const socket = useSocket();
 
@@ -16,16 +20,20 @@ const Racecontrol = () => {
     fetch("http://localhost:5000/api/races")
       .then(res => res.json())
       .then(races => {
-        const activeRaces = races.filter(race => race.state !== "FINISHED");
+        const activeRaces = races.filter(race => race.state !== "COMPLETED");
         setRaces(activeRaces);
 
-        const ongoingOrStarted = activeRaces.find(race => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE");
+        const buttonForStart = activeRaces.find(race => race.state === "ONGOING");
+        setStartButton(buttonForStart || null);
 
-        if (ongoingOrStarted) {
-          setOngoingRace(ongoingOrStarted);
-        } else {
-          setOngoingRace(null);
-        }
+        const buttonsForMain = activeRaces.find(race => race.state === "STARTED");
+        setMainButtons(buttonsForMain || null);
+
+        const buttonForEnd = activeRaces.find(race => race.state === "ENDRACE");
+        setEndButton(buttonForEnd || null);
+
+        const runningRace = activeRaces.find(race => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE");
+        setActiveRace(runningRace || null);
       })
       .catch(console.error);
   }, [socket]);
@@ -33,16 +41,25 @@ const Racecontrol = () => {
   useEffect(() => {
     if (socket) {
       socket.on("race_update", (updatedRaces) => {
-        const filteredRaces = updatedRaces.filter(race => race.state !== "FINISHED");
+        const filteredRaces = updatedRaces.filter(race => race.state !== "COMPLETED");
         setRaces(filteredRaces);
+
+        const buttonForStart = filteredRaces.find(race => race.state === "ONGOING");
+        setStartButton(buttonForStart || null);
+
+        const buttonsForMain = filteredRaces.find(race => race.state === "STARTED");
+        setMainButtons(buttonsForMain || null);
+
+        const buttonForEnd = filteredRaces.find(race => race.state === "ENDRACE");
+        setEndButton(buttonForEnd || null);
 
         if (selectedRace) {
           const updateSelectedRace = filteredRaces.find(r => r.id === selectedRace.id);
           setSelectedRace(updateSelectedRace || null);
         }
 
-        const ongoing = updatedRaces.find(race => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE");
-        setOngoingRace(ongoing || null);
+        const runningRace = updatedRaces.find(race => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE");
+        setActiveRace(runningRace || null);
       });
     }
 
@@ -125,7 +142,7 @@ const Racecontrol = () => {
   }, [socket])
 
   const setAsOngoing = async (raceId) => {
-    const findOngoing = races.find((race) => race.state === "ONGOING" || race.state === "STARTED");
+    const findOngoing = races.find((race) => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE");
     if (findOngoing) {
       alert("There is already a race ongoing!")
       return;
@@ -202,13 +219,13 @@ const Racecontrol = () => {
         <a href="/" className="homeLink">🏠 Homepage</a>
       </header>
 
-      {!ongoingRace && (
+      {!activeRace && (
         <div className="controlRace card">
           <h1>No ongoing race</h1>
         </div>
       )}
 
-      {ongoingRace && (
+      {activeRace && (
         <div className="controlRace card">
           <table>
             <thead>
@@ -220,7 +237,7 @@ const Racecontrol = () => {
             </thead>
             <tbody>
             <tr>
-              <td>{ongoingRace.name}</td>
+              <td>{activeRace.name}</td>
               <td>{raceMode}</td>
               <td>Time left: {timeRemaining !== null
                 ? `${Math.floor(timeRemaining / 60).toString().padStart(2, "0")}:${(timeRemaining % 60).toString().padStart(2, "0")}`
@@ -231,12 +248,18 @@ const Racecontrol = () => {
           </table>
           <div className="flagContainer">
             <div className="controlFlags">
-              <button onClick={async () => setAsStarted(ongoingRace.id)}>START RACE!!!!!!!!!</button>
-              <button className="controlSafe" id="controlFlag" onClick={() => updateRaceMode("Safe", ongoingRace.id)}>Safe</button>
-              <button className="controlHazard" id="controlFlag" onClick={() => updateRaceMode("Hazard", ongoingRace.id)}>Hazard</button>
-              <button className="controlDanger" id="controlFlag" onClick={() => updateRaceMode("Danger", ongoingRace.id)}>Danger</button>
-              <button className="controlFinish" id="controlFlag" onClick={() => updateRaceMode("Finish", ongoingRace.id)}>Finish</button>
-              <button onClick={async () => setAsCompleted(ongoingRace.id)}>END RACE SESSION!!!!</button>
+              {startButton && (<button onClick={async () => setAsStarted(activeRace.id)}>START RACE!!!!!!!!!</button>)}
+
+              {mainButtons && (
+                <>
+                  <button className="controlSafe" id="controlFlag" onClick={() => updateRaceMode("Safe", activeRace.id)}>Safe</button>
+                  <button className="controlHazard" id="controlFlag" onClick={() => updateRaceMode("Hazard", activeRace.id)}>Hazard</button>
+                  <button className="controlDanger" id="controlFlag" onClick={() => updateRaceMode("Danger", activeRace.id)}>Danger</button> 
+                  <button className="controlFinish" id="controlFlag" onClick={() => updateRaceMode("Finish", activeRace.id)}>Finish</button>
+                </>
+              )}
+
+              {endButton && (<button onClick={async () => setAsCompleted(activeRace.id)}>END RACE SESSION!!!!</button>)}
             </div>
           </div>
         </div>
@@ -274,14 +297,14 @@ const Racecontrol = () => {
         </div>
 
 
-        {!ongoingRace && (
+        {!activeRace && (
           <div className="lapTimes">
             <h2>Lap times</h2>
             <h1>No ongoing race</h1>
           </div>
         )}
 
-        {ongoingRace && (
+        {activeRace && (
           <div className="lapTimes">
             <h2>Lap times</h2>
             <table className="controlTable">
@@ -294,7 +317,7 @@ const Racecontrol = () => {
               <tbody
                 className="racesTable"
               >
-              {ongoingRace.drivers.map((driver) => (
+              {activeRace.drivers.map((driver) => (
                 <tr key={driver.id}>
                   <td>{driver.driverName}</td>
                   <td>POLE VALMA</td>
@@ -340,7 +363,6 @@ const Racecontrol = () => {
                 >
                   Close
                 </button>
-
               </div>
             </div>
           </div>

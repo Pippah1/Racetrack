@@ -43,7 +43,7 @@ let races = [
   {
     id: 3,
     name: "Night Thunder",
-    state: "FINISHED",
+    state: "COMPLETED",
     drivers: [],
     flag: "",
     laps: []

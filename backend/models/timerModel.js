@@ -30,10 +30,6 @@ const addTimerToRace = (raceId, raceTimer) => {
     });
 
     const timerInterval = setInterval(() => {
-      
-      //const minutes = Math.floor(raceTimer.duration / 60);
-      //let seconds = raceTimer.duration % 60;
-
       raceTimer.duration--;
 
       io.emit("timer:update", {
