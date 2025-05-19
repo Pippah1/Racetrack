@@ -106,6 +106,8 @@ const Racecontrol = () => {
       setTimeRemaining(remaining);
     };
 
+    
+
     const handleTimerStop = async (raceId) => {
       
     };
@@ -128,7 +130,7 @@ const Racecontrol = () => {
   useEffect(() => {
     if (!socket) return;
  
-    const handleRaceFlag = (flag) => {
+    const handleRaceFlag = ( flag ) => {
       if (flag) {
         setRaceMode(`${flag}`);
       }

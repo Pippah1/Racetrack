@@ -99,15 +99,22 @@ const editFlagToRace = (raceId, raceStatus) => {
 
   if (!validFlags.includes(raceStatus)) return false;
 
+  if (race.flag === raceStatus) {
+    return true;
+  }
+
   race.flag = raceStatus;
 
   const io = getIo();
-  
   if (io) {
-    io.emit("race:flag", race.flag );
+    io.emit("race:flag", race.flag);
+    if (race.flag === "Finish") {
+      race.state = "ENDRACE";
+      io.emit("race_update", races)
+    }
   }
 
-  return raceStatus;
+  return true;
 }
 
 const deleteRace = (id) => {

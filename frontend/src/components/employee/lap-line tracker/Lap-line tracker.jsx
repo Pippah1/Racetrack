@@ -1,13 +1,95 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "./Lap-line tracker.css";
+import { useSocket } from "../../../hooks/socket";
 
 function Laplinetracker() {
+    const [displayedRace, setDisplayedRace] = useState(null);
+
+    const socket = useSocket();
+
+    useEffect(() => {
+        fetch("http://localhost:5000/api/races")
+          .then(res => res.json())
+          .then(races => {
+            const pendingRace = races.find((race) => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE")
+
+            if (pendingRace) {
+                setDisplayedRace(pendingRace);
+            } else {
+                setDisplayedRace(null);
+            }
+            })
+            .catch(console.error);
+    }, [socket]);
+        
+    useEffect(() => {
+      if (socket) {
+        socket.on("race_update", (updatedRaces) => {
+          const pendingRace = updatedRaces.find((race) => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE")
+
+          if (pendingRace) {
+            setDisplayedRace(pendingRace);
+          } else {
+            setDisplayedRace(null);
+          }
+        });
+      }
+
+      return () => {
+        if (socket) {
+          socket.off("race_update");
+        }
+      }
+    }, [socket]);
+
+    const getLapTime = async (raceId, driverId) => {
+      const res = await fetch(`http://localhost:5000/api/timer/laptime/${raceId}/${driverId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+      })
+
+      const data = await res.json();
+
+      if (res.ok) {
+        console.log(data.message);
+      } else {
+        console.error(data.message);
+      }
+    }
+
+
+
     return (
-        <header className="controlHeader">
-            <h1>Lap-line tracker</h1>
-            <a href="/" className="homeLink">🏠 Homepage</a>
-        </header>
-    )
+      <div className="leaderboard-container">
+        <h1>Race Leaderboard</h1>
+        <table className="leaderboard-table">
+          <thead>
+              <tr>
+                <th>Position</th>
+                <th>Driver</th>
+                <th>Car #</th>
+                <th>Laps</th>
+                <th>Fastest Lap (s)</th>
+              </tr>
+          </thead>
+
+          <tbody>
+              {displayedRace && (
+                  displayedRace.drivers.map((driver, index) => (
+                    <tr key={`${driver.driverName}-${index}`}>
+                      <td>{index + 1}</td>
+                      <td>{driver.driverName}</td>
+                      <td>{driver.carNumber}</td>
+                      <button onClick={() => getLapTime(displayedRace.id, driver.id)}>
+                          Lap time
+                      </button>
+                    </tr>
+                  ))
+              )}
+          </tbody>
+        </table>
+      </div>
+    );
 }
 
 export default Laplinetracker;

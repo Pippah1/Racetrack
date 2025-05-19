@@ -53,7 +53,19 @@ const addTimerToRace = (raceId, raceTimer) => {
   return raceTimer;
 }
 
-module.exports = { addTimerToRace };
+const getTimeFromDriver = (raceId, driverId) => {
+  const races = fetchAllRaces();
+  const race = races.find((r) => r.id === parseInt(raceId, 10));
+  const driver = race.find((d) => d.id === parseInt(driverId, 10));
+
+  if (!race || !driver) {
+    return null;
+  }
+
+  
+}
+
+module.exports = { addTimerToRace, getTimeFromDriver };
 
 //const newRace = {
 //        id: raceIdCounter++,

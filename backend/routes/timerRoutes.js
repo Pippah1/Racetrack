@@ -3,9 +3,11 @@
 //http://localhost:3000/api/timer
 
 const express = require('express');
-const { startTimer } = require('../controllers/timerController');
+const { startTimer, getTime } = require('../controllers/timerController');
 const router = express.Router();
 
 router.post('/start/:raceId', startTimer);
+
+router.patch('/laptime/:raceId/:driverId', getTime);
 
 module.exports = router;
