@@ -18,7 +18,8 @@ const createRace = (req, res) => {
         state: 'PENDING',
         drivers: [],
         flag: "",
-        laps: []
+        timer: [],
+        lapcount: 0,
     };
 
     addRace(newRace);

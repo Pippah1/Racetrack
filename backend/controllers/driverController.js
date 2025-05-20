@@ -41,8 +41,7 @@ const addDriver = (req, res) => {
     id: driverIdCounter++,
     driverName: driverName,
     carNumber: randomCarNumber,
-    laps: 0,
-    fastestLap: null,
+    laps: [],
   };
 
   const added = addDriverToRace(raceId, newDriver);

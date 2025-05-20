@@ -13,24 +13,21 @@ let races = [
         id: 200,
         driverName: "Madis",
         carNumber: 34,
-        totalLaps: 0
       },
       {
         id: 300,
         driverName: "Muido",
         carNumber: 21,
-        totalLaps: 0
       },
       {
         id: 210,
         driverName: "Armando",
         carNumber: 69,
-        totalLaps: 0
       }
     ],
     flag: "",
     timer: [],
-    laps: []
+    lapcount: []
   },
   {
     id: 2,
@@ -38,7 +35,8 @@ let races = [
     state: "PENDING",
     drivers: [],
     flag: "",
-    laps: []
+    timer: [],
+    lapcount: []
   },
   {
     id: 3,
@@ -46,7 +44,8 @@ let races = [
     state: "COMPLETED",
     drivers: [],
     flag: "",
-    laps: []
+    timer: [],
+    lapcount: []
   }
 ];
 

@@ -15,10 +15,9 @@ const startTimer = (req, res) => {
   const raceTimer = {
     id: timerId++,
     startTime: Date.now(),
-    lastTime: Date.now,
+    lastTime: Date.now(),
     remaining: 10,
     duration: 10 * 60,
-    state: "RUNNING"
   };
 
   const added = addTimerToRace(raceId, raceTimer);
@@ -34,7 +33,7 @@ const getTime = (req, res) => {
   const { raceId, driverId } = req.params;
   const races = fetchAllRaces();
   const race = races.find((r) => r.id === parseInt(raceId, 10));
-  const driver = race.find((d) => d.id === parseInt(driverId, 10));
+  const driver = race.drivers.find((d) => d.id === parseInt(driverId, 10));
 
   if (!race) {
     return res.status(404).json({ message: "Race not found" });
@@ -44,9 +43,19 @@ const getTime = (req, res) => {
     return res.status(404).json({ message: "Driver not found" });
   }
 
-  const lapTime = getTimeFromDriver(raceId, driverId);
+  if (!driver.laps) {
+    driver.laps = {
+      id: driver.id,
+      bestTime: null,
+      lapcount: 0,
+      lapTimes: [],
+      lastTime: null,
+    };
+  }
 
-  if (lapTime) {
+  const lapInfo = getTimeFromDriver(raceId, driverId, driver.laps);
+
+  if (lapInfo) {
     return res.status(200).json({ success: true, message: 'Driver laptime has been recorded.' });
   } else {
     return res.status(404).json({ success: false, message: 'Failed to get driver laptime.' });

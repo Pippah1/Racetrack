@@ -80,9 +80,11 @@ function Laplinetracker() {
                       <td>{index + 1}</td>
                       <td>{driver.driverName}</td>
                       <td>{driver.carNumber}</td>
-                      <button onClick={() => getLapTime(displayedRace.id, driver.id)}>
+                      <td>
+                        <button onClick={() => getLapTime(displayedRace.id, driver.id)}>
                           Lap time
-                      </button>
+                        </button>
+                      </td>
                     </tr>
                   ))
               )}

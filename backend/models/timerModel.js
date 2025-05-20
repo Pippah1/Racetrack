@@ -1,22 +1,12 @@
 const { getIo } = require('../socketio/socketManager');
 const { getAllRaces: fetchAllRaces } = require('./raceModel');
 
-//const raceTimer = {
-//    id: timerId++,
-//    startTime: Date.now(),
-//    endtime: null,
-//    remaining: 10,
-//    duration: 10,
-//    state: "RUNNING"
-//};
-
 const addTimerToRace = (raceId, raceTimer) => {
   const races = fetchAllRaces();
   const race = races.find((r) => r.id === parseInt(raceId, 10));
 
-  if (!race) {
-    return null;
-  }
+  if (!race) return null;
+  
 
   race.timer.push(raceTimer);
 
@@ -53,25 +43,57 @@ const addTimerToRace = (raceId, raceTimer) => {
   return raceTimer;
 }
 
-const getTimeFromDriver = (raceId, driverId) => {
+const getTimeFromDriver = (raceId, driverId, driverLaps) => {
   const races = fetchAllRaces();
   const race = races.find((r) => r.id === parseInt(raceId, 10));
-  const driver = race.find((d) => d.id === parseInt(driverId, 10));
+  if (!race) return null;
 
-  if (!race || !driver) {
-    return null;
+  const driver = race.drivers.find((d) => d.id === parseInt(driverId, 10));
+  if (!driver) return null;
+
+  const now = Date.now();
+  const lastTime = driverLaps.lastTime || now;
+  const lapTime = Math.round((now - lastTime) / 1000, 2);
+
+  driverLaps.lastTime = now;
+  driverLaps.lapcount = (driverLaps.lapcount || 0) + 1;
+  driverLaps.lapTimes = [...(driverLaps.lapTimes || []), lapTime];
+  driverLaps.bestTime = Math.min(...driverLaps.lapTimes);
+
+  race.lapcount = driverLaps;
+
+  const io = getIo();
+
+  if (io) {
+    io.emit("race_update", races);
   }
 
-  
+  return driverLaps;
 }
 
 module.exports = { addTimerToRace, getTimeFromDriver };
 
+//const raceTimer = {
+//    id: timerId++,
+//    startTime: Date.now(),
+//    lastTime: Date.now(),
+//    remaining: 10,
+//    duration: 10,
+//    state: "RUNNING"
+//};
+
+//const driverLaps = {
+//  id: driver.id,
+//  bestTime: null,
+//  laps: 1,
+//  lapTimes: []
+//}
+
 //const newRace = {
-//        id: raceIdCounter++,
-//        name,
-//        state: 'PENDING',
-//        drivers: [],
-//        flag: "",
-//        laps: []
-//    };
+//  id: raceIdCounter++,
+//  name,
+//  state: 'PENDING',
+//  drivers: [],
+//  flag: "",
+//  laps: []
+//};
