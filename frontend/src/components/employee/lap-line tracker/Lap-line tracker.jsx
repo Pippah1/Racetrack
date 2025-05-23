@@ -57,8 +57,6 @@ function Laplinetracker() {
       }
     }
 
-
-
     return (
       <div className="leaderboard-container">
         <h1>Race Leaderboard</h1>
@@ -68,8 +66,8 @@ function Laplinetracker() {
                 <th>Position</th>
                 <th>Driver</th>
                 <th>Car #</th>
-                <th>Laps</th>
-                <th>Fastest Lap (s)</th>
+                <th>Lap button</th>
+                <th>ALL DRIVER LAP INFO</th>
               </tr>
           </thead>
 
@@ -84,6 +82,12 @@ function Laplinetracker() {
                         <button onClick={() => getLapTime(displayedRace.id, driver.id)}>
                           Lap time
                         </button>
+                      </td>
+                      <td>
+                        {driver.laps?.bestTime ?? "—"}{" "}
+                        {driver.laps?.lapcount ?? 0}{" "}
+                        {(driver.laps?.lapTimes ?? []).join(", ") || "—"}{" "}
+                        {driver.laps?.lastTime ?? "—"}
                       </td>
                     </tr>
                   ))

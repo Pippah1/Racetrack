@@ -59,7 +59,7 @@ const addRace = (newRace) => {
   return newRace;
 }
 
-const editStateToRace = (raceId, newState, safeFlag) => {
+const editStateToRace = (raceId, newState, Flag) => {
   const races = getAllRaces();
   const race = races.find((r) => r.id === parseInt(raceId, 10));
 
@@ -67,14 +67,18 @@ const editStateToRace = (raceId, newState, safeFlag) => {
 
   race.state = newState;
 
-  if (safeFlag) {
-    race.flag = safeFlag;
+  if (Flag) {
+    race.flag = Flag;
   }
 
   const io = getIo();
   
   if (io) {
     io.emit("race_update", races);
+
+    if (newState === "ONGOING") { 
+      io.emit("race:flag", race.flag );
+    }
 
     if (newState === "STARTED") {
       io.emit("race:start", raceId );
@@ -95,22 +99,23 @@ const editFlagToRace = (raceId, raceStatus) => {
 
   if (!validFlags.includes(raceStatus)) return false;
 
-  if (race.flag === raceStatus) {
-    return true;
-  }
-
   race.flag = raceStatus;
 
   const io = getIo();
+
   if (io) {
+    io.emit("race_update", races);
     io.emit("race:flag", race.flag);
+    if (race.flag === "Hazard") {
+      io.emit("timer:stop", race.id);
+    }
     if (race.flag === "Finish") {
       race.state = "ENDRACE";
-      io.emit("race_update", races)
+      io.emit("timer:finish", race.id);
+      io.emit("race_update", races);
     }
   }
-
-  return true;
+  return raceStatus;
 }
 
 const deleteRace = (id) => {

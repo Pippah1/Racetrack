@@ -1,6 +1,6 @@
 //Deals with http requests
 //Validates input, uses model functions
-//Prepares and sends back responses (res.json, res.status, etc.)
+//Prepares and sends back responses (res.json, res.status, etc.) 
 
 const { addRace, getAllRaces: fetchAllRaces, editStateToRace, editFlagToRace, deleteRace } = require('../models/raceModel');
 
@@ -42,10 +42,12 @@ const ongoingRace = (req, res) => {
     }
 
     const newState = "ONGOING";
+    const dangerFlag = "Danger"
 
     race.state = newState;
+    race.flag = dangerFlag;
 
-    const updated = editStateToRace(raceId, race.state);
+    const updated = editStateToRace(raceId, race.state, race.flag);
 
     if (updated) {
         return res.status(200).json({ success: true, message: 'Race has been set to ongoing.'})

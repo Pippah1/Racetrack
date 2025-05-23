@@ -6,7 +6,6 @@ const Racecontrol = () => {
 
   const [races, setRaces] = useState([]);
   const [selectedRace, setSelectedRace] = useState(null);
-  const [raceMode, setRaceMode] = useState("");
   const [activeRace, setActiveRace] = useState(null);
   const [timeRemaining, setTimeRemaining] = useState(null);
 
@@ -22,16 +21,12 @@ const Racecontrol = () => {
       .then(races => {
         const activeRaces = races.filter(race => race.state !== "COMPLETED");
         setRaces(activeRaces);
-
         const buttonForStart = activeRaces.find(race => race.state === "ONGOING");
         setStartButton(buttonForStart || null);
-
         const buttonsForMain = activeRaces.find(race => race.state === "STARTED");
         setMainButtons(buttonsForMain || null);
-
         const buttonForEnd = activeRaces.find(race => race.state === "ENDRACE");
         setEndButton(buttonForEnd || null);
-
         const runningRace = activeRaces.find(race => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE");
         setActiveRace(runningRace || null);
       })
@@ -43,13 +38,10 @@ const Racecontrol = () => {
       socket.on("race_update", (updatedRaces) => {
         const filteredRaces = updatedRaces.filter(race => race.state !== "COMPLETED");
         setRaces(filteredRaces);
-
         const buttonForStart = filteredRaces.find(race => race.state === "ONGOING");
         setStartButton(buttonForStart || null);
-
         const buttonsForMain = filteredRaces.find(race => race.state === "STARTED");
         setMainButtons(buttonsForMain || null);
-
         const buttonForEnd = filteredRaces.find(race => race.state === "ENDRACE");
         setEndButton(buttonForEnd || null);
 
@@ -106,41 +98,9 @@ const Racecontrol = () => {
       setTimeRemaining(remaining);
     };
 
-    
-
-    const handleTimerStop = async (raceId) => {
-      
-    };
-
-    const handleTimerEnd = ( flag ) => {
-      setRaceMode(flag);
-    };
-
     socket.on("timer:update", handleTimerUpdate);
-    socket.on("timer:stop", handleTimerStop);
-    socket.on("timer:end", handleTimerEnd);
 
-    return () => {
-    socket.off("timer:update", handleTimerUpdate);
-    socket.off("timer:stop", handleTimerStop);
-    socket.off("timer:end", handleTimerEnd);
-    };
-  }, [socket])
-
-  useEffect(() => {
-    if (!socket) return;
- 
-    const handleRaceFlag = ( flag ) => {
-      if (flag) {
-        setRaceMode(`${flag}`);
-      }
-    }
-
-    socket.on("race:flag", handleRaceFlag);
-
-    return () => {
-      socket.off("race:flag", handleRaceFlag);
-    }
+    return () => { socket.off("timer:update", handleTimerUpdate); };
   }, [socket])
 
   const setAsOngoing = async (raceId) => {
@@ -195,10 +155,6 @@ const Racecontrol = () => {
   }
 
   const updateRaceMode = async (raceStatus, raceId) => {
-    if (raceMode === raceStatus) {
-      alert(`Race mode has already been set to ${raceStatus}!`)
-      return;
-    }
     const res = await fetch(`http://localhost:5000/api/races/flag/${raceId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -215,7 +171,7 @@ const Racecontrol = () => {
   }
 
   return (
-    <div className="controlBody" data-state={raceMode.toLowerCase()}>
+    <div className="controlBody">
       <header className="controlHeader">
         <h1>Race Control</h1>
         <a href="/" className="homeLink">🏠 Homepage</a>
@@ -240,7 +196,7 @@ const Racecontrol = () => {
             <tbody>
             <tr>
               <td>{activeRace.name}</td>
-              <td>{raceMode}</td>
+              <td>{activeRace.flag || "-"}</td>
               <td>Time left: {timeRemaining !== null
                 ? `${Math.floor(timeRemaining / 60).toString().padStart(2, "0")}:${(timeRemaining % 60).toString().padStart(2, "0")}`
                 : "Not started"}
