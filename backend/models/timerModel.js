@@ -6,9 +6,6 @@ const addTimerToRace = (raceId, raceTimer) => {
   const race = races.find((r) => r.id === parseInt(raceId, 10));
 
   if (!race) return null;
-  
-
-  race.timer.push(raceTimer);
 
   const io = getIo();
 
@@ -21,6 +18,7 @@ const addTimerToRace = (raceId, raceTimer) => {
 
     const timerInterval = setInterval(() => {
       raceTimer.duration--;
+      raceTimer.elapsed++;
 
       io.emit("timer:update", {
         raceId,
@@ -51,17 +49,25 @@ const getTimeFromDriver = (raceId, driverId, driverLaps) => {
   const driver = race.drivers.find((d) => d.id === parseInt(driverId, 10));
   if (!driver) return null;
 
-  const now = Date.now();
-  const lastTime = driverLaps.lastTime || now;
-  const lapTime = Math.round((now - lastTime) / 1000, 2);
+  let laptime;
 
-  driverLaps.lastTime = now;
+  if (!driverLaps.lastTime) {
+    laptime = race.timer.elapsed;
+  } else {
+    laptime = race.timer.elapsed - driverLaps.lastTime;
+  }
+
+  driverLaps.lastTime = race.timer.elapsed;
+
   driverLaps.lapcount = (driverLaps.lapcount || 0) + 1;
-  driverLaps.lapTimes = [...(driverLaps.lapTimes || []), lapTime];
+  driverLaps.lapTimes = [...(driverLaps.lapTimes || []), laptime]
   driverLaps.bestTime = Math.min(...driverLaps.lapTimes);
 
-  race.lapcount = driverLaps;
-
+  //console.log("lastTime:", driverLaps.lastTime);
+  //console.log("elapsed:", race.timer.elapsed);
+  //console.log("calculated lapTime:", laptime);
+  //console.log("typeof race.timer.elapsed:", typeof race.timer.elapsed);
+  
   const io = getIo();
 
   if (io) {
@@ -82,11 +88,12 @@ module.exports = { addTimerToRace, getTimeFromDriver };
 //    state: "RUNNING"
 //};
 
-//const driverLaps = {
+//driver.laps = {
 //  id: driver.id,
 //  bestTime: null,
-//  laps: 1,
-//  lapTimes: []
+//  lapcount: 0,
+//  lapTimes: [],
+//  lastTime: null,
 //}
 
 //const newRace = {

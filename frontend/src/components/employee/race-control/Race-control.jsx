@@ -76,7 +76,7 @@ const Racecontrol = () => {
     const handleRaceStart = async (raceId) => {
       const startTimer = async () => {
         const res = await fetch(`http://localhost:5000/api/timer/start/${raceId}`, {
-        method: "POST",
+        method: "PATCH",
         headers: { "Content-Type": "application/json" },
         });
 

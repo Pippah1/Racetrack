@@ -6,7 +6,7 @@ const express = require('express');
 const { startTimer, getTime } = require('../controllers/timerController');
 const router = express.Router();
 
-router.post('/start/:raceId', startTimer);
+router.patch('/start/:raceId', startTimer);
 
 router.patch('/laptime/:raceId/:driverId', getTime);
 

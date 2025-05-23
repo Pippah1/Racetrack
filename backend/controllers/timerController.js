@@ -12,15 +12,15 @@ const startTimer = (req, res) => {
     return res.status(404).json({ message: "Race not found" });
   }
 
-  const raceTimer = {
+  race.timer = {
     id: timerId++,
     startTime: Date.now(),
-    lastTime: Date.now(),
-    remaining: 10,
+    elapsed: 0,
     duration: 10 * 60,
+    state: "RUNNING"
   };
 
-  const added = addTimerToRace(raceId, raceTimer);
+  const added = addTimerToRace(raceId, race.timer);
 
   if (added) {
     return res.status(200).json({ success: true, message: 'Race timer has been started' });
@@ -33,11 +33,12 @@ const getTime = (req, res) => {
   const { raceId, driverId } = req.params;
   const races = fetchAllRaces();
   const race = races.find((r) => r.id === parseInt(raceId, 10));
-  const driver = race.drivers.find((d) => d.id === parseInt(driverId, 10));
 
   if (!race) {
     return res.status(404).json({ message: "Race not found" });
   }
+
+  const driver = race.drivers.find((d) => d.id === parseInt(driverId, 10));
 
   if (!driver) {
     return res.status(404).json({ message: "Driver not found" });
