@@ -146,7 +146,7 @@ const getTimeFromDriver = (raceId, driverId, driverLaps) => {
   return driverLaps;
 }
 
-module.exports = { addTimerToRace, resumeTimer, pauseTimer, getTimeFromDriver };
+module.exports = { timers, addTimerToRace, resumeTimer, pauseTimer, getTimeFromDriver };
 
 //const raceTimer = {
 //    elapsed: 0,

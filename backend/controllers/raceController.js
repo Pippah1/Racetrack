@@ -120,9 +120,7 @@ const changeFlag = (req, res) => {
         return res.status(404).json({ message: "Flag not found" });
     }
 
-    race.flag = raceStatus;
-
-    const updatedFlag = editFlagToRace(raceId, race.flag);
+    const updatedFlag = editFlagToRace(raceId, raceStatus);
 
     if (updatedFlag) {
         return res.status(200).json({ success: true, message: `Race flag has been changed to ${raceStatus}.`})

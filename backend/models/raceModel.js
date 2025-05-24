@@ -90,15 +90,16 @@ const editStateToRace = (raceId, newState, Flag) => {
 }
 
 const editFlagToRace = (raceId, raceStatus) => {
+  const {timers, resumeTimer, pauseTimer} = require('../models/timerModel');
   const races = getAllRaces();
   const race = races.find((r) => r.id === parseInt(raceId, 10));
 
   if (!race) return false;
 
   const validFlags = ["Safe", "Hazard", "Danger", "Finish"];
-
   if (!validFlags.includes(raceStatus)) return false;
 
+  const prevFlag = race.flag;
   race.flag = raceStatus;
 
   const io = getIo();
@@ -107,10 +108,20 @@ const editFlagToRace = (raceId, raceStatus) => {
     io.emit("race_update", races);
     io.emit("race:flag", race.flag);
     if (race.flag === "Hazard") {
-      io.emit("timer:stop", race.id);
+      pauseTimer(raceId);
+    } else if (race.flag !== "Hazard" || race.flag !== "Finish") {
+      resumeTimer(raceId);
     }
+
     if (race.flag === "Finish") {
       race.state = "ENDRACE";
+
+      const timerEntry = timers[raceId];
+      if (timerEntry) {
+        clearInterval(timerEntry.inteval);
+        timerEntry.timer.state = "FINISHED";
+      }
+
       io.emit("timer:finish", race.id);
       io.emit("race_update", races);
     }
