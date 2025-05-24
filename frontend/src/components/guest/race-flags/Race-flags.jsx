@@ -19,11 +19,13 @@ function Raceflags() {
 
             if (pendingRace) {
                 setDisplayedRace(pendingRace);
+                setRaceMode(pendingRace.flag)
             } else {
                 setDisplayedRace(null);
+                setRaceMode("Danger");
             }
             })
-            .catch(console.error);
+          .catch(console.error);
     }, [socket]);
         
     useEffect(() => {
@@ -93,7 +95,10 @@ function Raceflags() {
                 )}
 
                 {!displayedRace && (
-                <h1>No Current race</h1>
+                  <section className="flagSection">
+                        <h3>No active race</h3>
+                        <div id={`${raceMode}`} ref={divRef} className="flagBox"></div>
+                    </section>
                 )}
 
                 <footer className="flagFooter">

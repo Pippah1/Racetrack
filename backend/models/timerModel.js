@@ -1,6 +1,8 @@
 const { getIo } = require('../socketio/socketManager');
 const { getAllRaces: fetchAllRaces } = require('./raceModel');
 
+const timers = {};
+
 const addTimerToRace = (raceId, raceTimer) => {
   const races = fetchAllRaces();
   const race = races.find((r) => r.id === parseInt(raceId, 10));
@@ -10,6 +12,8 @@ const addTimerToRace = (raceId, raceTimer) => {
   const io = getIo();
 
   if (io) {
+    race.timer = raceTimer;
+
     io.emit("timer:start", {
       raceId,
       startTime: raceTimer.startTime,
@@ -28,17 +32,82 @@ const addTimerToRace = (raceId, raceTimer) => {
       if (raceTimer.duration <= 0) {
         //RACE STATE GOES TO FINISHED, STORE TIMER IN THE RACEID, FLAG ALSO IS FINISHED THEN, NEED A FINAL END SESSION BUTTON FOR "COMPLETE"
 
+        clearInterval(timerInterval);
+
         race.state = 'ENDRACE';
         race.flag = "Finish";
+        race.timer.state = "FINISHED";
 
         io.emit("timer:end", race.flag)
-
         io.emit("race_update", races);
-        clearInterval(timerInterval);
       }
     }, 1000);
+
+    timers[raceId] = {
+      interval: timerInterval,
+      timer: raceTimer,
+    };
   }
   return raceTimer;
+}
+
+const pauseTimer = (raceId) => {
+  const timerEntry = timers[raceId];
+  if (!timerEntry || timerEntry.timer.state === "PAUSED") return null;
+
+  clearInterval(timerEntry.interval);
+  timerEntry.timer.state = "PAUSED";
+
+  const io = getIo();
+
+  if (io) {
+    io.emit("timer:pause", raceId);
+  }
+
+  return true;
+}
+
+const resumeTimer = (raceId) => {
+  const timerEntry = timers[raceId];
+  if (!timerEntry || timerEntry.timer.state === "RUNNING") return null;
+
+  const timer = timerEntry.timer;
+  const io = getIo();
+  const races = fetchAllRaces();
+  const race = races.find(r => r.id === parseInt(raceId, 10));
+
+  if (!io || !race) return null;
+
+  const newInterval = setInterval(() => {
+    timer.duration--;
+    timer.elapsed++;
+    io.emit("timer:update", {
+      raceId,
+      remaining: timer.duration,
+    });
+
+    if (timer.duration <= 0) {
+        clearInterval(newInterval);
+
+        race.state = 'ENDRACE';
+        race.flag = "Finish";
+        race.timer.state = "FINISHED";
+
+        io.emit("timer:end", race.flag)
+        io.emit("race_update", races);
+      }
+  }, 1000)
+
+  timerEntry.interval = newInterval;
+  timerEntry.timer.state = "RUNNING";
+
+  io.emit("timer:resume", { raceId });
+
+  return true;
+}
+
+const endTimer = (raceId) => {
+  //THIS NEEDED FOR THE FINISH FLAG
 }
 
 const getTimeFromDriver = (raceId, driverId, driverLaps) => {
@@ -77,13 +146,10 @@ const getTimeFromDriver = (raceId, driverId, driverLaps) => {
   return driverLaps;
 }
 
-module.exports = { addTimerToRace, getTimeFromDriver };
+module.exports = { addTimerToRace, resumeTimer, pauseTimer, getTimeFromDriver };
 
 //const raceTimer = {
-//    id: timerId++,
-//    startTime: Date.now(),
-//    lastTime: Date.now(),
-//    remaining: 10,
+//    elapsed: 0,
 //    duration: 10,
 //    state: "RUNNING"
 //};

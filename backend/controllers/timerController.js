@@ -1,7 +1,5 @@
 const { getAllRaces: fetchAllRaces } = require('../models/raceModel');
-const { addTimerToRace, getTimeFromDriver } = require('../models/timerModel');
-
-let timerId = 5000;
+const { addTimerToRace, resumeTimer, pauseTimer, getTimeFromDriver } = require('../models/timerModel');
 
 const startTimer = (req, res) => {
   const { raceId } = req.params;
@@ -13,8 +11,6 @@ const startTimer = (req, res) => {
   }
 
   race.timer = {
-    id: timerId++,
-    startTime: Date.now(),
     elapsed: 0,
     duration: 10 * 60,
     state: "RUNNING"
@@ -27,6 +23,14 @@ const startTimer = (req, res) => {
   } else {
     return res.status(404).json({ success: false, message: 'Failed to start timer.' });
   }
+}
+
+const timerStop = (req, res) => {
+
+}
+
+const timerResumed = (req, res) => {
+
 }
 
 const getTime = (req, res) => {
@@ -46,7 +50,6 @@ const getTime = (req, res) => {
 
   if (!driver.laps) {
     driver.laps = {
-      id: driver.id,
       bestTime: null,
       lapcount: 0,
       lapTimes: [],
@@ -63,4 +66,4 @@ const getTime = (req, res) => {
   }
 }
 
-module.exports = { startTimer, getTime };
+module.exports = { startTimer, timerStop, timerResumed, getTime };
