@@ -2,7 +2,7 @@
     --clr-primary:    #2a9d8f;
     --clr-primary-dk: #21867a;
     --clr-accent:     #e76f51;
-    --clr-danger:     #c0392b;
+    --clr-danger: #e02313;
     --clr-bg:         black;
     --clr-fg:         #ffffff;
     --radius-sm:      4px;
@@ -298,6 +298,7 @@ td {
 }
 
 
+
 @media (max-width: 768px) {
     .raceControlHeader {
         flex-direction: column;
@@ -307,23 +308,6 @@ td {
     .controlFlags {
         gap: var(--space-xs);
     }
-}
-
-.controlBody[data-state="safe"]   {
-    --accent: var(--clr-primary);
-    --highlight-bg: rgba(33,134,122,0.35);
-}
-.controlBody[data-state="hazard"] {
-    --accent: var(--clr-accent);
-    --highlight-bg: rgba(231,111,81,0.35);
-}
-.controlBody[data-state="danger"] {
-    --accent: var(--clr-danger);
-    --highlight-bg: rgba(192,57,43,0.35);
-}
-.controlBody[data-state="finish"] {
-    --accent: var(--clr-primary-dk);
-    --highlight-bg: rgba(33,134,122,0.15);
 }
 
 @keyframes pulse {
@@ -337,15 +321,42 @@ td {
     40%,80% { transform: translateX(5px); }
 }
 
-.controlBody[data-state="safe"]   .controlSafe   {
-    animation: pulse 5s infinite ease-in-out;
+/* SAFE */
+.controlRace[data-state="safe"],
+.controlRace[data-state="Safe"] {
+    background-color: rgba(33,134,122,0.35) !important;
 }
-.controlBody[data-state="hazard"] .controlHazard {
-    animation: shake 0.8s infinite ease-in-out;
+.controlRace[data-state="safe"] .controlSafe,
+.controlRace[data-state="Safe"] .controlSafe {
+    animation: pulse 5s infinite ease-in-out !important;
 }
-.controlBody[data-state="danger"] .controlDanger {
-    animation: pulse 0.8s infinite ease-in-out;
+
+/* HAZARD */
+.controlRace[data-state="hazard"],
+.controlRace[data-state="Hazard"] {
+    background-color: rgba(231,111,81,0.35) !important;
 }
-.controlBody[data-state="finish"] .controlFinish {
-    animation: pulse 1s infinite ease-in-out;
+.controlRace[data-state="hazard"] .controlHazard,
+.controlRace[data-state="Hazard"] .controlHazard {
+    animation: shake 0.8s infinite ease-in-out !important;
+}
+
+/* DANGER */
+.controlRace[data-state="danger"],
+.controlRace[data-state="Danger"] {
+    background-color: rgba(192,57,43,0.35) !important;
+}
+.controlRace[data-state="danger"] .controlDanger,
+.controlRace[data-state="Danger"] .controlDanger {
+    animation: pulse 0.8s infinite ease-in-out !important;
+}
+
+/* FINISH */
+.controlRace[data-state="finish"],
+.controlRace[data-state="Finish"] {
+    background-color: rgba(33,134,122,0.15) !important;
+}
+.controlRace[data-state="finish"] .controlFinish,
+.controlRace[data-state="Finish"] .controlFinish {
+    animation: pulse 1s infinite ease-in-out !important;
 }

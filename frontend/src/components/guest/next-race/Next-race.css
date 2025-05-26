@@ -1,0 +1,92 @@
+.next-race {
+    position: relative;
+    max-width: 400px;
+    margin: 10vh auto 2rem;
+    padding: var(--space-lg);
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    color: var(--clr-fg);
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    animation: fadeIn 0.8s var(--ease) both;
+    transition: transform var(--ease), background var(--ease);
+}
+.next-race:hover {
+    transform: translateY(-5px);
+}
+
+.next-race h2 {
+    font-size: 1.8rem;
+    color: var(--clr-primary);
+    text-align: center;
+    margin-bottom: var(--space-md);
+    position: relative;
+}
+.next-race h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 4px;
+    background: var(--clr-primary);
+    margin: var(--space-sm) auto 0;
+    border-radius: var(--radius-sm);
+    animation: underlineGrow 0.6s var(--ease) forwards;
+}
+
+.next-race p {
+    font-size: 1rem;
+    text-align: center;
+    margin: var(--space-xs) 0 var(--space-md);
+}
+.next-race p:first-of-type {
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.next-race ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    justify-content: center;
+}
+.next-race li {
+    background: rgba(33, 134, 122, 0.15);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    width: 100px;
+    text-align: center;
+    position: relative;
+    animation: pulseShadow 4s infinite var(--ease);
+    transition: background var(--ease), transform var(--ease);
+    cursor: pointer;
+}
+.next-race li:hover {
+    background: var(--clr-primary);
+    transform: scale(1.05);
+}
+.next-race li span {
+    display: block;
+    color: var(--clr-fg);
+    font-weight: 500;
+}
+
+@keyframes fadeIn {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes underlineGrow {
+    0% { width: 0; }
+    100% { width: 50px; }
+}
+
+@keyframes pulseShadow {
+    0%, 100% { box-shadow: 0 0 0 rgba(42, 157, 143, 0); }
+    50% { box-shadow: 0 0 12px rgba(42, 157, 143, 0.6); }
+}

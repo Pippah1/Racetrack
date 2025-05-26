@@ -102,7 +102,6 @@ function Raceflags() {
                 )}
 
                 <footer className="flagFooter">
-                    <h2>Back to Homepage</h2>
                     <a href="/" className="link" target="_blank" rel="noopener noreferrer">
                         Homepage
                     </a>

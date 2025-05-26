@@ -1,6 +1,6 @@
 :root {
     /* Colors */
-    --clr-primary:    #2a9d8f;
+    --clr-primary: #18544c;
     --clr-primary-dk: #21867a;
     --clr-accent:     #e76f51;
     --clr-bg:         #000000;
@@ -173,7 +173,6 @@ button {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
 }
 
-/* Delete “X” Buttons */
 .deleteButtons {
     width: 36px;
     height: 36px;

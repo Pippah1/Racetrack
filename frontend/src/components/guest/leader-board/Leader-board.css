@@ -1,60 +1,108 @@
-/* Leader-board.css */
+body {
+    content: "";
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    background-image: url("/public/pilt/frontdesk.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
 
 .leaderboard-container {
-    max-width: 800px;
+    position: relative;
+    top: 15vh;
+    max-width: 1200px;
     margin: 0 auto;
-    padding: 20px;
-    font-family: Arial, sans-serif;
+    padding: var(--space-lg);
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.5s var(--ease);
 }
 
 .leaderboard-container h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--clr-primary-dk);
     text-align: center;
-    margin-bottom: 20px;
-    color: #333;
-}
-
-.buttons {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.buttons button {
-    background-color: #4caf50;
-    border: none;
-    color: #fff;
-    padding: 12px 24px;
-    margin: 0 10px;
-    font-size: 16px;
-    cursor: pointer;
-    border-radius: 4px;
-    transition: background-color 0.3s ease;
-}
-
-.buttons button:hover {
-    background-color: #45a049;
+    margin-bottom: var(--space-md);
 }
 
 .leaderboard-table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: var(--space-sm);
 }
 
-.leaderboard-table th,
-.leaderboard-table td {
-    padding: 12px;
-    border: 1px solid #ddd;
-    text-align: center;
+.leaderboard-table thead {
+    background: rgba(33, 134, 122, 0.8);
 }
 
 .leaderboard-table th {
-    background-color: #f2f2f2;
-    color: #333;
+    padding: var(--space-sm);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--clr-fg);
+    text-align: left;
 }
 
-.leaderboard-table tr:nth-child(even) {
-    background-color: #f9f9f9;
+.leaderboard-table tbody tr {
+    background: rgba(0, 0, 0, 0.25);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.leaderboard-table tr:hover {
-    background-color: #f1f1f1;
+.leaderboard-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.leaderboard-table td {
+    padding: var(--space-sm);
+    font-size: 0.9rem;
+    color: var(--clr-fg);
+}
+
+/* Mul on legit 0 idea kust see nupp tuleb lol ma ei n2e seda seal jsx aga webis on see button nime all lol */
+.buttons {
+    text-align: center;
+    margin: var(--space-md) 0;
+}
+
+
+.buttons button {
+    background: var(--clr-bg);
+    border: none;
+    color: var(--clr-fg);
+    padding: var(--space-sm) var(--space-md);
+    margin: 0 var(--space-sm);
+    font-size: 1rem;
+    cursor: default;
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    transition: none;
+}
+
+.buttons button.lap-time-button {
+    background: var(--clr-primary);
+    color: var(--clr-fg);
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    animation: pulse 2s infinite var(--ease);
+    transition: transform var(--dur) var(--ease);
+}
+
+.buttons button.lap-time-button:hover {
+    transform: scale(1.05);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
 }

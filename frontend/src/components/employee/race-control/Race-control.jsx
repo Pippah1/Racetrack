@@ -184,7 +184,10 @@ const Racecontrol = () => {
       )}
 
       {activeRace && (
-        <div className="controlRace card">
+        <div
+           className="controlRace card"
+           data-state={activeRace?.flag?.toLowerCase() || ""}
+        >
           <table>
             <thead>
             <tr>
