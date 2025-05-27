@@ -107,6 +107,7 @@ const editFlagToRace = (raceId, raceStatus) => {
   if (io) {
     io.emit("race_update", races);
     io.emit("race:flag", race.flag);
+
     if (race.flag === "Hazard") {
       pauseTimer(raceId);
     } else if (race.flag !== "Hazard" || race.flag !== "Finish") {
@@ -118,7 +119,7 @@ const editFlagToRace = (raceId, raceStatus) => {
 
       const timerEntry = timers[raceId];
       if (timerEntry) {
-        clearInterval(timerEntry.inteval);
+        clearInterval(timerEntry.interval);
         timerEntry.timer.state = "FINISHED";
       }
 

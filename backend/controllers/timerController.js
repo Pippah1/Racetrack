@@ -12,7 +12,7 @@ const startTimer = (req, res) => {
 
   race.timer = {
     elapsed: 0,
-    duration: 10 * 60,
+    duration: Number(process.env.DURATION) || 600,
     state: "RUNNING"
   };
 

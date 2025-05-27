@@ -1,3 +1,8 @@
+if (!process.env.RECEPTIONIST_KEY || !process.env.OBSERVER_KEY || !process.env.SAFETY_KEY) {
+    console.error("Access keys are not defined!");
+    process.exit(1);
+}
+
 const express = require('express');
 const http = require('http');
 const dotenv = require('dotenv');
