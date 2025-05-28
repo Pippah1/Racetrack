@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from "react";
 import "./Lap-line tracker.css";
 import { useSocket } from "../../../hooks/socket";
+import AuthComponent from "../../auth/Authentication.jsx";
 
 function Laplinetracker() {
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
+
     const [displayedRace, setDisplayedRace] = useState(null);
 
     const socket = useSocket();
@@ -55,6 +58,15 @@ function Laplinetracker() {
       } else {
         console.error(data.message);
       }
+    }
+
+    if (!isAuthenticated) {
+      return (
+        <AuthComponent
+          role="LapLineObserver"
+          onAuthenticated={() => setIsAuthenticated(true)}
+        />
+      );
     }
 
     return (

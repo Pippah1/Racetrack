@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { useSocket } from "../../../hooks/socket";
 import "./Race-control.css";
+import AuthComponent from "../../auth/Authentication.jsx";
 
 const Racecontrol = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   const [races, setRaces] = useState([]);
   const [selectedRace, setSelectedRace] = useState(null);
@@ -168,6 +170,15 @@ const Racecontrol = () => {
     } else {
       console.error(data.message);
     }
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <AuthComponent
+        role="SafetyOfficial"
+        onAuthenticated={() => setIsAuthenticated(true)}
+      />
+    );
   }
 
   return (

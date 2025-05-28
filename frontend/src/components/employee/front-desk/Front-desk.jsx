@@ -1,8 +1,11 @@
 import React, { useState, useEffect } from "react";
 import "./Front-desk.css";
 import { useSocket } from "../../../hooks/socket";
+import AuthComponent from "../../auth/Authentication.jsx";
 
 const FrontDesk = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
   const [raceName, setRaceName] = useState("");
   const [races, setRaces] = useState([]);
   const [selectedRace, setSelectedRace] = useState(null);
@@ -126,7 +129,17 @@ const FrontDesk = () => {
     }
   }
 
+  if (!isAuthenticated) {
+    return (
+      <AuthComponent
+        role="Receptionist"
+        onAuthenticated={() => setIsAuthenticated(true)}
+      />
+    );
+  }
+
   return (
+    
     <div className="frontBody">
       <header className="controlHeader">
         <h1>Front Desk</h1>

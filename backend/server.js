@@ -1,6 +1,10 @@
-if (!process.env.RECEPTIONIST_KEY || !process.env.OBSERVER_KEY || !process.env.SAFETY_KEY) {
-    console.error("Access keys are not defined!");
-    process.exit(1);
+const requiredKeys = ['RECEPTIONIST_KEY', 'OBSERVER_KEY', 'SAFETY_KEY'];
+
+for (const key of requiredKeys) {
+    if (!process.env[key]) {
+        console.error(`Missing environment variable: ${key}`);
+        process.exit(1);
+    }
 }
 
 const express = require('express');
@@ -12,6 +16,7 @@ const { initSocket } = require('./socketio/socketManager');
 const raceRoutes = require('./routes/raceRoutes');
 const driverRoutes = require('./routes/driverRoutes');
 const timerRoutes = require('./routes/timerRoutes');
+const authRoutes = require('./routes/authRoutes');
 const cors = require('cors');
 
 dotenv.config();
@@ -33,6 +38,8 @@ const io = new Server(server, {
 });
 
 app.use(express.json()); // Needed for parsing JSON requests
+
+app.use('/auth', authRoutes);
 
 app.use('/api/races', raceRoutes);
 
