@@ -23,7 +23,7 @@ const addDriverToRace = (raceId, newDriver) => {
   return newDriver;
 }
 
-const editDriverToRace = (raceId, driverId, newDriverName) => {
+const editDriverToRace = (raceId, driverId, newDriverName, newCarNumber) => {
   const races = fetchAllRaces();
   const race = races.find((r) => r.id === parseInt(raceId, 10));
 
@@ -31,6 +31,7 @@ const editDriverToRace = (raceId, driverId, newDriverName) => {
 
   const driver = race.drivers.find((d) => d.id === parseInt(driverId, 10));
   driver.driverName = newDriverName;
+  driver.carNumber = newCarNumber;
 
   const io = getIo();
 

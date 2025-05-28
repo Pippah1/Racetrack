@@ -10,12 +10,13 @@
   "description": "",
   "main": "server.js",
   "devDependencies": {
+    "cross-env": "^7.0.3",
     "dotenv-cli": "^8.0.0",
     "nodemon": "^3.1.9"
   },
   "scripts": {
-    "start": "dotenv -e .main.env -- node server.js",
-    "dev": "dotenv -e .dev.env -- nodemon server.js",
+    "start": "cross-env DURATION=600 node server.js",
+    "dev": "cross-env DURATION=60 nodemon server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

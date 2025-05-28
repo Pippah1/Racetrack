@@ -16,6 +16,7 @@ const FrontDesk = () => {
   const [driverNameInput, setDriverNameInput] = useState("");
   const [selectEditDriver, setSelectEditDriver] = useState(null);
   const [driverEditInput, setDriverEditInput] = useState("");
+  const [carNumberEditInput, setCarNumberEditInput] = useState(null);
 
   const socket = useSocket();
 
@@ -96,11 +97,15 @@ const FrontDesk = () => {
 
   const editDriver = async (raceId, driverId) => {
     const newDriverName = driverEditInput.trim();
-    if (!newDriverName) return;
+    const newCarNumber = carNumberEditInput || null;
+
+    if (!newDriverName && !newCarNumber) return;
+    if (isNaN(newCarNumber)) return;
+
     const res = await fetch(`http://localhost:5000/api/drivers/${raceId}/edit/${driverId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ newDriverName }),
+      body: JSON.stringify({ newDriverName, newCarNumber }),
     })
 
     const data = await res.json();
@@ -111,6 +116,7 @@ const FrontDesk = () => {
       console.error(data.message);
     }
 
+    setCarNumberEditInput(null);
     setDriverEditInput("");
   }
 
@@ -242,7 +248,13 @@ const FrontDesk = () => {
                         <input
                           id="driver-edit"
                           placeholder={driver.driverName}
-                          onChange={(e) => setDriverEditInput(e.target.value)} />
+                          onChange={(e) => setDriverEditInput(e.target.value)} 
+                        />
+                        <input 
+                          id="driver-carnumber-edit"
+                          placeholder={driver.carNumber}
+                          onChange={(e) => setCarNumberEditInput(e.target.value)}
+                        />
                         <button
                           onClick={() => {
                             editDriver(selectedRace.id, driver.id);

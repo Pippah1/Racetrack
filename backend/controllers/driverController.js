@@ -22,6 +22,7 @@ const addDriver = (req, res) => {
   }
 
   let randomCarNumber;
+
   do {
     randomCarNumber = Math.floor(Math.random() * 100) + 1;
   } while (race.drivers.some(driver => driver.carNumber === randomCarNumber));
@@ -53,7 +54,7 @@ const addDriver = (req, res) => {
 }
 
 const editDriver = (req, res) => {
-  const { newDriverName } = req.body;
+  const { newDriverName, newCarNumber } = req.body;
   const { raceId, driverId } = req.params;
   const races = fetchAllRaces();
 
@@ -70,13 +71,17 @@ const editDriver = (req, res) => {
     return res.status(400).json({ success: false, message: 'Driver name already exists' });
   }
 
+  if (race.drivers.some(driver => driver.carNumber === newCarNumber)) {
+    return res.status(400).json({ success: false, message: 'Driver car number has already been assigned' });
+  }
+
   const driver = race.drivers.find((d) => d.id === parseInt(driverId, 10));
 
-  driver.driverName = newDriverName;
-  const edited = editDriverToRace(raceId, driverId, driver.driverName);
+  driver.driverName = newDriverName || driver.driverName;
+  const edited = editDriverToRace(raceId, driverId, driver.driverName, newCarNumber);
 
   if (edited) {
-    return res.status(200).json({ success: true, message: `Driver name has been edited to race successfully.` });
+    return res.status(200).json({ success: true, message: `Driver has been edited successfully.` });
   } else {
     return res.status(404).json({ success: false, message: 'Failed to edit driver.' });
   }
