@@ -4,6 +4,7 @@ import { useSocket } from "../../../hooks/socket";
 
 function Nextrace() {
     const [displayedRace, setDisplayedRace] = useState(null);
+    const [nextRaceNotification, setNextRaceNotification] = useState(null);
 
     const socket = useSocket();
 
@@ -12,7 +13,14 @@ function Nextrace() {
           .then(res => res.json())
           .then(races => {
 
-            const pendingRace = races.find((race) => race.state === "PENDING")
+            const pendingRace = races.find((race) => race.state === "PENDING" || race.state === "ONGOING")
+            const ongoingRace = races.find((race) => race.state === "ONGOING")
+
+            if (ongoingRace) {
+              setNextRaceNotification(ongoingRace);
+            } else {
+              setNextRaceNotification(null);
+            }
 
             if (pendingRace) {
                 setDisplayedRace(pendingRace);
@@ -26,7 +34,7 @@ function Nextrace() {
       useEffect(() => {
         if (socket) {
           socket.on("race_update", (updatedRaces) => {
-            const pendingRace = updatedRaces.find((race) => race.state === "PENDING")
+            const pendingRace = updatedRaces.find((race) => race.state === "PENDING" || race.state === "ONGOING")
 
             if (pendingRace) {
                 setDisplayedRace(pendingRace);
@@ -61,6 +69,9 @@ function Nextrace() {
                         </li>
                     ))}
                 </ol>
+            )}
+            {nextRaceNotification && (
+              <h2>Proceed to paddock</h2>
             )}
         </div>
     );
