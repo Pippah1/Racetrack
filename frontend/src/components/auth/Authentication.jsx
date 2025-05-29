@@ -12,8 +12,12 @@ const AuthComponent = ({ role, onAuthenticated }) => {
     const [accessKey, setAccessKey] = useState("");
     const [Authenticated, setAuthenticated] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
+    const [loading, setLoading] = useState(false);
     
     const handleLogin = async () => {
+        if (loading) return; 
+
+        setLoading(true);
         setErrorMessage("");
 
         const res = await fetch("http://localhost:5000/auth/login", {
@@ -25,8 +29,9 @@ const AuthComponent = ({ role, onAuthenticated }) => {
             }),
         });
 
+        setTimeout(() => setLoading(false), 500);
+
         if (!res.ok) {
-            await new Promise(resolve => setTimeout(resolve, 500));
             const errorData = await res.json();
             setErrorMessage(errorData.message || "Authentication failed");
             return;
@@ -45,7 +50,9 @@ const AuthComponent = ({ role, onAuthenticated }) => {
             placeholder="Enter access key"
             name="passInput"
           />
-          <button onClick={handleLogin}>Login</button>
+          {!loading && (
+            <button onClick={handleLogin}>Login</button>
+          )}
           {errorMessage && <p className="error">{errorMessage}</p>}
         </div>
     );

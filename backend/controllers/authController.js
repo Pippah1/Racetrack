@@ -4,16 +4,13 @@
 
 const { validateAccessKey } = require("../models/authModel");
 
-const loginHandler = (req, res) => {
+const loginHandler = async (req, res) => {
   const { token, type } = req.body;
 
   const isValid = validateAccessKey(token, type);
 
   if (!isValid) {
-    setTimeout(() => {
-      return res.status(401).json({ message: "Invalid access key" });
-    }, 500);
-    return;
+    return res.status(401).json({ message: "Invalid access key" });
   }
 
   res.status(200).json({ message: "Authentication successful" });

@@ -99,7 +99,6 @@ const editFlagToRace = (raceId, raceStatus) => {
   const validFlags = ["Safe", "Hazard", "Danger", "Finish"];
   if (!validFlags.includes(raceStatus)) return false;
 
-  const prevFlag = race.flag;
   race.flag = raceStatus;
 
   const io = getIo();
