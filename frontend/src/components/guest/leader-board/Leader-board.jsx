@@ -15,6 +15,12 @@ function Leaderboard() {
           .then(races => {
 
             const pendingRace = races.find((race) => race.state === "STARTED" || race.state === "ENDRACE")
+            const forTimer = races.find(race => race.state === "STARTED");
+            if (forTimer?.timer) {
+              setTimeRemaining(forTimer.timer.duration);
+            } else {
+              setTimeRemaining(null);
+            }
 
             if (pendingRace) {
                 setDisplayedRace(pendingRace);
@@ -110,7 +116,7 @@ function Leaderboard() {
               <h3>Current Race Flag</h3>
               <div id={`${raceMode}`} className="flagBox"></div>
           </section>
-        
+
           <h2>
             Time left: {timeRemaining !== null
             ? `${Math.floor(timeRemaining / 60).toString().padStart(2, "0")}:${(timeRemaining % 60).toString().padStart(2, "0")}`

@@ -32,6 +32,11 @@ const Racecontrol = () => {
         setEndButton(buttonForEnd || null);
         const runningRace = activeRaces.find(race => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE");
         setActiveRace(runningRace || null);
+        if (buttonsForMain?.timer) {
+          setTimeRemaining(buttonsForMain.timer.duration);
+        } else {
+          setTimeRemaining(null);
+        }
       })
       .catch(console.error);
   }, [socket]);
