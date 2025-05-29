@@ -73,7 +73,7 @@ function Laplinetracker() {
     return (
       <div className="leaderboard-container">
         <Logout></Logout>
-        <h1>Race Leaderboard</h1>
+        <h1>Lap-line tracker</h1>
         <table className="leaderboard-table">
           <thead>
               <tr>

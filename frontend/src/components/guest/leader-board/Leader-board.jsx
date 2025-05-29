@@ -4,6 +4,8 @@ import { useSocket } from "../../../hooks/socket";
 
 function Leaderboard() {
     const [displayedRace, setDisplayedRace] = useState(null);
+    const [raceMode, setRaceMode] = useState("");
+    const [timeRemaining, setTimeRemaining] = useState(null);
 
     const socket = useSocket();
 
@@ -16,8 +18,10 @@ function Leaderboard() {
 
             if (pendingRace) {
                 setDisplayedRace(pendingRace);
+                setRaceMode(pendingRace.flag);
             } else {
                 setDisplayedRace(null);
+                setRaceMode("Danger"); 
             }
             })
             .catch(console.error);
@@ -42,6 +46,35 @@ function Leaderboard() {
       }
     }, [socket]);
 
+    useEffect(() => {
+      if (!socket) return;
+    
+      const handleRaceFlag = (flag) => {
+        if (flag) {
+          setRaceMode(`${flag}`);
+        }
+      }
+  
+      socket.on("race:flag", handleRaceFlag);
+  
+      return () => {
+        socket.off("race:flag", handleRaceFlag);
+      }
+    }, [socket])
+
+    useEffect(() => {
+      if (!socket) return;
+  
+      const handleTimerUpdate = ({ raceId, remaining }) => {
+        setTimeRemaining(remaining);
+      };
+  
+      socket.on("timer:update", handleTimerUpdate);
+  
+      return () => { socket.off("timer:update", handleTimerUpdate); };
+    }, [socket])
+    
+
   return (
     <div className="leaderboard-container">
       <h1>Race Leaderboard</h1>
@@ -63,15 +96,29 @@ function Leaderboard() {
                       <td>{index + 1}</td>
                       <td>{driver.driverName}</td>
                       <td>{driver.carNumber}</td>
-                      <td>NOT DONE YET</td>
-                      <td>
-                        NOT DOINGNESS YET
-                      </td>
+                      <td>{driver.laps?.lapcount ?? "-"}</td>
+                      <td>{driver.laps?.bestTime ?? "-"}</td>
                     </tr>
                 ))
             )}
         </tbody>
       </table>
+
+      {displayedRace && (
+        <div>
+          <section className="flagSection">
+              <h3>Current Race Flag</h3>
+              <div id={`${raceMode}`} className="flagBox"></div>
+          </section>
+        
+          <h2>
+            Time left: {timeRemaining !== null
+            ? `${Math.floor(timeRemaining / 60).toString().padStart(2, "0")}:${(timeRemaining % 60).toString().padStart(2, "0")}`
+            : "Not started"}
+          </h2>
+        </div>
+      )}
+
     </div>
   );
 }

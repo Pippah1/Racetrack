@@ -18,12 +18,11 @@ function Raceflags() {
             const pendingRace = races.find((race) => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE")
 
             if (pendingRace) {
-                setDisplayedRace(pendingRace);
-                setRaceMode(pendingRace.flag)
-            } else {
-                setDisplayedRace(null);
-                setRaceMode("Danger");
-            }
+              setDisplayedRace(pendingRace);
+              setRaceMode(pendingRace.flag);
+            } else 
+              setDisplayedRace(null);
+              setRaceMode("Danger");            
             })
           .catch(console.error);
     }, [socket]);

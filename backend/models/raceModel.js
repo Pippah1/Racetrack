@@ -26,7 +26,6 @@ let races = [
       }
     ],
     flag: "",
-    lapcount: []
   },
   {
     id: 2,
@@ -34,7 +33,6 @@ let races = [
     state: "PENDING",
     drivers: [],
     flag: "",
-    lapcount: []
   },
   {
     id: 3,
@@ -42,7 +40,6 @@ let races = [
     state: "COMPLETED",
     drivers: [],
     flag: "",
-    lapcount: []
   }
 ];
 

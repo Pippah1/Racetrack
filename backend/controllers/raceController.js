@@ -19,7 +19,6 @@ const createRace = (req, res) => {
         drivers: [],
         flag: "",
         timer: [],
-        lapcount: 0,
     };
 
     addRace(newRace);
