@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./Lap-line tracker.css";
 import { useSocket } from "../../../hooks/socket";
 import AuthComponent from "../../auth/Authentication.jsx";
+import Logout from "../../auth/Logout.jsx";
 
 function Laplinetracker() {
     const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -71,6 +72,7 @@ function Laplinetracker() {
 
     return (
       <div className="leaderboard-container">
+        <Logout></Logout>
         <h1>Race Leaderboard</h1>
         <table className="leaderboard-table">
           <thead>

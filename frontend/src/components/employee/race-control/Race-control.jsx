@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useSocket } from "../../../hooks/socket";
 import "./Race-control.css";
 import AuthComponent from "../../auth/Authentication.jsx";
+import Logout from "../../auth/Logout.jsx";
 
 const Racecontrol = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -185,6 +186,7 @@ const Racecontrol = () => {
     <div className="controlBody">
       <header className="controlHeader">
         <h1>Race Control</h1>
+        <Logout></Logout>
         <a href="/" className="homeLink">🏠 Homepage</a>
       </header>
 

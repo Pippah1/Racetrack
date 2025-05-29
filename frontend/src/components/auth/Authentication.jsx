@@ -9,6 +9,17 @@ const roleType = {
 
 const AuthComponent = ({ role, onAuthenticated }) => {
 
+    useEffect(() => {
+        const storedToken = localStorage.getItem("userKey");
+        const storedUserType = localStorage.getItem("userRole");
+
+        if (storedToken && storedUserType === roleType[role]) {
+          setAccessKey(storedToken);
+          onAuthenticated?.(true);
+        }
+
+    }, [onAuthenticated, role]);
+
     const [accessKey, setAccessKey] = useState("");
     const [Authenticated, setAuthenticated] = useState(false);
     const [errorMessage, setErrorMessage] = useState("");
@@ -36,6 +47,10 @@ const AuthComponent = ({ role, onAuthenticated }) => {
             setErrorMessage(errorData.message || "Authentication failed");
             return;
         } 
+
+        localStorage.setItem("userKey", accessKey);
+        localStorage.setItem("userRole", roleType[role]);
+
         setAuthenticated(true);
         onAuthenticated && onAuthenticated(true);
     }

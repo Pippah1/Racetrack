@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./Front-desk.css";
 import { useSocket } from "../../../hooks/socket";
 import AuthComponent from "../../auth/Authentication.jsx";
+import Logout from "../../auth/Logout.jsx";
 
 const FrontDesk = () => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -149,6 +150,7 @@ const FrontDesk = () => {
     <div className="frontBody">
       <header className="controlHeader">
         <h1>Front Desk</h1>
+        <Logout></Logout>
         <a href="/" className="homeLink">🏠 Homepage</a>
       </header>
       <div className="frontRaceAdd">
