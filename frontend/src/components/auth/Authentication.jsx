@@ -31,7 +31,7 @@ const AuthComponent = ({ role, onAuthenticated }) => {
         setLoading(true);
         setErrorMessage("");
 
-        const res = await fetch("http://localhost:5000/auth/login", {
+        const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/auth/login`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({

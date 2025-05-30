@@ -12,7 +12,7 @@ function Laplinetracker() {
     const socket = useSocket();
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/races")
+        fetch(`${process.env.REACT_APP_SERVER_URL}/api/races`)
           .then(res => res.json())
           .then(races => {
             const pendingRace = races.find((race) => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE")
@@ -47,7 +47,7 @@ function Laplinetracker() {
     }, [socket]);
 
     const getLapTime = async (raceId, driverId) => {
-      const res = await fetch(`http://localhost:5000/api/timer/laptime/${raceId}/${driverId}`, {
+      const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/timer/laptime/${raceId}/${driverId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
       })

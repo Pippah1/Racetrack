@@ -19,7 +19,7 @@ const Racecontrol = () => {
   const socket = useSocket();
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/races")
+    fetch(`${process.env.REACT_APP_SERVER_URL}/api/races`)
       .then(res => res.json())
       .then(races => {
         const activeRaces = races.filter(race => race.state !== "COMPLETED");
@@ -75,7 +75,7 @@ const Racecontrol = () => {
 
     const handleRaceStart = async (raceId) => {
       const startTimer = async () => {
-        const res = await fetch(`http://localhost:5000/api/timer/start/${raceId}`, {
+        const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/timer/start/${raceId}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         });
@@ -118,7 +118,7 @@ const Racecontrol = () => {
       return;
     }
 
-    const res = await fetch(`http://localhost:5000/api/races/ongoing/${raceId}`, {
+    const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/races/ongoing/${raceId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
     })
@@ -130,10 +130,11 @@ const Racecontrol = () => {
     } else {
       console.error(data.message);
     }
+    setTimeRemaining(null);
   }
 
   const setAsStarted = async (raceId) => {
-    const res = await fetch(`http://localhost:5000/api/races/start/${raceId}`, {
+    const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/races/start/${raceId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
     })
@@ -148,7 +149,7 @@ const Racecontrol = () => {
   }
 
   const setAsCompleted = async (raceId) => {
-    const res = await fetch(`http://localhost:5000/api/races/complete/${raceId}`, {
+    const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/races/complete/${raceId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
     })
@@ -163,7 +164,7 @@ const Racecontrol = () => {
   }
 
   const updateRaceMode = async (raceStatus, raceId) => {
-    const res = await fetch(`http://localhost:5000/api/races/flag/${raceId}`, {
+    const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/races/flag/${raceId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ raceStatus }),

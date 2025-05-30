@@ -10,7 +10,7 @@ function Leaderboard() {
     const socket = useSocket();
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/races")
+        fetch(`${process.env.REACT_APP_SERVER_URL}/api/races`)
           .then(res => res.json())
           .then(races => {
 

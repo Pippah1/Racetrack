@@ -18,6 +18,7 @@ const driverRoutes = require('./routes/driverRoutes');
 const timerRoutes = require('./routes/timerRoutes');
 const authRoutes = require('./routes/authRoutes');
 const cors = require('cors');
+const { tunnelmole } = require('tunnelmole');
 
 dotenv.config();
 
@@ -54,6 +55,9 @@ app.get('/', (req, res) => {
 initSocket(io);
 
 const port = process.env.PORT || 5000;
-server.listen(port, () => {
-    console.log(`Server running at http://localhost:${port}`);
+
+server.listen(port, async () => {
+  const url = await tunnelmole({ port: port });
+  console.log(`Server started on http://localhost:${port}`);
+  console.log(`Tunnelmole public URL: ${url}`);
 });

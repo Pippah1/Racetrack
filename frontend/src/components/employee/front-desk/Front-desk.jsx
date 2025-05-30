@@ -22,7 +22,7 @@ const FrontDesk = () => {
   const socket = useSocket();
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/races")
+    fetch(`${process.env.REACT_APP_SERVER_URL}/api/races`)
       .then(res => res.json())
       .then(races => {
         const activeRaces = races.filter(race => race.state === "PENDING");
@@ -53,7 +53,7 @@ const FrontDesk = () => {
   const createRace = async () => {
     const name = raceName.trim();
     if (!name) return;
-    await fetch("http://localhost:5000/api/races/create", {
+    await fetch(`${process.env.REACT_APP_SERVER_URL}/api/races/create`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name }),
@@ -62,7 +62,7 @@ const FrontDesk = () => {
   }
 
   const deleteRace = async (raceId) => {
-    const res = await fetch(`http://localhost:5000/api/races/delete/${raceId}`, {
+    const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/races/delete/${raceId}`, {
       method:  "DELETE",
       headers: { "Content-Type": "application/json" },
     });
@@ -79,7 +79,7 @@ const FrontDesk = () => {
   const addDriver = async (id) => {
     const driverName = driverNameInput.trim();
     if (!driverName) return;
-    const res = await fetch(`http://localhost:5000/api/drivers/${id}/add`, {
+    const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/drivers/${id}/add`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ driverName, raceId: id }),
@@ -103,7 +103,7 @@ const FrontDesk = () => {
     if (!newDriverName && !newCarNumber) return;
     if (isNaN(newCarNumber)) return;
 
-    const res = await fetch(`http://localhost:5000/api/drivers/${raceId}/edit/${driverId}`, {
+    const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/drivers/${raceId}/edit/${driverId}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ newDriverName, newCarNumber }),
@@ -122,7 +122,7 @@ const FrontDesk = () => {
   }
 
   const deleteDriver = async (raceId, driverId) => {
-    const res = await fetch(`http://localhost:5000/api/drivers/${raceId}/delete/${driverId}`, {
+    const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/drivers/${raceId}/delete/${driverId}`, {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
     })
