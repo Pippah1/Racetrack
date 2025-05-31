@@ -56,19 +56,32 @@ const AuthComponent = ({ role, onAuthenticated }) => {
     }
 
     return (
-        <div className="auth-container">
-          <h2>Access required for {role}</h2>
-          <input
-            type="password"
-            value={accessKey}
-            onChange={(e) => setAccessKey(e.target.value)}
-            placeholder="Enter access key"
-            name="passInput"
-          />
-          {!loading && (
-            <button onClick={handleLogin}>Login</button>
-          )}
-          {errorMessage && <p className="error">{errorMessage}</p>}
+        <div className="auth-center-container">
+          <div className="auth-card">
+            <h2 className="auth-title">Access Required</h2>
+            <div className="auth-role-label">
+              <span>Role:</span>
+              <span className="auth-role">{role}</span>
+            </div>
+            <input
+              className="auth-input"
+              type="password"
+              value={accessKey}
+              onChange={(e) => setAccessKey(e.target.value)}
+              placeholder="Enter access key"
+              name="passInput"
+              autoFocus
+              disabled={loading}
+            />
+            <button
+              className="auth-btn"
+              onClick={handleLogin}
+              disabled={loading || !accessKey}
+            >
+              {loading ? "Logging in..." : "Login"}
+            </button>
+            {errorMessage && <p className="auth-error">{errorMessage}</p>}
+          </div>
         </div>
     );
 }

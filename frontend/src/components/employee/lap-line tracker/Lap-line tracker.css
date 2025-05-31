@@ -1,0 +1,14 @@
+.lap-time-button {
+    font-size: 1rem;
+    padding: 0.5em 1em;
+    background-color: var(--green, #27ae60); /* fallback to a green if --green is not set */
+    color: #fff;
+    border: none;
+    border-radius: 0.5em;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.lap-time-button:hover {
+    background-color: var(--green-dark, #219150); /* fallback to a darker green if --green-dark is not set */
+}

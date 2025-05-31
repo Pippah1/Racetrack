@@ -90,14 +90,26 @@ function Leaderboard() {
               <th>Position</th>
               <th>Driver</th>
               <th>Car #</th>
-              <th>Laps</th>
-              <th>Fastest Lap (s)</th>
+              <th>Lap(S)</th>
+              <th>Fastest Lap</th>
             </tr>
         </thead>
 
         <tbody>
             {displayedRace && (
-                displayedRace.drivers.map((driver, index) => (
+                [...displayedRace.drivers]
+                  .sort((a, b) => {
+                    // Parse lap times as floats, treat missing/invalid as Infinity
+                    const aTime = parseFloat(a.laps?.bestTime);
+                    const bTime = parseFloat(b.laps?.bestTime);
+                    const aValid = !isNaN(aTime);
+                    const bValid = !isNaN(bTime);
+                    if (!aValid && !bValid) return 0;
+                    if (!aValid) return 1;
+                    if (!bValid) return -1;
+                    return aTime - bTime;
+                  })
+                  .map((driver, index) => (
                     <tr key={`${driver.driverName}-${index}`}>
                       <td>{index + 1}</td>
                       <td>{driver.driverName}</td>

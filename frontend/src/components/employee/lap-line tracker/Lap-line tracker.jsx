@@ -72,40 +72,46 @@ function Laplinetracker() {
 
     return (
       <div className="leaderboard-container">
-        <Logout></Logout>
+        <Logout />
         <h1>Lap-line tracker</h1>
         <table className="leaderboard-table">
           <thead>
-              <tr>
-                <th>Position</th>
-                <th>Driver</th>
-                <th>Car #</th>
-                <th>Lap button</th>
-                <th>ALL DRIVER LAP INFO</th>
-              </tr>
+            <tr>
+              <th>Position</th>
+              <th>Driver</th>
+              <th>Car #</th>
+              <th>Lap button</th>
+              <th>ALL DRIVER LAP INFO</th>
+            </tr>
           </thead>
-
           <tbody>
-              {displayedRace && (
-                  displayedRace.drivers.map((driver, index) => (
-                    <tr key={`${driver.driverName}-${index}`}>
-                      <td>{index + 1}</td>
-                      <td>{driver.driverName}</td>
-                      <td>{driver.carNumber}</td>
-                      <td>
-                        <button onClick={() => getLapTime(displayedRace.id, driver.id)}>
-                          Lap time
-                        </button>
-                      </td>
-                      <td>
-                        {driver.laps?.bestTime ?? "—"}{" "}
-                        {driver.laps?.lapcount ?? 0}{" "}
-                        {(driver.laps?.lapTimes ?? []).join(", ") || "—"}{" "}
-                        {driver.laps?.lastTime ?? "—"}
-                      </td>
-                    </tr>
-                  ))
-              )}
+            {displayedRace &&
+              displayedRace.drivers.map((driver, index) => (
+                <tr key={`${driver.driverName}-${index}`}>
+                  <td>{index + 1}</td>
+                  <td>{driver.driverName}</td>
+                  <td>{driver.carNumber}</td>
+                  <td>
+                    <button
+                      className="lap-time-button"
+                      onClick={() => getLapTime(displayedRace.id, driver.id)}
+                    >
+                      Lap time
+                    </button>
+                  </td>
+                  <td>
+                    <div>Best: {driver.laps?.bestTime ?? "—"}</div>
+                    <div>Count: {driver.laps?.lapcount ?? 0}</div>
+                    <div>
+                      Times:{" "}
+                      {(driver.laps?.lapTimes?.length
+                        ? driver.laps.lapTimes.join(", ")
+                        : "—")}
+                    </div>
+                    <div>Last: {driver.laps?.lastTime ?? "—"}</div>
+                  </td>
+                </tr>
+              ))}
           </tbody>
         </table>
       </div>
