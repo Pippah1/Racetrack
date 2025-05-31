@@ -1,12 +1,3 @@
-const requiredKeys = ['RECEPTIONIST_KEY', 'OBSERVER_KEY', 'SAFETY_KEY'];
-
-for (const key of requiredKeys) {
-    if (!process.env[key]) {
-        console.error(`Missing environment variable: ${key}`);
-        process.exit(1);
-    }
-}
-
 const express = require('express');
 const http = require('http');
 const dotenv = require('dotenv');
@@ -25,6 +16,14 @@ dotenv.config();
 const app = express();
 const server = http.createServer(app);
 
+const requiredKeys = ['RECEPTIONIST_KEY', 'OBSERVER_KEY', 'SAFETY_KEY'];
+
+for (const key of requiredKeys) {
+    if (!process.env[key]) {
+        console.error(`Missing environment variable: ${key}`);
+        process.exit(1);
+    }
+}
 
 app.use(cors({
     origin: '*',
