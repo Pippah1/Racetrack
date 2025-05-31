@@ -12,44 +12,51 @@ const addTimerToRace = (raceId, raceTimer) => {
   const io = getIo();
 
   if (io) {
-    race.timer = raceTimer;
+    const countdownSeconds = 3;
+    let countdown = countdownSeconds;
 
-    io.emit("timer:start", {
-      raceId,
-      startTime: raceTimer.startTime,
-      duration: raceTimer.duration
-    });
+    const countdownInterval = setInterval(() => {
+      io.emit("race:countdown", countdown);
+      countdown--;
 
-    const timerInterval = setInterval(() => {
-      raceTimer.duration--;
-      raceTimer.elapsed++;
+      if (countdown < 0) {
+        clearInterval(countdownInterval);
+        io.emit("race:countdown", "Go!");
 
-      io.emit("timer:update", {
-        raceId,
-        remaining: raceTimer.duration,
-      });
+        race.timer = raceTimer;
+        io.emit("timer:start", raceTimer.duration);
 
-      if (raceTimer.duration <= 0) {
-        //RACE STATE GOES TO FINISHED, STORE TIMER IN THE RACEID, FLAG ALSO IS FINISHED THEN, NEED A FINAL END SESSION BUTTON FOR "COMPLETE"
+        const timerInterval = setInterval(() => {
+          raceTimer.duration--;
+          raceTimer.elapsed++;
 
-        clearInterval(timerInterval);
+          io.emit("timer:update", {
+            raceId,
+            remaining: raceTimer.duration,
+          });
 
-        race.state = 'ENDRACE';
-        race.flag = "Finish";
-        race.timer.state = "FINISHED";
+          if (raceTimer.duration <= 0) {
+            clearInterval(timerInterval);
 
-        io.emit("timer:end", race.flag)
-        io.emit("race_update", races);
+            race.state = 'ENDRACE';
+            race.flag = "Finish";
+            race.timer.state = "FINISHED";
+
+            io.emit("timer:end", race.flag);
+            io.emit("race_update", races);
+          }
+        }, 1000);
+
+        timers[raceId] = {
+          interval: timerInterval,
+          timer: raceTimer,
+        };
       }
     }, 1000);
-
-    timers[raceId] = {
-      interval: timerInterval,
-      timer: raceTimer,
-    };
   }
+
   return raceTimer;
-}
+};
 
 const pauseTimer = (raceId) => {
   const timerEntry = timers[raceId];
