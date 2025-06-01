@@ -54,7 +54,7 @@ const Racecontrol = () => {
         setEndButton(buttonForEnd || null);
 
         if (selectedRace) {
-          const updateSelectedRace = filteredRaces.find(r => r.id === selectedRace.id);
+          const updateSelectedRace = filteredRaces.find(r => r._id === selectedRace._id);
           setSelectedRace(updateSelectedRace || null);
         }
 
@@ -148,11 +148,11 @@ const Racecontrol = () => {
     }
   }
 
-  const setAsCompleted = async (raceId) => {
-    const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/races/complete/${raceId}`, {
-      method: "PATCH",
+  const deleteRace = async (raceId) => {
+    const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/races/delete/${raceId}`, {
+      method:  "DELETE",
       headers: { "Content-Type": "application/json" },
-    })
+    });
 
     const data = await res.json();
 
@@ -228,18 +228,18 @@ const Racecontrol = () => {
           </table>
           <div className="flagContainer">
             <div className="controlFlags">
-              {startButton && (<button onClick={async () => setAsStarted(activeRace.id)}>START RACE!!!!!!!!!</button>)}
+              {startButton && (<button onClick={async () => setAsStarted(activeRace._id)}>Start race!</button>)}
 
               {mainButtons && (
                 <>
-                  <button className="controlSafe" id="controlFlag" onClick={() => updateRaceMode("Safe", activeRace.id)}>Safe</button>
-                  <button className="controlHazard" id="controlFlag" onClick={() => updateRaceMode("Hazard", activeRace.id)}>Hazard</button>
-                  <button className="controlDanger" id="controlFlag" onClick={() => updateRaceMode("Danger", activeRace.id)}>Danger</button> 
-                  <button className="controlFinish" id="controlFlag" onClick={() => updateRaceMode("Finish", activeRace.id)}>Finish</button>
+                  <button className="controlSafe" id="controlFlag" onClick={() => updateRaceMode("Safe", activeRace._id)}>Safe</button>
+                  <button className="controlHazard" id="controlFlag" onClick={() => updateRaceMode("Hazard", activeRace._id)}>Hazard</button>
+                  <button className="controlDanger" id="controlFlag" onClick={() => updateRaceMode("Danger", activeRace._id)}>Danger</button> 
+                  <button className="controlFinish" id="controlFlag" onClick={() => updateRaceMode("Finish", activeRace._id)}>Finish</button>
                 </>
               )}
 
-              {endButton && (<button onClick={async () => setAsCompleted(activeRace.id)}>END RACE SESSION!!!!</button>)}
+              {endButton && (<button onClick={async () => deleteRace(activeRace._id)}>End race session(on end is deleted)</button>)}
             </div>
           </div>
         </div>
@@ -258,7 +258,7 @@ const Racecontrol = () => {
             </thead>
             <tbody className="racesTable">
             {races.map(race => (
-              <tr key={race.id}>
+              <tr key={race._id}>
                 <td>{race.name}</td>
                 <td>{race.state}</td>
                 <td>
@@ -298,7 +298,7 @@ const Racecontrol = () => {
                 className="racesTable"
               >
               {activeRace.drivers.map((driver) => (
-                <tr key={driver.id}>
+                <tr key={driver._id}>
                   <td>{driver.driverName}</td>
                   <td>POLE VALMA</td>
                 </tr>
@@ -319,7 +319,7 @@ const Racecontrol = () => {
                   {selectedRace.drivers.map((driver) => (
                     <li
                       className="raceDriverItems"
-                      key={driver.id}
+                      key={driver._id}
                     >
                       <span>{driver.driverName}</span>
                     </li>
@@ -330,7 +330,7 @@ const Racecontrol = () => {
                   className="confirm"
                   onClick={async () => {
                     if (window.confirm("Are you sure you want to set this race as ongoing?")) {
-                      setAsOngoing(selectedRace.id);
+                      setAsOngoing(selectedRace._id);
                     }
                   }}
                 >

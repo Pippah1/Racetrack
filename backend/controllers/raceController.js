@@ -1,141 +1,137 @@
 //Deals with http requests
 //Validates input, uses model functions
-//Prepares and sends back responses (res.json, res.status, etc.) 
+//Prepares and sends back responses (res.json, res.status, etc.)
 
-const { addRace, getAllRaces: fetchAllRaces, editStateToRace, editFlagToRace, deleteRace } = require('../models/raceModel');
+const { addRace, fetchAllRaces, editStateToRace, editFlagToRace, deleteRace } = require('../services/raceService');
 
-let raceIdCounter = 4;
+const createRace = async (req, res) => {
+  const { name } = req.body;
 
-const createRace = (req, res) => {
-    const { name } = req.body;
-    if (!name) {
-        return res.status(400).json({ message: "Race name is required"});
-    }
+  if (!name) return res.status(400).json({ message: "Race name is required" });
 
-    const newRace = {
-        id: raceIdCounter++,
-        name,
-        state: 'PENDING',
-        drivers: [],
-        flag: "",
-        timer: [],
-    };
+  try {
 
-    addRace(newRace);
+    await addRace({
+      name,
+      state: 'PENDING',
+      drivers: [],
+      flag: "",
+      timer: {},
+    });
 
-    res.status(201).json(newRace);
+    return res.status(200).json({ success: true, message: `Race created successfully.` });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message || 'Failed to create race.' });
+  }
 };
 
-const getRaces = (req, res) => {
-    const races = fetchAllRaces();
+const getRaces = async (req, res) => {
+  try {
+    const races = await fetchAllRaces();
     res.json(races);
-}
+  } catch (err) {
+    console.error('Failed to fetch races:', err);
+    res.status(500).json({ message: 'Internal server error' });
+  }
+};
 
-const ongoingRace = (req, res) => {
+const ongoingRace = async (req, res) => {
     const { raceId } = req.params;
-    const races = fetchAllRaces();
-    const race = races.find((r) => r.id === parseInt(raceId, 10));
+    const newState = 'ONGOING';
+    const dangerFlag = 'Danger'
+    
+    try {
+        const updated = await editStateToRace(raceId, newState, dangerFlag);
 
-    if (!race) {
-        return res.status(404).json({ message: "Race not found" });
-    }
+        if (updated) {
+            res.status(200).json({ success: true, message: 'Race has been set to ongoing.' });
+        } else {
+            res.status(404).json({ success: false, message: 'Failed to update race state.' });
+        }
 
-    const newState = "ONGOING";
-    const dangerFlag = "Danger"
-
-    race.state = newState;
-    race.flag = dangerFlag;
-
-    const updated = editStateToRace(raceId, race.state, race.flag);
-
-    if (updated) {
-        return res.status(200).json({ success: true, message: 'Race has been set to ongoing.'})
-    } else {
-        return res.status(500).json({ success: false, message: "Failed to update race state." });
-    }
-}
-
-const startRace = (req, res) => {
-    const { raceId } = req.params;
-    const races = fetchAllRaces();
-    const race = races.find((r) => r.id === parseInt(raceId, 10));
-
-    if (!race) {
-        return res.status(404).json({ message: "Race not found" });
-    }
-
-    if (race.state === "STARTED") {
-        return res.status(400).json({ success: false, message: "Race has already started." });
-    }
-
-    const newState = "STARTED";
-    const safeFlag = "Safe";
-
-    race.state = newState;
-    race.flag = safeFlag
-
-    const updated = editStateToRace(raceId, race.state, race.flag);
-
-    if (updated) {
-        return res.status(200).json({ success: true, message: 'Race has been started.'})
-    } else {
-        return res.status(500).json({ success: false, message: "Failed to update race state." });
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ success: false, message: 'Server error.' });
     }
 }
 
-const completeRace = (req, res) => {
+const startRace = async (req, res) => {
     const { raceId } = req.params;
-    const races = fetchAllRaces();
-    const race = races.find((r) => r.id === parseInt(raceId, 10));
+    const newState = 'STARTED';
+    const safeFlag = 'Safe';
 
-    if (!race) {
-        return res.status(404).json({ message: "Race not found" });
+    try {
+        const updated = await editStateToRace(raceId, newState, safeFlag);
+
+        if (updated) {
+            res.status(200).json({ success: true, message: 'Race has been started.' });
+        } else {
+            res.status(404).json({ success: false, message: 'Failed to update race state.' });
+        }
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ success: false, message: 'Server error.' });
     }
+}
 
+const completeRace = async (req, res) => {
+    const { raceId } = req.params;
     const newState = "COMPLETED";
-    race.state = newState;
 
-    const updated = editStateToRace(raceId, race.state);
+    try {
+        const updated = await editStateToRace(raceId, newState);
 
-    if (updated) {
-        return res.status(200).json({ success: true, message: 'Race session has been completed.'})
-    } else {
-        return res.status(500).json({ success: false, message: "Failed to update race state." });
+        if (updated) {
+            res.status(200).json({ success: true, message: 'Race session has been completed.' });
+        } else {
+            res.status(404).json({ success: false, message: 'Failed to update race state.' });
+        }
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ success: false, message: 'Server error.' });
     }
 }
 
-const changeFlag = (req, res) => {
+const changeFlag = async (req, res) => {
     const { raceId } = req.params;
-    const races = fetchAllRaces();
-    const race = races.find((r) => r.id === parseInt(raceId, 10));
-
-    if (!race) {
-        return res.status(404).json({ message: "Race not found" });
-    }
-
     const { raceStatus } = req.body;
 
     if (!raceStatus) {
         return res.status(404).json({ message: "Flag not found" });
     }
 
-    const updatedFlag = editFlagToRace(raceId, raceStatus);
+    try {
+        const updatedFlag = await editFlagToRace(raceId, raceStatus);
 
-    if (updatedFlag) {
-        return res.status(200).json({ success: true, message: `Race flag has been changed to ${raceStatus}.`})
-    } else {
-        return res.status(500).json({ success: false, message: "Failed to update race flag." });
+        if (updatedFlag) {
+            res.status(200).json({ success: true, message: `Race flag has been changed to ${raceStatus}.` });
+        } else {
+            res.status(404).json({ success: false, message: 'Failed to update race flag.' });
+        }
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ success: false, message: 'Server error.' });
     }
 }
 
-const raceSessionDelete = (req, res) => {
+const raceSessionDelete = async (req, res) => {
     const { id } = req.params;
-    const deleted = deleteRace(id);
 
-    if (deleted) {
-        res.status(200).json({ success: true, message: 'Race deleted successfully.' });
-    } else {
-        res.status(404).json({ success: false, message: 'Race not found.' });
+    try {
+        const deleted = await deleteRace(id);
+
+        if (deleted) {
+            res.status(200).json({ success: true, message: 'Race deleted successfully.' });
+        } else {
+            res.status(404).json({ success: false, message: 'Race not found.' });
+        }
+
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ success: false, message: 'Server error.' });
     }
 }
 

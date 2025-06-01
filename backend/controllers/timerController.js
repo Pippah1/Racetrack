@@ -1,60 +1,26 @@
-const { getAllRaces: fetchAllRaces } = require('../models/raceModel');
-const { addTimerToRace, getTimeFromDriver } = require('../models/timerModel');
+const { addTimerToRace, getTimeFromDriver } = require('../services/timerService');
 
-const startTimer = (req, res) => {
+const startTimer = async (req, res) => {
   const { raceId } = req.params;
-  const races = fetchAllRaces();
-  const race = races.find((r) => r.id === parseInt(raceId, 10));
 
-  if (!race) {
-    return res.status(404).json({ message: "Race not found" });
-  }
+  try {
+    await addTimerToRace(raceId);    
+    return res.status(200).json({ success: true, message: 'Race timer has been started.' });
 
-  race.timer = {
-    elapsed: 0,
-    duration: Number(process.env.DURATION) || 600,
-    state: "RUNNING"
-  };
-
-  const added = addTimerToRace(raceId, race.timer);
-
-  if (added) {
-    return res.status(200).json({ success: true, message: 'Race timer has been started' });
-  } else {
-    return res.status(404).json({ success: false, message: 'Failed to start timer.' });
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message || 'Failed to start timer.' });
   }
 }
 
-const getTime = (req, res) => {
+const getTime = async (req, res) => {
   const { raceId, driverId } = req.params;
-  const races = fetchAllRaces();
-  const race = races.find((r) => r.id === parseInt(raceId, 10));
 
-  if (!race) {
-    return res.status(404).json({ message: "Race not found" });
-  }
-
-  const driver = race.drivers.find((d) => d.id === parseInt(driverId, 10));
-
-  if (!driver) {
-    return res.status(404).json({ message: "Driver not found" });
-  }
-
-  if (!driver.laps) {
-    driver.laps = {
-      bestTime: null,
-      lapcount: 0,
-      lapTimes: [],
-      lastTime: null,
-    };
-  }
-
-  const lapInfo = getTimeFromDriver(raceId, driverId, driver.laps);
-
-  if (lapInfo) {
+  try {
+    await getTimeFromDriver(raceId, driverId);  
     return res.status(200).json({ success: true, message: 'Driver laptime has been recorded.' });
-  } else {
-    return res.status(404).json({ success: false, message: 'Failed to get driver laptime.' });
+
+  } catch (error) {
+    return res.status(400).json({ success: false, message: error.message || 'Failed to get driver laptime.' });
   }
 }
 

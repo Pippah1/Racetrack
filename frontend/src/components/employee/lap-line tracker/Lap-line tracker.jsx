@@ -15,7 +15,7 @@ function Laplinetracker() {
         fetch(`${process.env.REACT_APP_SERVER_URL}/api/races`)
           .then(res => res.json())
           .then(races => {
-            const pendingRace = races.find((race) => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE")
+            const pendingRace = races.find((race) => race.state === "STARTED" || race.state === "ENDRACE")
 
             if (pendingRace) {
                 setDisplayedRace(pendingRace);
@@ -29,7 +29,7 @@ function Laplinetracker() {
     useEffect(() => {
       if (socket) {
         socket.on("race_update", (updatedRaces) => {
-          const pendingRace = updatedRaces.find((race) => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE")
+          const pendingRace = updatedRaces.find((race) => race.state === "STARTED" || race.state === "ENDRACE")
 
           if (pendingRace) {
             setDisplayedRace(pendingRace);
@@ -94,7 +94,7 @@ function Laplinetracker() {
                   <td>
                     <button
                       className="lap-time-button"
-                      onClick={() => getLapTime(displayedRace.id, driver.id)}
+                      onClick={() => getLapTime(displayedRace._id, driver._id)}
                     >
                       Lap time
                     </button>

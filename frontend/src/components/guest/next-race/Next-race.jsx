@@ -63,7 +63,7 @@ function Nextrace() {
             {displayedRace && (
                 <ol>
                     {displayedRace.drivers.map((driver) => (
-                        <li key={driver.id}>
+                        <li key={driver._id}>
                             <span>{driver.driverName}</span>
                             <span>{driver.carNumber}</span>
                         </li>

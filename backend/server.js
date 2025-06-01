@@ -10,11 +10,9 @@ const timerRoutes = require('./routes/timerRoutes');
 const authRoutes = require('./routes/authRoutes');
 const cors = require('cors');
 const { tunnelmole } = require('tunnelmole');
+const { mongoose } = require('mongoose');
 
 dotenv.config();
-
-const app = express();
-const server = http.createServer(app);
 
 const requiredKeys = ['RECEPTIONIST_KEY', 'OBSERVER_KEY', 'SAFETY_KEY'];
 
@@ -24,6 +22,24 @@ for (const key of requiredKeys) {
         process.exit(1);
     }
 }
+
+const app = express();
+const server = http.createServer(app);
+
+mongoose.connect(process.env.MONGO_URI, {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+})
+.then(() => console.log("connected to MongoDB"))
+.catch((err) => console.error("MongoDB connection error:", err));
+
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception:', err);
+});
+
+process.on('unhandledRejection', (reason, promise) => {
+  console.error('Unhandled Rejection at:', promise, 'reason:', reason);
+});
 
 app.use(cors({
     origin: '*',

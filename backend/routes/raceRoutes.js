@@ -15,8 +15,6 @@ router.patch('/ongoing/:raceId', ongoingRace);
 
 router.patch('/start/:raceId', startRace);
 
-router.patch('/complete/:raceId', completeRace);
-
 router.patch('/flag/:raceId', changeFlag);
 
 router.get('/', getRaces);

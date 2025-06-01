@@ -37,7 +37,7 @@ const FrontDesk = () => {
         const filteredRaces = updatedRaces.filter(race => race.state === "PENDING");
         setRaces(filteredRaces);
         if (selectedRace) {
-          const updateSelectedRace = filteredRaces.find(r => r.id === selectedRace.id);
+          const updateSelectedRace = filteredRaces.find(r => r._id === selectedRace._id);
           setSelectedRace(updateSelectedRace || null);
         }
       });
@@ -76,13 +76,13 @@ const FrontDesk = () => {
     }
   }
 
-  const addDriver = async (id) => {
+  const addDriver = async (raceId) => {
     const driverName = driverNameInput.trim();
     if (!driverName) return;
-    const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/drivers/${id}/add`, {
+    const res = await fetch(`${process.env.REACT_APP_SERVER_URL}/api/drivers/${raceId}/add`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ driverName, raceId: id }),
+      body: JSON.stringify({ driverName, raceId: raceId }),
     })
 
     const data = await res.json();
@@ -175,7 +175,7 @@ const FrontDesk = () => {
 
       <ol id="list-container">
         {races.map(race => (
-          <li key={race.id} className="listItems">
+          <li key={race._id} className="listItems">
             <span>{race.name}</span>
             <div className="listActions">
               <button
@@ -201,7 +201,7 @@ const FrontDesk = () => {
                 onClick={e => {
                   e.stopPropagation()
                   if (window.confirm("Are you sure you want to delete this race?")) {
-                    deleteRace(race.id)
+                    deleteRace(race._id)
                   }
                 }}
               >
@@ -219,12 +219,12 @@ const FrontDesk = () => {
             <h3>{selectedRace.name}</h3>
             <p>{selectedRace.state}</p>
             <input
-              id={`input-box-${selectedRace.id}`}
+              id={`input-box-${selectedRace._id}`}
               value={driverNameInput}
               placeholder="Driver name"
               onChange={e => setDriverNameInput(e.target.value)}
             />
-            <button onClick={() => addDriver(selectedRace.id)}
+            <button onClick={() => addDriver(selectedRace._id)}
                     className="addDriverButton">
               Add driver
             </button>
@@ -233,11 +233,11 @@ const FrontDesk = () => {
                 {selectedRace.drivers.map((driver) => (
                   <li
                     className="driverItems"
-                    key={driver.id}
+                    key={driver._id}
                   >
                     <span>{driver.driverName}</span>
 
-                    {selectEditDriver?.id !== driver.id &&(
+                    {selectEditDriver?._id !== driver._id &&(
                       <button
                         onClick={() => setSelectEditDriver(driver)}
                         className="editButton">
@@ -245,7 +245,7 @@ const FrontDesk = () => {
                       </button>
                     )}
 
-                    {selectEditDriver?.id === driver.id && (
+                    {selectEditDriver?._id === driver._id && (
                       <div>
                         <input
                           id="driver-edit"
@@ -259,7 +259,7 @@ const FrontDesk = () => {
                         />
                         <button
                           onClick={() => {
-                            editDriver(selectedRace.id, driver.id);
+                            editDriver(selectedRace._id, driver._id);
                             setSelectEditDriver(null);
                           }}
                         className="saveButton">
@@ -271,7 +271,7 @@ const FrontDesk = () => {
                     <button onClick={(e) => {
                       e.stopPropagation();
                       if (window.confirm("Are you sure you want to delete this driver?")) {
-                        deleteDriver(selectedRace.id, driver.id);
+                        deleteDriver(selectedRace._id, driver._id);
                       }
                     }}
                             className="xDelete">

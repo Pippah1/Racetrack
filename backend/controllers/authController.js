@@ -2,7 +2,7 @@
 //Validates input, uses model functions
 //Prepares and sends back responses (res.json, res.status, etc.) 
 
-const { validateAccessKey } = require("../models/authModel");
+const { validateAccessKey } = require("../services/authService");
 
 const loginHandler = async (req, res) => {
   const { token, type } = req.body;
