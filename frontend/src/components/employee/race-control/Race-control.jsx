@@ -300,7 +300,7 @@ const Racecontrol = () => {
               {activeRace.drivers.map((driver) => (
                 <tr key={driver._id}>
                   <td>{driver.driverName}</td>
-                  <td>POLE VALMA</td>
+                  <td>{driver.laps?.bestTime ?? "—"}</td>
                 </tr>
               ))}
               </tbody>
