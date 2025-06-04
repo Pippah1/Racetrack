@@ -40,7 +40,7 @@ MONGO_URI=mongodb+srv://Pippah:pippahpass123@racetrack.jowtkj1.mongodb.net/?retr
 ```
 Create a `.env` file in the `frontend` folder:
 
-REACT_APP_SERVER_URL=localhost_here_or_ngrok_link(can get ngrok server with ngrok http 3000)
+REACT_APP_BACKEND_URL=backend_localhost_server_here
 
 
 ### 3. Install Dependencies
