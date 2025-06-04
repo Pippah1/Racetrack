@@ -24,7 +24,7 @@ A real-time, multi-interface web application for managing and displaying race in
 
 ```bash
 git clone https://gitea.kood.tech/rasmusmetsa/racetrack.git
-cd beachside-racetrack
+cd racetrack
 ```
 
 ### 2. Set Up Environment Variables
