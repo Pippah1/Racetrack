@@ -24,9 +24,12 @@ const FrontDesk = () => {
   useEffect(() => {
     fetch(`${process.env.REACT_APP_BACKEND_URL}/api/races`)
       .then(res => res.json())
-      .then(races => {
-        const activeRaces = races.filter(race => race.state === "PENDING");
-        setRaces(activeRaces);
+      .then(races => { 
+        if (races.find(race => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE")) {
+          setRaces([]);
+        } else {
+          setRaces(races);
+        }
       })
       .catch(console.error);
   }, [socket]);
@@ -34,11 +37,14 @@ const FrontDesk = () => {
   useEffect(() => {
     if (socket) {
       socket.on("race_update", (updatedRaces) => {
-        const filteredRaces = updatedRaces.filter(race => race.state === "PENDING");
-        setRaces(filteredRaces);
-        if (selectedRace) {
-          const updateSelectedRace = filteredRaces.find(r => r._id === selectedRace._id);
-          setSelectedRace(updateSelectedRace || null);
+        if (updatedRaces.find(race => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE")) {
+          setRaces([]);
+        } else {
+          setRaces(updatedRaces);
+          if (selectedRace) {
+            const updateSelectedRace = updatedRaces.find(r => r._id === selectedRace._id);
+            setSelectedRace(updateSelectedRace || null);
+          }
         }
       });
     }

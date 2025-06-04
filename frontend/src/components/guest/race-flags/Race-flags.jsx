@@ -14,15 +14,16 @@ function Raceflags() {
         fetch(`${process.env.REACT_APP_BACKEND_URL}/api/races`)
           .then(res => res.json())
           .then(races => {
-
-            const pendingRace = races.find((race) => race.state === "ONGOING" || race.state === "STARTED" || race.state === "ENDRACE")
+            const pendingRace = races.find((race) => ["ONGOING", "STARTED", "ENDRACE"].includes(race.state))
+            console.log(pendingRace)
 
             if (pendingRace) {
               setDisplayedRace(pendingRace);
               setRaceMode(pendingRace.flag);
-            } else 
+            } else {
               setDisplayedRace(null);
-              setRaceMode("Danger");            
+              setRaceMode("Danger");
+            }         
             })
           .catch(console.error);
     }, [socket]);
