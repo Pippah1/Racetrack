@@ -11,7 +11,7 @@ function Raceflags() {
     const socket = useSocket();
 
     useEffect(() => {
-        fetch(`${process.env.REACT_APP_SERVER_URL}/api/races`)
+        fetch(`${process.env.REACT_APP_BACKEND_URL}/api/races`)
           .then(res => res.json())
           .then(races => {
 

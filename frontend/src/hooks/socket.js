@@ -5,7 +5,7 @@ const useSocket = () => {
   const [socket, setSocket] = useState(null);
 
   useEffect(() => {
-    const socketConnection = io(`${process.env.REACT_APP_SERVER_URL}`);
+    const socketConnection = io(`${process.env.REACT_APP_BACKEND_URL}`);
     setSocket(socketConnection);
 
     return () => {
