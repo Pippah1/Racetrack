@@ -107,10 +107,8 @@ Access keys are defined in your `.env` file and validated on the backend.
 
 ## 🧠 Technologies Used
 
-- **Backend:** Node.js, Express, Socket.IO, Mongoose
-- **Frontend:** React, Vite, TailwindCSS
-- **Database:** MongoDB Atlas
+- **Backend:** Node.js 22.12.0, Express 4.21.2, Socket.IO 4.8.1, Mongoose 8.15.1
+- **Frontend:** React 19.0.0
+- **Database:** MongoDB Atlas (v6.0+)
 - **Security:** Access key query strings, dotenv
-- **Other:** ESLint, Prettier, Git
-
 ---
