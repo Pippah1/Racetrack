@@ -1,362 +1,558 @@
 :root {
-    --clr-primary:    #2a9d8f;
-    --clr-primary-dk: #21867a;
-    --clr-accent:     #e76f51;
-    --clr-danger: #e02313;
-    --clr-bg:         black;
-    --clr-fg:         #ffffff;
-    --radius-sm:      4px;
-    --radius-md:      8px;
-    --radius-lg:      16px;
-    --space-xs:       4px;
-    --space-sm:       8px;
-    --space-md:       16px;
-    --space-lg:       24px;
-    --ease:           cubic-bezier(0.4, 0, 0.2, 1);
-    --dur:            0.25s;
+  --clr-primary:    #2a9d8f;
+  --clr-primary-dk: #21867a;
+  --clr-accent:     #e76f51;
+  --clr-danger:     #e02313;
+  --clr-bg:         black;
+  --clr-fg:         #ffffff;
+  --radius-sm:      4px;
+  --radius-md:      8px;
+  --radius-lg:      16px;
+  --space-xs:       4px;
+  --space-sm:       8px;
+  --space-md:       16px;
+  --space-lg:       24px;
+  --ease:           cubic-bezier(0.4, 0, 0.2, 1);
+  --dur:            0.25s;
 }
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto; /* Allow vertical scrolling */
+}
+
 
 *,
 *::before,
 *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    background-color: var(--clr-bg);
-    color: var(--clr-fg);
-    font-family: 'Inter', sans-serif;
-    line-height: 1.6;
+  background-color: var(--clr-bg);
+  color: var(--clr-fg);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
 }
 
+/* ===================================================================
+   MAIN CONTAINER (controlBody)
+   — on large screens: centered with max-width
+   — on tablet/mobile: overrides to span full viewport
+   — background image covers entire viewport
+   =================================================================== */
 .controlBody {
-    --accent: var(--clr-primary);
-    --highlight-bg: rgba(33, 134, 122, 0.35);
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 8rem 2rem 2rem;
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: var(--space-lg);
-    transition: background-color 0.5s var(--ease);
+  --accent: var(--clr-primary);
+  --highlight-bg: rgba(33, 134, 122, 0.35);
+
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 2rem 2rem;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-lg);
+  transition: background-color 0.5s var(--ease);
+  position: relative;
 }
 
 .controlBody::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    background-image: url("/public/pilt/racecontrol.png");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url("/public/pilt/racecontrol.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;       /* fill entire screen */
+  background-attachment: fixed; /* parallax effect on large */
 }
 
+/* ===================================================================
+   CARD BACKDROPS / BLUR (card)
+   — semi‐transparent + blur on large screens
+   — turned off on smaller screens for performance
+   =================================================================== */
 .card {
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(4px);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: var(--radius-lg);
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
 
+/* ===================================================================
+   HEADER
+   =================================================================== */
+.controlHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.controlHeader h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--clr-primary-dk);
+}
+
+.homeLink {
+  font-size: 1.6rem;
+  text-decoration: none;
+  color: var(--clr-fg);
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===================================================================
+   RACE CONTROL CARD
+   =================================================================== */
 .controlRace,
 .raceSessions,
 .lapTimes {
-    padding: var(--space-lg);
-}
-
-h2 {
-    font-size: 2rem;
-    font-weight: bold;
-    color: var(--clr-primary-dk);
+  padding: var(--space-lg);
+  width: 100%; /* ensures child cards fill their container cell */
 }
 
 .controlRace {
-    background-color: var(--highlight-bg);
-    transition: background-color 0.5s var(--ease);
+  background-color: var(--highlight-bg);
+  transition: background-color 0.5s var(--ease);
 }
 
 .controlRace h1 {
-    font-size: 1.5rem;
-    color: rgba(255, 255, 255, 0.85);
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.85);
 }
 
+/* TABLE STYLING */
 table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0;
-    margin-top: var(--space-sm);
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: var(--space-sm);
 }
 
 thead {
-    background: rgba(33, 134, 122, 0.8);
+  background: rgba(33, 134, 122, 0.8);
 }
 
 thead th {
-    padding: var(--space-sm);
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    color: var(--clr-fg);
-    text-align: left;
+  padding: var(--space-sm);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: var(--clr-fg);
+  text-align: left;
 }
 
 tbody tr {
-    background: rgba(0, 0, 0, 0.25);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    transition: background var(--dur) var(--ease);
+  background: rgba(0, 0, 0, 0.25);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background var(--dur) var(--ease);
 }
 
 td {
-    padding: var(--space-sm);
-    font-size: 0.9rem;
-    color: var(--clr-fg);
+  padding: var(--space-sm);
+  font-size: 0.9rem;
+  color: var(--clr-fg);
 }
 
+/* -------------------------------------------------------------------
+   BOTTOM CONTAINERS: Force two equal‐width columns, collapse under 700px
+   ------------------------------------------------------------------- */
 .bottomContainer {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-lg);
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two equal columns */
+  gap: var(--space-lg);
 }
 
+.raceSessions,
+.lapTimes {
+  width: 100%;
+}
+
+/* Below 700px, stack into a single column */
+@media (max-width: 700px) {
+  .bottomContainer {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===================================================================
+   FLAGS BUTTON AREA
+   =================================================================== */
 .flagContainer {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--space-md);
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-md);
 }
 
 .controlFlags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-    justify-content: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  justify-content: center;
 }
 
 .controlFlags button {
-    flex: 1 1 120px;
-    padding: var(--space-sm) var(--space-md);
-    border: none;
-    border-radius: var(--radius-md);
-    font-size: 1rem;
-    font-weight: 600;
-    color: var(--clr-fg);
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-    transition: background var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  flex: 1 1 120px;
+  padding: var(--space-sm) var(--space-md);
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--clr-fg);
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  transition: background var(--dur) var(--ease),
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
 }
 
-.controlSafe   { background: var(--clr-primary); }
-.controlHazard { background: var(--clr-accent); }
-.controlDanger { background: var(--clr-danger); }
+.controlSafe {
+  background: var(--clr-primary);
+}
+
+.controlHazard {
+  background: var(--clr-accent);
+}
+
+.controlDanger {
+  background: var(--clr-danger);
+}
+
 .controlFinish {
-    background: var(--clr-primary-dk);
-    background-image: linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.4) 75%), linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.4) 75%);
-    background-size: 16px 16px;
-    background-position: 0 0, 8px 8px;
+  background: var(--clr-primary-dk);
+  background-image:
+    linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.4) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.4) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
 }
 
 .controlFlags button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
 }
 
+/* ===================================================================
+   RACE INFO MODAL (example styles if you open a modal)
+   =================================================================== */
 .raceDetailModal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.6);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: var(--space-md);
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-md);
+  z-index: 10;
 }
 
 .raceInsideModal {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-
-    background: rgba(0, 0, 0, 0.6);
-    backdrop-filter: blur(4px);
-    padding: var(--space-lg);
-    border-radius: var(--radius-lg);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    max-width: 480px;
-    width: 100%;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
-    position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  position: relative;
 }
 
 .raceInsideModal ol {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--space-md);
-    margin: 0 0 var(--space-md) 0;
-    padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+  margin: 0 0 var(--space-md) 0;
+  padding: 0;
 }
 
 .raceInsideModal .confirm {
-    display: block;
-    margin: var(--space-md) auto 0;
-    background: var(--clr-primary);
-    color: var(--clr-fg);
-    padding: var(--space-sm) var(--space-lg);
-    border-radius: var(--radius-md);
-    font-size: 1rem;
-    font-weight: 600;
-    transition: background var(--dur) var(--ease), transform var(--dur) var(--ease);
+  display: block;
+  margin: var(--space-md) auto 0;
+  background: var(--clr-primary);
+  color: var(--clr-fg);
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
 }
 
 .raceInsideModal .confirm:hover {
-    background: var(--clr-primary-dk) !important;
-    transform: translateY(-1px);
+  background: var(--clr-primary-dk) !important;
+  transform: translateY(-1px);
 }
 
-
 .raceDriverItems {
-    background: rgba(255, 255, 255, 0.1);
-    padding: var(--space-xs) var(--space-sm);
-    border-radius: var(--radius-md);
-    display: inline-flex;
-    align-items: center;
-    font-weight: 500;
-    color: var(--clr-fg);
+  background: rgba(255, 255, 255, 0.1);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  font-weight: 500;
+  color: var(--clr-fg);
 }
 
 .raceDriverItems::before {
-    content: "🏍️";
-    margin-right: var(--space-xs);
+  content: "🏍️";
+  margin-right: var(--space-xs);
 }
 
 .raceDriverItems:hover {
-    background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.2);
 }
 
-
-
 .raceInsideModal h3 {
-    margin-bottom: var(--space-md);
-    font-size: 1.5rem;
-    color: var(--clr-primary);
+  margin-bottom: var(--space-md);
+  font-size: 1.5rem;
+  color: var(--clr-primary);
 }
 
 .raceInsideModal p {
-    margin-bottom: var(--space-md);
-    color: rgba(255, 255, 255, 0.75);
+  margin-bottom: var(--space-md);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .raceInsideModal button {
-    padding: var(--space-xs) var(--space-sm);
-    border: none;
-    border-radius: var(--radius-md);
-    font-weight: 600;
-    cursor: pointer;
-    transition: background var(--dur) var(--ease);
+  padding: var(--space-xs) var(--space-sm);
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur) var(--ease);
 }
 
 .raceInsideModal .confirm {
-    background: var(--clr-primary);
-    color: var(--clr-fg);
+  background: var(--clr-primary);
+  color: var(--clr-fg);
 }
 
 .raceInsideModal .confirm:hover {
-    background: var(--clr-primary-dk);
+  background: var(--clr-primary-dk);
 }
 
 .closeButtonModal {
-    background: var(--clr-danger);
-    color: var(--clr-fg);
-    margin-left: var(--space-xs);
+  background: var(--clr-danger);
+  color: var(--clr-fg);
+  margin-left: var(--space-xs);
 }
 
 .closeButtonModal:hover {
-    background: #a8322a;
+  background: #a8322a;
 }
+
 .raceInfoButton {
-    background: transparent;
-    border: none;
-    border-radius: 50%;
-    width: 32px;
-    height: 32px;
-    font-size: 1.1rem;
-    color: var(--clr-accent);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+  color: var(--clr-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
 .raceInfoButton:hover {
-    background: black;
-    background-color: rgba(0, 0, 0, 0.1);
-    color: var(--clr-fg);
+  background: rgba(0, 0, 0, 0.1);
+  color: var(--clr-fg);
 }
 
+.logout-container {
+  position: relative;
+}
 
+/* ===================================================================
+   FINAL TWEAKS FOR TRUE EDGE-TO-EDGE ON TABLET/MOBILE
+   =================================================================== */
 
+/* ------------------------- TABLET (≤ 1024px) ------------------------ */
+@media (max-width: 1024px) {
+  .controlBody {
+    padding: 6rem 0 1rem; /* remove side padding */
+    width: 100vw;         /* span full viewport width */
+    margin: 0;            /* cancel centering */
+  }
+
+  /* Turn off blur on cards, force full‐width */
+  .card,
+  .raceSessions,
+  .lapTimes {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    padding: var(--space-sm);
+    margin: 0 auto var(--space-md);
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: none;
+  }
+
+  .raceSessions h2,
+  .lapTimes h2 {
+    margin-bottom: var(--space-xs);
+    padding-left: var(--space-sm);
+  }
+
+  /* Adjust table sizing */
+  .raceSessions table,
+  .lapTimes table {
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .raceSessions thead th,
+  .lapTimes thead th {
+    font-size: 0.85rem;
+    padding: var(--space-xs);
+  }
+  .raceSessions td,
+  .lapTimes td {
+    font-size: 0.85rem;
+    padding: var(--space-xs);
+  }
+
+  /* Horizontal scroll if content overflows */
+  .raceSessions table,
+  .lapTimes table,
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* ------------------------- MOBILE (≤ 768px) ------------------------- */
 @media (max-width: 768px) {
-    .raceControlHeader {
-        flex-direction: column;
-        gap: var(--space-sm);
-        padding: var(--space-sm);
-    }
-    .controlFlags {
-        gap: var(--space-xs);
-    }
+  .controlBody {
+    padding: 5rem 0 0.5rem; /* remove side padding */
+    width: 100vw;
+    margin: 0;
+  }
+
+  .card,
+  .raceSessions,
+  .lapTimes {
+    width: 100%;
+    border-radius: var(--radius-sm);
+    padding: var(--space-xs) var(--space-sm);
+    margin: 0 auto var(--space-sm);
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: none;
+  }
+
+  .raceSessions h2,
+  .lapTimes h2 {
+    margin-bottom: var(--space-xs);
+    padding-left: var(--space-xs);
+  }
+
+  .raceSessions table,
+  .lapTimes table {
+    width: 100%;
+    font-size: 0.9rem;
+  }
+  .raceSessions thead th,
+  .lapTimes thead th {
+    font-size: 0.8rem;
+    padding: var(--space-xs);
+  }
+  .raceSessions td,
+  .lapTimes td {
+    font-size: 0.8rem;
+    padding: var(--space-xs);
+  }
+
+  .raceSessions table,
+  .lapTimes table,
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  /* Header tweaks */
+  .controlHeader {
+    padding: var(--space-xs) 0;
+    margin-bottom: var(--space-xs);
+  }
+  .controlHeader h1 {
+    font-size: 1.4rem;
+  }
+  .homeLink {
+    font-size: 1.4rem;
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Logout button fixed at bottom center */
+  .logout-container {
+    position: fixed;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    padding: var(--space-xs);
+    background: none !important;
+  }
+  .logout-button {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: 0.85rem;
+  }
 }
 
-@keyframes pulse {
-    0%,100% { transform: scale(1); box-shadow: 0 0 0 var(--accent); }
-    50%     { transform: scale(1.05); box-shadow: 0 0 12px var(--accent); }
-}
+/* --------------------- EXTRA-SMALL (≤ 480px) ------------------------ */
+@media (max-width: 480px) {
+  .controlBody {
+    padding: 4rem 0 0.5rem;
+  }
 
-@keyframes shake {
-    0%,100% { transform: translateX(0); }
-    20%,60% { transform: translateX(-5px); }
-    40%,80% { transform: translateX(5px); }
-}
+  .card,
+  .raceSessions,
+  .lapTimes {
+    padding: var(--space-xs);
+    border-radius: var(--radius-xs, 4px);
+  }
 
-/* SAFE */
-.controlRace[data-state="safe"],
-.controlRace[data-state="Safe"] {
-    background-color: rgba(33,134,122,0.35) !important;
-}
-.controlRace[data-state="safe"] .controlSafe,
-.controlRace[data-state="Safe"] .controlSafe {
-    animation: pulse 5s infinite ease-in-out !important;
-}
+  .raceSessions table,
+  .lapTimes table {
+    font-size: 0.85rem;
+  }
+  .raceSessions thead th,
+  .lapTimes thead th {
+    font-size: 0.75rem;
+    padding: var(--space-xs);
+  }
+  .raceSessions td,
+  .lapTimes td {
+    font-size: 0.75rem;
+    padding: var(--space-xs);
+  }
 
-/* HAZARD */
-.controlRace[data-state="hazard"],
-.controlRace[data-state="Hazard"] {
-    background-color: rgba(231,111,81,0.35) !important;
-}
-.controlRace[data-state="hazard"] .controlHazard,
-.controlRace[data-state="Hazard"] .controlHazard {
-    animation: shake 0.8s infinite ease-in-out !important;
-}
-
-/* DANGER */
-.controlRace[data-state="danger"],
-.controlRace[data-state="Danger"] {
-    background-color: rgba(192,57,43,0.35) !important;
-}
-.controlRace[data-state="danger"] .controlDanger,
-.controlRace[data-state="Danger"] .controlDanger {
-    animation: pulse 0.8s infinite ease-in-out !important;
-}
-
-/* FINISH */
-.controlRace[data-state="finish"],
-.controlRace[data-state="Finish"] {
-    background-color: rgba(33,134,122,0.15) !important;
-}
-.controlRace[data-state="finish"] .controlFinish,
-.controlRace[data-state="Finish"] .controlFinish {
-    animation: pulse 1s infinite ease-in-out !important;
+  .controlHeader h1 {
+    font-size: 1.2rem;
+  }
+  .homeLink {
+    font-size: 1.2rem;
+    width: 30px;
+    height: 30px;
+  }
 }

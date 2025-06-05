@@ -192,8 +192,7 @@ const Racecontrol = () => {
     <div className="controlBody">
       <header className="controlHeader">
         <h1>Race Control</h1>
-        <Logout></Logout>
-        <a href="/" className="homeLink">🏠 Homepage</a>
+        <a href="/" className="homeLink" aria-label="Go to homepage">🏠</a>
       </header>
 
       {!activeRace && (
@@ -347,6 +346,12 @@ const Racecontrol = () => {
             </div>
           </div>
         )}
+      </div>
+
+      <div className="logout-container">
+        <div className="logout-button">
+          <Logout />
+        </div>
       </div>
     </div>
   );
