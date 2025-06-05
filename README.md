@@ -95,6 +95,49 @@ npm start
 
 ---
 
+---
+
+## 📋 What each interface does
+
+### 🧾 Front Desk
+
+- Create and manage upcoming race sessions.
+- Add, remove, or edit sessions and drivers.
+
+### 🎮 Race Control Panel
+
+
+- Change a race to ongoing and then start race and race timer.
+- Change race modes: Safe, Hazard, Danger, Finish.
+- End the race session.
+
+### 🏎️ Lap Line Tracker
+
+- Log lap completions as drivers cross the finish line.
+- Update leaderboard rankings and lap counts.
+- Record and highlight fastest lap per session.
+
+### 🏆 Leaderboard
+
+- Real-time display of race standings.
+- Automatically updates with each lap completion.
+- Shows lap count, position, and fastest lap.
+
+### 🏍️ Next Race
+
+- When a race is changed to ongoing, shows a message for drivers to proceed to paddock
+- Display upcoming race session and registered drivers.
+
+### ⏳ Race Countdown
+
+- Show a live countdown timer for the ongoing race.
+
+### 🏁 Race Flags
+
+- Display the current race mode flag (Safe/Hazard/Danger/Finish) in real-time.
+
+---
+
 ## 🔐 Access Control
 
 Employee interfaces require an access key passed as a query parameter:
