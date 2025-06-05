@@ -48,7 +48,7 @@ const editDriverToRace = async (raceId, driverId, newDriverName, newCarNumber) =
   const driver = race.drivers.find((d) => d._id.toString() === driverId);
   if (!driver) throw new Error('Driver not found');
 
-  if (race.drivers.some((d) => d.driverName === newDriverName)) throw new Error('Driver name already exists');
+  if (race.drivers.some((d) => d.driverName.toLowerCase() === newDriverName.toLowerCase())) throw new Error('Driver name already exists');
   if (race.drivers.some(driver => driver.carNumber === newCarNumber)) throw new Error('Driver car number has already been assigned');
 
   console.log(newDriverName);
