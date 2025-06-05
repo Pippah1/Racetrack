@@ -6,6 +6,7 @@ function Racecountdown() {
     const socket = useSocket();
 
     const [countdownTime, setCountDownTime] = useState(null);
+    const [timeRemaining, setTimeRemaining] = useState(null);
 
     //io.emit("race:countdown", countdown);
 
@@ -25,8 +26,29 @@ function Racecountdown() {
         }
     }, [socket]);
 
+    useEffect(() => {
+      if (!socket) return;
+  
+      const handleTimerUpdate = ({ raceId, remaining }) => {
+        setTimeRemaining(remaining);
+      };
+  
+      socket.on("timer:update", handleTimerUpdate);
+  
+      return () => { socket.off("timer:update", handleTimerUpdate); };
+    }, [socket])
 
-    return <h2>{countdownTime !== null ? countdownTime : ""}</h2>;
+
+    return (
+    <div>
+        <h2>{countdownTime !== null ? countdownTime : ""}</h2>
+        <h2>
+            Time left: {timeRemaining !== null
+            ? `${Math.floor(timeRemaining / 60).toString().padStart(2, "0")}:${(timeRemaining % 60).toString().padStart(2, "0")}`
+            : "Not started"}
+        </h2>
+    </div>
+    );
 }
 
 export default Racecountdown;

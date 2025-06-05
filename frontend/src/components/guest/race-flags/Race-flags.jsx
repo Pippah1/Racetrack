@@ -15,7 +15,6 @@ function Raceflags() {
           .then(res => res.json())
           .then(races => {
             const pendingRace = races.find((race) => ["ONGOING", "STARTED", "ENDRACE"].includes(race.state))
-            console.log(pendingRace)
 
             if (pendingRace) {
               setDisplayedRace(pendingRace);

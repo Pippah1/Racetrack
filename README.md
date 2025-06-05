@@ -79,6 +79,27 @@ npm start
 
 > The frontend will run on [http://localhost:3000](http://localhost:3000)
 
+### Expose to other networks 🌐
+```
+1. Update Frontend Environment File
+Edit frontend/.env and replace the backend URL with the tunnel URL you will get when doing npm start or npm run dev:
+
+REACT_APP_BACKEND_URL=https://ke53vv-ip-46-132-76-240.tunnelmole.net(example)
+
+2. Install ngrok
+Download ngrok and follow instructions from https://ngrok.com/download.
+
+3. Start ngrok Tunnel
+Run this to expose the frontend:
+
+```bash
+
+ngrok http 3000
+ngrok will give you a public URL like:
+
+https://abcd1234.ngrok.io
+```
+```
 ---
 
 ## 🌐 Interfaces

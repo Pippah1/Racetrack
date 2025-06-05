@@ -107,7 +107,7 @@ const editFlagToRace = async(raceId, raceStatus) => {
 
 const deleteRace = async (id) => {
   const io = getIo();
-  
+  io.emit("race:flag", "Hazard");
   const deleted = await Race.findByIdAndDelete(id);
   if (deleted) {
     if (io) {
