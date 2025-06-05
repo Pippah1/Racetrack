@@ -4,6 +4,14 @@ const Race = require('../models/Race');
 
 const timerIntervals = new Map();
 
+const serverRestartCheck = async() => {
+  const runningRaces = await Race.find({ 'timer.state': 'RUNNING' });
+
+  for (const race of runningRaces) {
+    await resumeTimer(race._id);
+  }
+}
+
 const addTimerToRace = async (raceId) => {
   const race = await Race.findById(raceId);
   if (!race) throw new Error('Race not found');
@@ -92,7 +100,8 @@ const resumeTimer = async (raceId) => {
   if (timerIntervals.has(raceId)) return null;
   
   const race = await Race.findById(raceId);
-  if (!race || !race.timer || race.timer.state === 'RUNNING') return null;
+  if (!race || !race.timer) return null;
+  if (timerIntervals.has(raceId)) return null;
 
   const io = getIo();
   if (!io) return false;
@@ -188,4 +197,4 @@ const getTimeFromDriver = async (raceId, driverId) => {
   return true;
 }
 
-module.exports = { addTimerToRace, resumeTimer, pauseTimer, getTimeFromDriver };
+module.exports = { serverRestartCheck, addTimerToRace, resumeTimer, pauseTimer, getTimeFromDriver };
