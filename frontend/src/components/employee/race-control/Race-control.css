@@ -21,7 +21,7 @@ body {
   height: 100%;
   margin: 0;
   padding: 0;
-  overflow-y: auto; /* Allow vertical scrolling */
+  overflow-y: auto; 
 }
 
 
@@ -40,12 +40,6 @@ body {
   line-height: 1.6;
 }
 
-/* ===================================================================
-   MAIN CONTAINER (controlBody)
-   — on large screens: centered with max-width
-   — on tablet/mobile: overrides to span full viewport
-   — background image covers entire viewport
-   =================================================================== */
 .controlBody {
   --accent: var(--clr-primary);
   --highlight-bg: rgba(33, 134, 122, 0.35);
@@ -68,15 +62,10 @@ body {
   background-image: url("/public/pilt/racecontrol.png");
   background-position: center;
   background-repeat: no-repeat;
-  background-size: cover;       /* fill entire screen */
-  background-attachment: fixed; /* parallax effect on large */
+  background-size: cover;
+  background-attachment: fixed;
 }
 
-/* ===================================================================
-   CARD BACKDROPS / BLUR (card)
-   — semi‐transparent + blur on large screens
-   — turned off on smaller screens for performance
-   =================================================================== */
 .card {
   background: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(4px);
@@ -85,9 +74,6 @@ body {
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 }
 
-/* ===================================================================
-   HEADER
-   =================================================================== */
 .controlHeader {
   display: flex;
   align-items: center;
@@ -112,14 +98,12 @@ body {
   justify-content: center;
 }
 
-/* ===================================================================
-   RACE CONTROL CARD
-   =================================================================== */
+
 .controlRace,
 .raceSessions,
 .lapTimes {
   padding: var(--space-lg);
-  width: 100%; /* ensures child cards fill their container cell */
+  width: 100%; 
 }
 
 .controlRace {
@@ -132,7 +116,6 @@ body {
   color: rgba(255, 255, 255, 0.85);
 }
 
-/* TABLE STYLING */
 table {
   width: 100%;
   border-collapse: separate;
@@ -164,12 +147,9 @@ td {
   color: var(--clr-fg);
 }
 
-/* -------------------------------------------------------------------
-   BOTTOM CONTAINERS: Force two equal‐width columns, collapse under 700px
-   ------------------------------------------------------------------- */
 .bottomContainer {
   display: grid;
-  grid-template-columns: 1fr 1fr; /* two equal columns */
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-lg);
 }
 
@@ -178,16 +158,13 @@ td {
   width: 100%;
 }
 
-/* Below 700px, stack into a single column */
 @media (max-width: 700px) {
   .bottomContainer {
     grid-template-columns: 1fr;
   }
 }
 
-/* ===================================================================
-   FLAGS BUTTON AREA
-   =================================================================== */
+
 .flagContainer {
   display: flex;
   justify-content: center;
@@ -242,9 +219,7 @@ td {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
 }
 
-/* ===================================================================
-   RACE INFO MODAL (example styles if you open a modal)
-   =================================================================== */
+
 .raceDetailModal {
   position: fixed;
   inset: 0;
@@ -382,19 +357,14 @@ td {
   position: relative;
 }
 
-/* ===================================================================
-   FINAL TWEAKS FOR TRUE EDGE-TO-EDGE ON TABLET/MOBILE
-   =================================================================== */
 
-/* ------------------------- TABLET (≤ 1024px) ------------------------ */
 @media (max-width: 1024px) {
   .controlBody {
-    padding: 6rem 0 1rem; /* remove side padding */
-    width: 100vw;         /* span full viewport width */
-    margin: 0;            /* cancel centering */
+    padding: 6rem 0 1rem; 
+    width: 100vw;     
+    margin: 0;   
   }
 
-  /* Turn off blur on cards, force full‐width */
   .card,
   .raceSessions,
   .lapTimes {
@@ -412,7 +382,6 @@ td {
     padding-left: var(--space-sm);
   }
 
-  /* Adjust table sizing */
   .raceSessions table,
   .lapTimes table {
     width: 100%;
@@ -429,7 +398,6 @@ td {
     padding: var(--space-xs);
   }
 
-  /* Horizontal scroll if content overflows */
   .raceSessions table,
   .lapTimes table,
   table {
@@ -439,10 +407,9 @@ td {
   }
 }
 
-/* ------------------------- MOBILE (≤ 768px) ------------------------- */
 @media (max-width: 768px) {
   .controlBody {
-    padding: 5rem 0 0.5rem; /* remove side padding */
+    padding: 5rem 0 0.5rem; 
     width: 100vw;
     margin: 0;
   }
@@ -488,7 +455,6 @@ td {
     white-space: nowrap;
   }
 
-  /* Header tweaks */
   .controlHeader {
     padding: var(--space-xs) 0;
     margin-bottom: var(--space-xs);
@@ -502,7 +468,6 @@ td {
     height: 32px;
   }
 
-  /* Logout button fixed at bottom center */
   .logout-container {
     position: fixed;
     bottom: 10px;
@@ -519,7 +484,6 @@ td {
   }
 }
 
-/* --------------------- EXTRA-SMALL (≤ 480px) ------------------------ */
 @media (max-width: 480px) {
   .controlBody {
     padding: 4rem 0 0.5rem;
