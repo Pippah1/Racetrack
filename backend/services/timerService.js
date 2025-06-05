@@ -16,6 +16,9 @@ const addTimerToRace = async (raceId) => {
   const race = await Race.findById(raceId);
   if (!race) throw new Error('Race not found');
 
+  race.timer.state = 'RUNNING';
+  await race.save();
+
   const io = getIo();
   if (!io) return false;
 
@@ -101,7 +104,6 @@ const resumeTimer = async (raceId) => {
   
   const race = await Race.findById(raceId);
   if (!race || !race.timer) return null;
-  if (timerIntervals.has(raceId)) return null;
 
   const io = getIo();
   if (!io) return false;

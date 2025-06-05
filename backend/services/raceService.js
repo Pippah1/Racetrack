@@ -69,7 +69,9 @@ const editFlagToRace = async(raceId, raceStatus) => {
 
   const validFlags = ["Safe", "Hazard", "Danger", "Finish"];
   if (!validFlags.includes(raceStatus)) return false;
+  if (race.flag === raceStatus) return false;
 
+  const previousFlag = race.flag;
   race.flag = raceStatus;
 
   if (race.flag === "Finish") {
@@ -92,7 +94,7 @@ const editFlagToRace = async(raceId, raceStatus) => {
 
     if (race.flag === "Hazard") {
       pauseTimer(raceId);
-    } else if (race.flag !== "Hazard" && race.flag !== "Finish") {
+    } else if (previousFlag === "Hazard" && race.flag !== "Finish") {
       resumeTimer(raceId);
     }
 
