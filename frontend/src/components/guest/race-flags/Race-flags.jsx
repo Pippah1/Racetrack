@@ -96,7 +96,7 @@ function Raceflags() {
                 {!displayedRace && (
                   <section className="flagSection">
                         <h3>No active race</h3>
-                        <div id={`${raceMode}`} ref={divRef} className="flagBox"></div>
+                        <div id="Danger" ref={divRef} className="flagBox"></div>
                     </section>
                 )}
 
