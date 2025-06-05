@@ -11,7 +11,7 @@ const addDriverToRace = async (raceId, driverName) => {
   if (!race) throw new Error('Race not found');
 
   if (race.state !== 'PENDING') throw new Error('Cannot add drivers after the race has started/finished');
-  if (race.drivers.some(d => d.driverName === driverName)) throw new Error('Driver name already exists');
+  if (race.drivers.some(d => d.driverName.toLowerCase() === driverName.toLowerCase())) throw new Error('Driver name already exists');
   if (race.drivers.length >= 8) throw new Error('There are already 8 drivers in this race');
 
   let carNumber;
