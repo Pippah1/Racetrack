@@ -36,7 +36,8 @@ PORT=5000
 RECEPTIONIST_KEY=your_front_desk_key
 OBSERVER_KEY=your_race_control_key
 SAFETY_KEY=your_lap_line_key
-MONGO_URI=mongodb+srv://Pippah:pippahpass123@racetrack.jowtkj1.mongodb.net/?retryWrites=true&w=majority&appName=Racetrack
+MONGO_URI=mongo link here(You have to make your own Mongo Atlas)
+
 ```
 Create a `.env` file in the `frontend` folder:
 
