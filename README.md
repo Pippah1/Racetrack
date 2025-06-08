@@ -3,7 +3,6 @@
 A real-time, multi-interface web application for managing and displaying race information at Beachside Racetrack. This system supports race control, lap tracking, live leaderboards, and countdowns using Node.js, React, Socket.IO, and MongoDB Atlas.
 
 ---
-
 ## 📦 Features
 
 - Real-time communication via WebSockets (Socket.IO)
@@ -173,7 +172,7 @@ Access keys are defined in your `.env` file and validated on the backend.
 
 ## 🧠 Technologies Used
 
-- **Backend:** Node.js 22.12.0, Express 4.21.2, Socket.IO 4.8.1, Mongoose 8.15.1
+- **Backend:** Node.js 22.12.0, Express 4.21.2, Socket.IO 4.8.1 and Mongoose 8.15.1
 - **Frontend:** React 19.0.0
 - **Database:** MongoDB Atlas (v6.0+)
 - **Security:** Access key query strings, dotenv
